@@ -345,9 +345,15 @@ td:last-child{font-weight:700}
 .sc-bar{height:12px;border-radius:999px;background:color-mix(in srgb,var(--club) 14%,transparent);overflow:hidden}
 .sc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--club),var(--pop));border-radius:inherit;transition:width .6s ease}
 .shop-count.full .sc-bar i{background:#2fb36b}
-.shop-mini{position:fixed;top:calc(env(safe-area-inset-top,0px) + 64px);right:12px;z-index:60;width:120px;padding:8px;border-radius:16px;background:linear-gradient(160deg,var(--club-deep),#1f4fd6);box-shadow:0 12px 30px rgba(0,0,0,.35);opacity:0;transform:translateY(-10px) scale(.95);pointer-events:none;transition:opacity .2s,transform .2s}
-.shop-mini.on{opacity:1;transform:none}
-.shop-mini svg{width:100%;height:auto;display:block}
+.sh-mini{display:none}
+@media (max-width:860px){
+  .sh-edit{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center}
+  .sh-edit .row2{grid-template-columns:1fr}
+  .sh-edit>*,.sh-edit label{min-width:0}
+  .sh-edit input{width:100%;box-sizing:border-box;min-width:0}
+  .sh-mini{display:block;padding:6px;border-radius:14px;background:linear-gradient(160deg,var(--club-deep),#1f4fd6)}
+  .sh-mini svg{width:100%;height:auto;display:block}
+}
 .shop-admin{border:1.5px dashed var(--line);border-radius:14px;padding:12px 16px}
 .shop-admin[hidden]{display:none}
 .shop-admin ol{margin:8px 0;padding-left:1.2em;display:grid;gap:6px;font-size:.92rem}
@@ -739,10 +745,10 @@ a.spons:hover::before{transform:scale(1.6)}
             <div class="sc-bar" role="progressbar" aria-label="Bestellingen in deze ronde" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="scBar"></i></div>
             <p class="note" id="scMsg" style="margin:0">Teller laden…</p>
           </div>
-          <div class="row2">
+          <div class="sh-edit"><div class="sh-mini" aria-hidden="true"></div><div class="row2">
             <label for="sName">Naam op de rug<input id="sName" maxlength="12" placeholder="bv. PING PONG" autocomplete="off"></label>
             <label for="sNr">Nummer<input id="sNr" type="number" min="0" max="99" placeholder="10"></label>
-          </div>
+          </div></div>
           <div class="row2">
             <label for="sSize">Maat<select id="sSize"><option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option><option>4XL</option><option>5XL</option></select></label>
             <label for="sQty">Aantal<input id="sQty" type="number" min="1" max="10" value="1"></label>
@@ -1157,14 +1163,9 @@ $('#joinForm').addEventListener('submit',e=>{ e.preventDefault();
   let upd=()=>{ const n=(nm.value.trim()||'JOUW NAAM').toUpperCase(); shN.textContent=n;
     shN.style.fontSize=(n.length>9?Math.max(16,Math.floor(270/n.length)):30)+'px';   /* long names get smaller letters so they stay on the back */
     const v=nr.value===''?'10':String(Math.max(0,Math.min(99,parseInt(nr.value)||0))); shR.textContent=v; };
-  /* small floating copy of the shirt back, shown while typing name or number when the big shirt is off screen (phones) */
-  const mini=document.createElement('div'); mini.className='shop-mini'; mini.setAttribute('aria-hidden','true');
+  /* small copy of the shirt back next to the name and number fields (phones only, via CSS) */
   const mSvg=$('#shBack').cloneNode(true); mSvg.removeAttribute('id'); mSvg.removeAttribute('hidden'); mSvg.querySelector('defs').remove();
-  mSvg.querySelectorAll('[id]').forEach(x=>{ x.dataset.m=x.id; x.removeAttribute('id'); }); mini.appendChild(mSvg); document.body.appendChild(mini);
-  let shirtVisible=true, typing=false;
-  new IntersectionObserver(es=>{ shirtVisible=es[0].intersectionRatio>.6; showMini(); },{threshold:[0,.6,1]}).observe($('.shop-stage'));
-  const showMini=()=>mini.classList.toggle('on',typing&&!shirtVisible);
-  [nm,nr].forEach(el=>{ el.addEventListener('focus',()=>{ typing=true; showMini(); }); el.addEventListener('blur',()=>{ typing=false; showMini(); }); });
+  mSvg.querySelectorAll('[id]').forEach(x=>{ x.dataset.m=x.id; x.removeAttribute('id'); }); $('.sh-mini').appendChild(mSvg);
   const upd0=upd; upd=()=>{ upd0(); mSvg.querySelector('[data-m="shName"]').textContent=shN.textContent; mSvg.querySelector('[data-m="shName"]').style.fontSize=shN.style.fontSize; mSvg.querySelector('[data-m="shNr"]').textContent=shR.textContent; };
   nm.addEventListener('input',upd); nr.addEventListener('input',upd); upd();
   $$('.shop-tabs button').forEach(b=>b.addEventListener('click',()=>{ $$('.shop-tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
