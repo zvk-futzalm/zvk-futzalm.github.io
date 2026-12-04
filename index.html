@@ -1137,7 +1137,7 @@ if('IntersectionObserver' in window){ const links=$$('#menu a');
 
 /* join form and shop orders: posted to the club's Google Sheet web app (google/futzalm-formulieren.gs),
    which stores each entry, mails the club and returns the shirt counter. Empty = preview mode. */
-const SHEET_URL='';
+const SHEET_URL='https://script.google.com/macros/s/AKfycbz5X3e30OaqIj2KqyjlKPCLLlycAMq_TOuxP-9uCNcaoKa9gOO3VY18VxKay-mPfvlK/exec';
 const sheetPost=data=>fetch(SHEET_URL,{method:'POST',body:JSON.stringify(data)}).then(r=>r.json()).then(j=>{ if(!j||!j.ok) throw 0; return j; });
 $('#joinForm').addEventListener('submit',e=>{ e.preventDefault();
   const n=$('#fName').value.trim(), c=$('#fContact').value.trim(), out=$('#formOut');
