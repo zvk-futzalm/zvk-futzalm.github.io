@@ -1135,17 +1135,17 @@ if('IntersectionObserver' in window){ const links=$$('#menu a');
   const so=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)) }),{rootMargin:'-45% 0px -50% 0px'});
   ['matches','kalender','squad','zotm','club','sponsors','spaghetti','shop','join'].forEach(id=>so.observe(document.getElementById(id))); }
 
-/* join form: posts to a form service (Formspree) that mails the club.
-   FORM_URL is set when the site goes online (e.g. 'https://formspree.io/f/xxxx'). */
-const FORM_URL='';
+/* join form and shop orders: posted to the club's Google Sheet web app (google/futzalm-formulieren.gs),
+   which stores each entry, mails the club and returns the shirt counter. Empty = preview mode. */
+const SHEET_URL='';
+const sheetPost=data=>fetch(SHEET_URL,{method:'POST',body:JSON.stringify(data)}).then(r=>r.json()).then(j=>{ if(!j||!j.ok) throw 0; return j; });
 $('#joinForm').addEventListener('submit',e=>{ e.preventDefault();
   const n=$('#fName').value.trim(), c=$('#fContact').value.trim(), out=$('#formOut');
   if(!n||!c){ out.className='note'; out.textContent='Vul je naam en je Instagram of gsm-nummer in, zodat we je kunnen bereiken.'; (n?$('#fContact'):$('#fName')).focus(); return }
-  if(!FORM_URL){ out.className='note'; out.innerHTML=`<span class="ph">preview</span> Dit formulier wordt gekoppeld zodra de site online staat. Tot dan: stuur ons een bericht op <a href="https://www.instagram.com/zvk_futzalm/" target="_blank" rel="noopener">Instagram</a>.`; return }
+  if(!SHEET_URL){ out.className='note'; out.innerHTML=`<span class="ph">preview</span> Dit formulier wordt gekoppeld zodra de site online staat. Tot dan: stuur ons een bericht op <a href="https://www.instagram.com/zvk_futzalm/" target="_blank" rel="noopener">Instagram</a>.`; return }
   const btn=e.target.querySelector('button[type=submit]'); btn.disabled=true; out.className='note'; out.textContent='Bezig met versturen…';
-  fetch(FORM_URL,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},
-    body:JSON.stringify({_subject:'Ik wil meespelen bij Futzalm: '+n,naam:n,leeftijd:$('#fAge').value,positie:$('#fPos').value,contact:c,bericht:$('#fMsg').value.trim()})})
-   .then(r=>{ if(!r.ok) throw 0; out.className='done'; out.textContent=`Bedankt ${n.split(' ')[0]}! We nemen snel contact met je op.`; e.target.reset(); })
+  sheetPost({type:'join',naam:n,leeftijd:$('#fAge').value,positie:$('#fPos').value,contact:c,bericht:$('#fMsg').value.trim()})
+   .then(()=>{ out.className='done'; out.textContent=`Bedankt ${n.split(' ')[0]}! We nemen snel contact met je op.`; e.target.reset(); })
    .catch(()=>{ out.className='note'; out.innerHTML='Versturen lukte niet. Probeer later opnieuw of stuur ons een bericht op <a href="https://www.instagram.com/zvk_futzalm/" target="_blank" rel="noopener">Instagram</a>.'; })
    .finally(()=>btn.disabled=false);
 });
@@ -1168,7 +1168,8 @@ $('#joinForm').addEventListener('submit',e=>{ e.preventDefault();
       `Nog ${BATCH-shown} ${BATCH-shown===1?'shirt':'shirts'} tot € 42,90 per stuk.`)+(done>0?` (${done} ${done===1?'ronde':'rondes'} al vol)`:''); };
   const noDb=()=>{ if($('#scN').textContent==='–') $('#scMsg').textContent='De live teller komt binnenkort.'; };
   const qtyOf=d=>Math.max(0,Math.min(100,parseInt(d&&d.qty)||0));
-  (async()=>{ const c=window.claude; if(!c||typeof c.use!=='function'){ noDb(); return }
+  const sheetCount=()=>{ if(!SHEET_URL){ noDb(); return } fetch(SHEET_URL).then(r=>r.json()).then(j=>{ if(typeof j.count==='number') showCount(j.count); else noDb(); }).catch(noDb); };
+  (async()=>{ const c=window.claude; if(!c||typeof c.use!=='function'){ sheetCount(); return }
     const timer=setTimeout(noDb,10000);
     try{ db=await c.use('db'); }catch{ db=null }
     if(!db){ clearTimeout(timer); noDb(); return }
@@ -1213,15 +1214,14 @@ $('#joinForm').addEventListener('submit',e=>{ e.preventDefault();
         const items=[...prev,item].slice(-20);
         await ref.set({who:who.slice(0,80),contact:c.slice(0,120),items});
         await db.doc('tally/'+uid).set({qty:items.reduce((a,x)=>a+(parseInt(x.aantal)||0),0)});
-        if(FORM_URL) fetch(FORM_URL,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({_subject:'Shirtbestelling: '+who,naam:who,contact:c,...item})}).catch(()=>{});
         ok(); }
       catch{ out.className='note'; out.textContent='Bestellen lukte niet. Probeer later opnieuw of stuur ons een bericht op Instagram.'; }
       finally{ btn.disabled=false; }
       return }
-    if(!FORM_URL){ out.className='note'; out.innerHTML='<span class="ph">testversie</span> '; out.append(`Bestellen werkt hier nog niet. Je koos: ${item.aantal} × maat ${item.maat}, rug: ${(item.rugnaam||'zonder naam').toUpperCase()} ${item.nummer}.`); return }
+    if(!SHEET_URL){ out.className='note'; out.innerHTML='<span class="ph">testversie</span> '; out.append(`Bestellen werkt hier nog niet. Je koos: ${item.aantal} × maat ${item.maat}, rug: ${(item.rugnaam||'zonder naam').toUpperCase()} ${item.nummer}.`); return }
     btn.disabled=true; out.className='note'; out.textContent='Bezig met versturen…';
-    fetch(FORM_URL,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({_subject:'Shirtbestelling: '+who,naam:who,contact:c,...item})})
-     .then(r=>{ if(!r.ok) throw 0; out.className='done'; out.textContent=`Bedankt ${first}! We bevestigen je bestelling snel.`; e.target.reset(); upd(); })
+    sheetPost({type:'order',naam:who,contact:c,...item})
+     .then(j=>{ if(typeof j.count==='number') showCount(j.count); ok(); })
      .catch(()=>{ out.className='note'; out.textContent='Versturen lukte niet. Probeer later opnieuw.'; })
      .finally(()=>btn.disabled=false);
   });
