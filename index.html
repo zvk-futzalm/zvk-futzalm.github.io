@@ -1234,7 +1234,8 @@ $('#joinForm').addEventListener('submit',e=>{ e.preventDefault();
   const LF=[];
   if(nP>=3){
     const byGoals=played.slice().sort((x,y)=>(y.hs+y.as)-(x.hs+x.as)), lab=m=>`${m.home?m.hs:m.as}-${m.home?m.as:m.hs} tegen ${m.opp}`, top=byGoals[0];
-    if(byGoals[1].hs+byGoals[1].as<top.hs+top.as) LF.push({q:'Welke match had dit seizoen de meeste goals?',...shuffle([lab(top),lab(byGoals[1]),lab(byGoals[2])]),extra:`${top.hs+top.as} goals in één match!`});
+    const others=[...new Set(byGoals.slice(1).map(m=>m.opp).filter(o=>o!==top.opp))].slice(0,2);
+    if(byGoals[1].hs+byGoals[1].as<top.hs+top.as&&others.length===2) LF.push({q:'Tegen wie speelden we de match met de meeste goals dit seizoen?',...shuffle([top.opp,...others]),extra:`${lab(top)}: ${top.hs+top.as} goals in één match!`});
     const gf=played.reduce((a,m)=>a+(m.home?m.hs:m.as),0), ga=played.reduce((a,m)=>a+(m.home?m.as:m.hs),0), avg=gf/nP;
     LF.push({q:'Hoeveel goals scoren we gemiddeld per match?',...shuffle([nl(avg,1),nl(avg*.68,1),nl(avg*1.37,1)]),extra:`${gf} goals in ${nP} matchen.`});
     LF.push({fact:gf===ga?`Perfect in balans: we scoorden dit seizoen ${gf} goals en kregen er precies ${ga} tegen.`:`We scoorden dit seizoen al ${gf} goals en kregen er ${ga} tegen.`});
