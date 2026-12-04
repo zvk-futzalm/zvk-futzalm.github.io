@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="ZVK Futzalm: zalmroze futsalploeg in de LZV Cup, 2e klasse Brussel. Wedstrijden, stand, ploeg en shop.">
+<meta property="og:title" content="ZVK Futzalm"><meta property="og:image" content="thumb-b.jpg">
+<style>html,body{margin:0;padding:0}</style>
+<title>ZVK Futzalm</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!-- app on the home screen (works once the site has its own address) -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Futzalm">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1b2550">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>
+/* Layout: a futsal court as the page's spine. Hero = the court from above, sections read like a match program. */
+:root{
+  
+  /* Taken from the real shirt and crest: salmon stripes, royal-blue trim, navy crest */
+  --club:#1f4fd6;        /* royal blue: collar, sleeves, lettering */
+  --club-deep:#1b2550;   /* crest navy */
+  --pop:#f2665f;         /* salmon (zalm) */
+  --stripe:#f9b3ab;      /* pale salmon stripe */
+  --on-club:#ffffff;
+  --bg:#d6ebfa; --surface:#f1f8fe; --fg:#0f1f3d; --muted:#3f5577; --line:#b3d4ec;
+  /* Light: shallow water. Dark: deep sea. */
+  --hero-fg:#1b2550; --hero-tag:#1f4fd6; --nav:#1b2550;
+  --ok:#1f9d55; --bad:#d63a3a; --draw:#8a8fa8;
+  --f-display:"Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
+  --f-body:"Barlow", system-ui, -apple-system, Segoe UI, sans-serif;
+  --f-label:"Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0a0c18; --surface:#141729; --fg:#eef0fa; --muted:#a0a5c2; --line:#272b45; --hero-fg:#ffffff; --hero-tag:#cfe3ff; --nav:#1b2550; color-scheme:dark } }
+:root[data-theme="dark"]{ --bg:#0a0c18; --surface:#141729; --fg:#eef0fa; --muted:#a0a5c2; --line:#272b45; --hero-fg:#ffffff; --hero-tag:#cfe3ff; --nav:#1b2550; color-scheme:dark }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--club-deep)}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-transform:uppercase;line-height:.92;margin:0;text-wrap:balance;letter-spacing:.01em}
+h2{font-size:clamp(2.4rem,6vw,4rem)}
+.label{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.12em;font-weight:600;font-size:.82rem;color:var(--muted)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+.ph{display:inline-block;font-family:var(--f-label);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:.1em .5em;border:1.5px dashed currentColor;border-radius:4px;opacity:.85;vertical-align:middle;white-space:nowrap}
+section{padding-block:clamp(56px,9vw,104px)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:32px}
+
+/* Nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--club-deep);color:var(--on-club)}
+.nav .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.brand img{height:40px;width:auto;flex:none}
+.badge.logo img{height:72px;width:auto}
+.badge img{height:72px;width:auto}
+.badge.logo{background:none;width:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-display);font-weight:900;font-size:1.5rem;letter-spacing:.03em}
+.crest{width:36px;height:36px;flex:none}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.08em;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:6px;opacity:.85}
+.nav ul a:hover,.nav ul a.on{opacity:1;background:rgba(255,255,255,.12)}
+.theme-btn{order:3;margin-left:12px;width:40px;height:40px;border-radius:50%;border:0;background:none;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.theme-btn:focus-visible{outline:none}
+@media (hover:hover){.theme-btn:hover{background:rgba(255,255,255,.12)}}
+.theme-btn .moon{display:none}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .theme-btn .moon{display:block} :root:not([data-theme="light"]) .theme-btn .sun{display:none} }
+:root[data-theme="dark"] .theme-btn .moon{display:block} :root[data-theme="dark"] .theme-btn .sun{display:none}
+.menu-btn{display:none;margin-left:auto;background:none;border:0;color:inherit;font:inherit;font-family:var(--f-label);text-transform:uppercase;letter-spacing:.1em;font-weight:700;padding:8px;cursor:pointer}
+@media (max-width:820px){
+  .menu-btn{display:block}
+  .nav ul{position:absolute;top:60px;left:0;right:0;flex-direction:column;background:var(--club-deep);padding:8px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));display:none}
+  .nav ul.open{display:flex}
+  .nav ul a{display:block;padding:12px}
+}
+
+/* Hero */
+.hero{color:var(--hero-fg);isolation:isolate;position:relative;overflow:hidden;padding-block:clamp(40px,7vw,80px) 0}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(4.2rem,14vw,10.5rem);font-weight:900;line-height:.82;color:var(--pop);-webkit-text-stroke:clamp(3px,.6vw,6px) #1b2550;paint-order:stroke fill;text-shadow:0 6px 0 #1b2550}
+.hero h1 .z{color:#fff;display:inline-block;animation:kick 1s cubic-bezier(.2,1.6,.4,1) .2s both}
+.hero .tag{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.18em;font-weight:700;font-size:.95rem;opacity:.9}
+.hero p.lead{font-size:clamp(1.2rem,2.2vw,1.5rem);max-width:26ch;margin:18px 0 26px;font-weight:500;color:var(--hero-fg);text-wrap:balance}
+.hero .tag{color:var(--hero-tag)}
+.hero>.wrap{position:relative;z-index:2}
+.roam{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+.ffish{position:absolute;left:0;top:0;will-change:transform;pointer-events:auto;cursor:pointer;background:none;border:0;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px;color:inherit;-webkit-tap-highlight-color:transparent}
+.ffish svg{display:block;filter:drop-shadow(0 3px 6px rgba(14,21,51,.35))}
+.ff-tip{font-family:var(--f-label);font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;background:#ffd76a;color:#1b2550;border-radius:999px;padding:3px 9px;box-shadow:0 4px 10px rgba(14,21,51,.25);animation:ffbob 1.4s ease-in-out infinite}
+@keyframes ffbob{50%{transform:translateY(-3px) scale(1.06)}}
+.ffish:hover .ff-tip,.ffish:focus-visible .ff-tip{background:var(--pop);color:#fff}
+.ffpop{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;width:min(440px,calc(100% - 32px));background:linear-gradient(150deg,var(--club-deep),#1f4fd6);color:#fff;border-radius:20px;padding:20px 20px 18px;box-shadow:0 20px 50px rgba(6,10,26,.45);animation:ffin .3s ease-out}
+.ffpop[hidden]{display:none}
+@keyframes ffin{from{opacity:0;transform:translate(-50%,20px)}}
+.ffpop .label{color:#ffd76a}
+.ff-q{font-family:var(--f-display);font-size:1.6rem;line-height:1.05;text-transform:uppercase;margin:8px 34px 14px 0}
+.ff-x{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1.3rem;cursor:pointer}
+.ff-opts{display:flex;flex-wrap:wrap;gap:8px}
+.ff-o{font-family:var(--f-label);font-weight:700;font-size:1rem;letter-spacing:.04em;padding:9px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer}
+.ff-o:hover:not(:disabled){background:rgba(255,255,255,.14)}
+.ff-o.ok{background:#1f9d55;border-color:#1f9d55}
+.ff-o.no{background:#d63a3a;border-color:#d63a3a}
+.ff-o.dim{opacity:.45}
+.ff-res{margin:12px 0 0;min-height:1.2em}
+.roam path{stroke:rgba(255,255,255,.7);stroke-width:1.4}
+.roam .b path{fill:#1f4fd6}.roam .lb path{fill:#4f86ff}.roam .s path{fill:var(--pop)}
+.hero{padding-bottom:clamp(48px,7vw,88px)}
+@keyframes bob{50%{transform:translateY(-8px) rotate(3deg)}}
+.hero .btn.ghost{color:var(--hero-fg)}
+.hero .btn.primary{background:var(--pop);color:#1b2550}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-label);text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-size:1rem;padding:13px 22px;border-radius:999px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s ease, background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--pop);color:var(--club-deep)}
+.btn.ghost{border-color:currentColor;color:inherit;background:transparent}
+.hero{--hero-fg:#fff;--hero-tag:#ffd2cc;background:#0e1533;min-height:min(92vh,820px);display:flex;flex-direction:column;justify-content:flex-end}
+.hero>.wrap{flex:1;align-content:center;width:100%}
+.hero-vid{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-vid video{width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+.hero-vid::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,21,51,.88) 0%,rgba(14,21,51,.55) 55%,rgba(14,21,51,.35) 100%),linear-gradient(180deg,rgba(14,21,51,.2),rgba(14,21,51,.7))}
+.crest-box{position:absolute;top:clamp(16px,2.5vw,28px);right:clamp(16px,2.5vw,32px);z-index:3}
+.crest{width:84px;opacity:.92;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5));animation:bob 4s ease-in-out infinite}
+@media (max-width:760px){.hero{min-height:calc(100vw*4/3 + 60px)}.crest-box{display:none}.hero-vid video{transform:none}.hero-vid::after{background:linear-gradient(180deg,rgba(14,21,51,.55),rgba(14,21,51,.85))}}
+@media (prefers-reduced-motion:reduce){.hero-vid video{display:none}.hero-vid{background:url(video/hero-poster.jpg) center/cover}}
+@keyframes kick{from{transform:translateY(-40px) rotate(-12deg)}to{transform:none}}
+@media (max-width:820px){ .hero .wrap{grid-template-columns:1fr} }
+
+/* Next match */
+.next{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,36px);display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;margin-top:-1px}
+.team{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-width:0}
+.team b{font-family:var(--f-display);font-size:clamp(1.4rem,3.5vw,2.2rem);text-transform:uppercase;line-height:1}
+.badge{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:1.6rem}
+.badge.home{background:var(--club);color:var(--on-club)}
+.badge.away{background:var(--line);color:var(--muted)}
+.badge.opp{background:none;width:auto}
+.badge.opp .ob{width:auto;height:72px}
+.ob{display:inline-grid;place-items:center;flex:none;width:28px;height:28px}
+.ob svg,.ob img{height:100%;width:auto;max-width:100%;display:block}
+.badge.opp .ob svg,.badge.opp .ob img{height:72px;max-width:none}
+.ob img{object-fit:contain}
+.oc-t{font-family:var(--f-display);font-weight:900}
+.tn{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.tn>span:last-child{min-width:0}
+td .ob img{height:28px!important;width:auto}
+.m .t .tn{display:flex;gap:8px;line-height:1.2;margin:3px 0}
+.m .ob{width:22px;height:22px}
+.m .ob img{height:22px!important;width:auto}
+.m .t small{margin-top:4px}
+.vs{text-align:center}
+.count{display:flex;gap:10px;justify-content:center;font-variant-numeric:tabular-nums}
+.count div{display:flex;flex-direction:column;align-items:center;min-width:52px}
+.count b{font-family:var(--f-display);font-size:clamp(2rem,5vw,3rem);line-height:1;color:var(--club)}
+.count small{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;color:var(--muted)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .count b{color:var(--pop)} }
+:root[data-theme="dark"] .count b{color:var(--pop)}
+.meta{margin-top:12px;color:var(--muted);font-size:.95rem}
+.h2h{margin-top:10px;font-size:.92rem;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.h2h .r{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font-family:var(--f-label);font-weight:700;font-size:.8rem;color:#fff}
+.h2h .r.W{background:#1f9d55}.h2h .r.V{background:#d63a3a}.h2h .r.D{background:#8a90a8}
+.cal-add{margin-top:12px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.cal-add .label{width:100%;text-align:center}
+.cal-add a{font-family:var(--f-label);font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--club);border:1.5px solid var(--club);border-radius:999px;padding:6px 14px;cursor:pointer}
+.cal-add a:hover{background:var(--club);color:#fff}
+@media (max-width:640px){ .next{grid-template-columns:1fr 1fr} .vs{grid-column:1/-1;order:3} }
+
+/* Matches */
+.tabs{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px}
+.tabs button{border:0;background:none;color:var(--muted);font-family:var(--f-label);text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-size:.95rem;padding:9px 18px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--club);color:var(--on-club)}
+.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start}
+.grid2>*{min-width:0}
+@media (max-width:900px){ .grid2{grid-template-columns:1fr} }
+.match-list{display:flex;flex-direction:column;gap:10px}
+.det-btn{font:inherit;font-family:var(--f-label);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.85em;background:none;border:0;padding:0;color:var(--club);cursor:pointer}
+.det-btn span{display:inline-block;transition:transform .2s}
+.m.open .det-btn span{transform:rotate(180deg)}
+.mdet{margin-top:-6px;border-radius:0 0 16px 16px;background:var(--surface);border:1.5px solid var(--line);border-top:0;padding:14px 18px 16px;animation:detin .25s ease-out}
+.mdet[hidden]{display:none}
+@keyframes detin{from{opacity:0;transform:translateY(-6px)}}
+.mdet-in{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+@media (max-width:620px){.mdet-in{grid-template-columns:1fr}}
+.plist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.plist li{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;font-size:.92rem}
+.plist .nr{font-family:var(--f-display);color:var(--pop);font-size:1.05rem}
+.plist em{font-style:normal;font-family:var(--f-label);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-left:4px}
+.plist .ga{white-space:nowrap}
+.also{margin:8px 0 0;font-size:.88rem;color:var(--muted)}
+.m{display:grid;grid-template-columns:84px 1fr auto;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;animation:rise .4s ease both}
+.m .d{font-family:var(--f-label);text-transform:uppercase;font-weight:700;letter-spacing:.06em;line-height:1.15}
+.m .d small{display:block;color:var(--muted);font-weight:500}
+.m .t{min-width:0;font-weight:600}
+.m .t small{display:block;color:var(--muted);font-weight:400;font-size:.88rem}
+.score{font-family:var(--f-display);font-size:1.7rem;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:10px}
+.res{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;font-family:var(--f-label);font-weight:700;font-size:.85rem;color:#fff}
+.res.W{background:var(--ok)}.res.L{background:var(--bad)}.res.D{background:var(--draw)}
+@keyframes rise{from{opacity:.001;transform:translateY(8px)}to{opacity:1;transform:none}}
+.table-wrap{overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 7px;text-align:right;white-space:nowrap}
+td:first-child,th:first-child{padding-left:14px}
+td:last-child,th:last-child{padding-right:14px}
+td:nth-child(2){white-space:normal;line-height:1.2}
+th{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;color:var(--muted);border-bottom:1px solid var(--line)}
+td:nth-child(2),th:nth-child(2){text-align:left;width:100%}
+td:first-child,th:first-child{text-align:left;color:var(--muted)}
+tr.promo td{background:color-mix(in srgb,#1f9d55 20%,transparent)}
+tr.releg td{background:color-mix(in srgb,#d63a3a 18%,transparent)}
+tr.promo td:first-child{box-shadow:inset 4px 0 0 #1f9d55}
+tr.releg td:first-child{box-shadow:inset 4px 0 0 #d63a3a}
+.tbl-key{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.8rem;color:var(--muted)}
+.tbl-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+tr.us td{background:color-mix(in srgb,var(--club) 14%,transparent);font-weight:700}
+tr+tr td{border-top:1px solid var(--line)}
+td:last-child{font-weight:700}
+@media (max-width:620px){
+  th,td{padding:9px 4px;font-size:.88rem}
+  th{font-size:.7rem;letter-spacing:.04em}
+  td:first-child,th:first-child{padding-left:10px}
+  td:last-child,th:last-child{padding-right:10px}
+  td .tn{gap:6px}
+  td .ob{width:22px;height:22px}
+  td .ob img{height:22px!important}
+}
+.form-strip{display:flex;gap:6px;margin-top:14px;align-items:center;flex-wrap:wrap}
+
+/* Squad */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:7px 14px;font-family:var(--f-label);text-transform:uppercase;letter-spacing:.08em;font-weight:600;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.kings{display:grid;gap:14px;margin-bottom:22px}
+.king{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:auto 1fr auto;gap:clamp(14px,2vw,24px);align-items:center;padding:14px 18px;min-height:128px;border-radius:18px;background:linear-gradient(120deg,var(--club-deep),#1f4fd6);color:#fff;box-shadow:0 12px 26px rgba(14,21,51,.2)}
+.kbg{position:absolute;top:0;bottom:0;right:66px;width:min(46%,300px);height:100%;z-index:-1;opacity:.95;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 92%,transparent)}
+@media (max-width:760px){.king{padding-bottom:96px}.kbg{top:auto;bottom:0;left:0;right:0;width:100%;height:96px;opacity:.95;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}}
+.king>*:not(.kbg){position:relative}
+.king img,.king .noph{width:clamp(92px,10vw,124px);height:clamp(92px,10vw,124px);border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--pop);background:#2a3670}
+.king .label{color:#ffd2cc;display:block}
+.king strong{display:block;font-family:var(--f-display);font-size:clamp(1.7rem,3vw,2.5rem);line-height:1;text-transform:uppercase;margin-top:2px}
+.king .label{font-size:clamp(.8rem,1.2vw,.95rem)}
+.king .val{font-family:var(--f-display);font-size:clamp(2.8rem,5vw,4rem);line-height:.9;text-align:right;color:var(--pop)}
+.king .val small{display:block;font-family:var(--f-label);font-size:clamp(.75rem,1.1vw,.9rem);letter-spacing:.1em;text-transform:uppercase;color:#fff;opacity:.8}
+.squad{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+@media (max-width:520px){ .squad{grid-template-columns:1fr 1fr;gap:10px} .front b{font-size:1.25rem} .front .num{font-size:4rem} .face{padding:12px} .stats div b{font-size:1.5rem} }
+.card{perspective:900px;aspect-ratio:3/4;max-width:100%;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.card .in{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+.front{background:linear-gradient(160deg,var(--club) 0%,var(--club-deep) 100%);color:var(--on-club)}
+.front .num{position:absolute;top:6px;right:12px;font-family:var(--f-display);font-weight:900;font-size:5.5rem;line-height:1;opacity:.22}
+.front .sil{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:58%;opacity:.35}
+.front b{font-family:var(--f-display);font-size:1.7rem;text-transform:uppercase;line-height:.95;position:relative}
+.front .pos{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--pop);position:relative}
+.back{background:var(--surface);border:1px solid var(--line);transform:rotateY(180deg);justify-content:space-between}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stats div b{display:block;font-family:var(--f-display);font-size:2rem;line-height:1;color:var(--club)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .stats div b{color:var(--pop)} }
+:root[data-theme="dark"] .stats div b{color:var(--pop)}
+.stats small{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-size:.75rem}
+.front .ph-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .5s ease}
+.front.has-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(27,37,80,.55) 65%,rgba(27,37,80,.95) 100%)}
+.front.has-photo>*:not(.ph-img){z-index:1}
+.front.has-photo .num{top:auto;bottom:10px;right:12px;font-size:2.6rem;opacity:.95;color:var(--pop)}
+.card:hover .ph-img{transform:scale(1.05)}
+
+/* About band */
+.band{background:var(--club-deep);color:var(--on-club)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:36px}
+.facts div{border-top:2px solid var(--pop);padding-top:12px}
+.facts b{display:block;font-family:var(--f-display);font-size:clamp(2.6rem,6vw,4rem);line-height:1}
+.facts span{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.08em;opacity:.85}
+.band p{max-width:62ch;font-size:1.1rem;opacity:.92}
+@media (max-width:760px){ .facts{grid-template-columns:1fr 1fr} }
+
+/* Gallery */
+.spag .shot{flex-basis:min(70%,300px);aspect-ratio:3/4}
+.spag .shot::after{display:none}
+.shot.wide{flex-basis:min(88%,560px);aspect-ratio:4/3}
+.lb{cursor:zoom-in}
+.shot.wide::after{display:none}
+.zotm-band{background:linear-gradient(160deg,var(--club-deep),#0e1533);color:#fff;position:relative;overflow:hidden}
+.zotm-band::before{content:"";position:absolute;inset:-40% -10% auto auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,60,.22),transparent 65%)}
+.zotm-band .label{color:#ffd76a}
+.zotm-band h2{font-size:clamp(3.4rem,10vw,6.5rem);background:linear-gradient(180deg,#ffe58a,#d9a521);-webkit-background-clip:text;background-clip:text;color:transparent}
+.zotm-band p{max-width:52ch;opacity:.9}
+.zotm-band .note{color:#c9d2f0}
+.zotm-head{display:flex;gap:24px;align-items:center;margin-bottom:34px;position:relative}
+.trophy{font-size:clamp(3.5rem,9vw,6rem);animation:shine 3s ease-in-out infinite;filter:drop-shadow(0 0 20px rgba(255,200,60,.5))}
+@keyframes shine{50%{transform:rotate(-8deg) scale(1.06)}}
+.zrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px;position:relative}
+.zotm-grid{display:flex;gap:18px;position:relative;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:18px 8px 22px;scrollbar-width:thin}
+.zotm-grid .zcard{flex:0 0 min(64%,250px);scroll-snap-align:start}
+.zcard{position:relative;margin:0;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#ffe58a,#c98f12);padding:6px;transform:rotate(var(--r,0deg));transition:transform .3s ease, box-shadow .3s;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.zcard:hover{transform:rotate(0) translateY(-6px) scale(1.03);z-index:1}
+.zcard img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+.zcard figcaption{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.zcard .zb{font-family:var(--f-display);font-size:1.4rem;color:#1b2550;background:#ffd76a;border-radius:8px;padding:2px 8px;line-height:1.1}
+.zcard .zn{font-family:var(--f-label);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;background:rgba(14,21,51,.8);color:#fff;border-radius:999px;padding:3px 10px}
+.zboard{list-style:none;margin:0 0 30px;padding:0;display:flex;flex-wrap:wrap;gap:10px;position:relative}
+.zboard li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,215,106,.3);border-radius:999px;padding:6px 14px}
+.zboard li.top{background:linear-gradient(90deg,#ffe58a,#d9a521);color:#1b2550;border-color:transparent}
+.zboard b{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.06em}
+.zboard .zx{font-family:var(--f-display);font-size:1.3rem}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(6,10,26,.92);display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:100%;max-height:86vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb-x,.lb-nav{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:1.3rem;cursor:pointer}
+.lb-x{top:calc(16px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px))}
+.lb-prev{left:max(16px,env(safe-area-inset-left,0px));top:50%}
+.lb-next{right:max(16px,env(safe-area-inset-right,0px));top:50%}
+.gallery{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.shot{flex:0 0 min(78%,360px);scroll-snap-align:start;aspect-ratio:4/5;max-width:100%;border-radius:16px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:16px;color:#fff;font-family:var(--f-display);font-size:1.5rem;text-transform:uppercase}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55))}
+.shot span{position:relative;z-index:1;line-height:1}
+.gal-ctrl{display:flex;gap:8px}
+.round{display:inline-grid;place-items:center;padding:0;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font-size:1.2rem;cursor:pointer}
+
+/* Shop: customise the club shirt */
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.shop>*{min-width:0}
+@media (max-width:860px){ .shop{grid-template-columns:1fr} }
+.shop-view{background:linear-gradient(160deg,var(--club-deep),#1f4fd6);border-radius:22px;padding:18px;color:#fff}
+.shop-tabs{display:flex;gap:6px;margin-bottom:10px}
+.shop-tabs button{font-family:var(--f-label);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;border:1.5px solid rgba(255,255,255,.4);background:none;color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+.shop-tabs button[aria-selected="true"]{background:#fff;color:var(--club-deep);border-color:#fff}
+.shop-stage{display:grid;place-items:center;min-height:300px}
+.shirt{width:min(100%,380px);height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.shirt[hidden]{display:none}
+.sh-brand{font-family:var(--f-body);font-weight:800;font-size:11px;fill:#1b2550}
+.sh-tiny{font-family:var(--f-label);font-weight:700;font-size:5.4px;fill:#2d4a12}
+.sh-club{font-family:var(--f-display);font-weight:900;font-size:31px;fill:#fbd3cd;stroke:#1b2550;stroke-width:2.6px;paint-order:stroke}
+.sh-small{font-family:var(--f-label);font-weight:700;font-size:8px;letter-spacing:.06em;fill:#1f3a9e}
+.sh-name{font-family:var(--f-display);font-weight:900;font-size:30px;letter-spacing:1px;fill:#1f3a9e}
+.sh-nr{font-family:var(--f-display);font-weight:900;font-size:128px;fill:#1f3a9e}
+.sh-spons{font-family:var(--f-body);font-weight:800;font-size:20px;letter-spacing:5px;fill:#1b2550}
+.shop-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.shop-price b{font-family:var(--f-display);font-size:2rem;color:var(--pop)}
+.shop-count{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:8px}
+.sc-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sc-n{font-family:var(--f-display);font-size:1.7rem;line-height:1}
+.sc-n b{color:var(--pop)}
+.sc-bar{height:12px;border-radius:999px;background:color-mix(in srgb,var(--club) 14%,transparent);overflow:hidden}
+.sc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--club),var(--pop));border-radius:inherit;transition:width .6s ease}
+.shop-count.full .sc-bar i{background:#2fb36b}
+.shop-admin{border:1.5px dashed var(--line);border-radius:14px;padding:12px 16px}
+.shop-admin[hidden]{display:none}
+.shop-admin ol{margin:8px 0;padding-left:1.2em;display:grid;gap:6px;font-size:.92rem}
+.shop-admin li strong{display:block}
+.sa-act{display:flex;align-items:center;gap:12px;margin-top:4px}
+.sa-paid{display:inline-flex;flex-direction:row;align-items:center;gap:6px;cursor:pointer;text-transform:none;letter-spacing:0;font-family:var(--f-body);color:var(--fg)}
+.sa-paid input{width:18px;height:18px;padding:0;accent-color:#2fb36b;margin:0}
+.shop-admin li button.sure{background:var(--pop);border-color:var(--pop);color:#fff}
+.shop-admin li button{font:inherit;font-size:.8rem;border:1px solid var(--line);background:none;color:var(--fg);border-radius:999px;padding:1px 10px;cursor:pointer}
+
+/* Join */
+.join{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.join>*{min-width:0}
+@media (max-width:860px){ .join{grid-template-columns:1fr} }
+.slots{display:flex;flex-direction:column;gap:10px;margin:22px 0}
+.slot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.slot b{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.06em;font-size:1.1rem}
+form{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,32px);display:flex;flex-direction:column;gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-family:var(--f-label);text-transform:uppercase;letter-spacing:.08em;font-weight:600;font-size:.85rem;color:var(--muted)}
+input,select,textarea{font:inherit;font-family:var(--f-body);text-transform:none;letter-spacing:0;font-size:1rem;color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px}
+input:focus,select:focus,textarea:focus{border-color:var(--club);outline:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){ .row2{grid-template-columns:1fr} }
+.note{font-size:.9rem;color:var(--muted)}
+.done{background:color-mix(in srgb,var(--ok) 15%,transparent);border-radius:10px;padding:12px 14px;font-weight:600}
+
+/* Instagram */
+.ig{background:linear-gradient(120deg,var(--club) 0%,var(--club-deep) 100%);color:var(--on-club);border-radius:24px;padding:clamp(28px,6vw,56px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;position:relative;overflow:hidden}
+.ig h2{font-size:clamp(2.2rem,6vw,3.6rem)}
+.ig .handle{font-family:var(--f-label);font-size:1.3rem;letter-spacing:.04em;color:var(--pop);font-weight:700}
+
+footer{padding-block:40px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+
+
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+.m.today{border-color:var(--pop);box-shadow:0 0 0 2px color-mix(in srgb,var(--pop) 35%,transparent)}
+.live{display:inline-block;background:var(--pop);color:var(--club-deep);font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.78rem;padding:3px 10px;border-radius:999px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.sortbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card .fp{position:absolute;top:12px;left:14px;font-family:var(--f-label);font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;background:var(--pop);color:var(--club-deep);padding:2px 8px;border-radius:999px;z-index:1}
+.card .big{position:relative;font-family:var(--f-display);font-size:2.6rem;line-height:1;color:var(--pop)}
+.card .big small{font-family:var(--f-label);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--on-club);opacity:.8;margin-left:4px}
+.story p{margin:14px 0 0;max-width:60ch}
+.story p:first-child{margin-top:18px}
+.club-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.club-grid>*{min-width:0}
+.teamfoto{margin:0;transform:rotate(2deg);background:#fff;padding:10px 10px 14px;border-radius:6px;box-shadow:0 20px 40px rgba(0,0,0,.35);transition:transform .3s}
+.teamfoto:hover{transform:rotate(0) scale(1.02)}
+.teamfoto img{display:block;width:100%;height:auto;border-radius:3px}
+.teamfoto figcaption{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.1em;color:#1b2550;font-weight:600;font-size:.85rem;margin-top:8px;text-align:center}
+@media (max-width:820px){ .club-grid{grid-template-columns:1fr} .teamfoto{transform:rotate(1deg)} }
+/* Kit section */
+.sponsors{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.sponsors span{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-weight:600}
+.spons-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
+.spons{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:170px;padding:20px;border-radius:18px;background:var(--surface);border:1.5px solid var(--line);text-decoration:none;color:var(--fg);overflow:hidden;transition:transform .25s, border-color .25s, box-shadow .25s}
+.spons::before{content:"";position:absolute;inset:auto -30% -60% auto;width:160px;height:160px;border-radius:50%;background:var(--pop);opacity:.12;transition:transform .4s}
+a.spons:hover{transform:translateY(-4px);border-color:var(--pop);box-shadow:0 14px 30px rgba(27,37,80,.15)}
+a.spons:hover::before{transform:scale(1.6)}
+.spons:has(.sp-logo){padding-left:128px;min-height:150px}
+.spons .sp-logo{position:absolute;left:22px;top:50%;transform:translateY(-50%);width:88px;height:88px;border-radius:16px;object-fit:cover;background:#fff;box-shadow:0 6px 16px rgba(27,37,80,.15)}
+.spons .mark{font-family:var(--f-display);font-size:2rem;line-height:.95;text-transform:uppercase;position:relative}
+.spons .role{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.1em;font-size:.78rem;color:var(--muted);position:relative}
+.spons .go{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.85rem;color:var(--club);position:relative}
+.spons.cta{background:var(--club-deep);color:#fff;border-color:var(--club-deep)}
+.spons.cta .role{color:var(--stripe)}.spons.cta .go{color:var(--pop)}
+/* Calendar */
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:nowrap}
+.cal-head>div:first-child{min-width:0}
+.cal-head .gal-ctrl{flex:none}
+.cal-title{font-family:var(--f-display);font-size:clamp(1.8rem,4vw,2.6rem);text-transform:uppercase;line-height:1;white-space:nowrap}
+@media (max-width:520px){.cal-title{font-size:1.55rem}.cal-head .round{width:40px;height:40px}#calToday{padding:0 10px!important}}
+.months{display:flex;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;border-radius:18px}
+.months::-webkit-scrollbar{display:none}
+.month{flex:0 0 100%;scroll-snap-align:start;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(12px,2.5vw,22px)}
+.dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow span{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.1em;font-size:.75rem;color:var(--muted);text-align:center;padding-bottom:6px}
+.day{aspect-ratio:1/1;max-width:100%;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:6px;cursor:default;min-width:0;position:relative}
+.day.empty{border:0;background:none}
+.day .n{font-weight:600;font-size:.95rem;line-height:1}
+.day.has{cursor:pointer}
+.day.home{background:var(--pop);border-color:var(--pop);color:#1b2550}
+.day.away{background:var(--club);border-color:var(--club);color:#fff}
+.day.train{box-shadow:inset 0 -4px 0 var(--ok)}
+.day.train:not(.home):not(.away){background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:none}
+.day.today{outline:2.5px solid var(--fg);outline-offset:1px}
+.day .tg{font-family:var(--f-label);font-weight:700;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;line-height:1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.day[aria-pressed="true"]{transform:scale(1.06);box-shadow:0 8px 18px rgba(27,37,80,.3);z-index:1}
+.day.has:hover{transform:scale(1.04)}
+.months{align-items:flex-start}
+@media (min-width:700px){ .day{aspect-ratio:auto;min-height:104px;justify-content:flex-start;gap:4px} }
+.day .op,.day .vn{font-size:.78rem;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.day .op{font-weight:700}.day .vn{opacity:.85}
+@media (max-width:699px){ .day .op,.day .vn{display:none} }
+.mlist{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.mlist li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg);cursor:pointer}
+.mlist li>*{min-width:0}
+.mlist .dd{font-family:var(--f-display);font-size:1.7rem;line-height:1;text-align:center;min-width:2.2ch}
+.mlist .dd small{display:block;font-family:var(--f-label);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.mlist .who{font-weight:600}.mlist .where{font-size:.88rem;color:var(--muted)}
+.mlist .chip2{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.78rem;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.mlist .chip2.train{background:var(--ok);color:#fff}
+.mlist .chip2.home{background:var(--pop);color:#1b2550}.mlist .chip2.away{background:var(--club);color:#fff}
+.mlist li.sel{outline:2.5px solid var(--pop);outline-offset:-1px}
+.months{transition:height .3s ease}
+.mlist .none{color:var(--muted);font-size:.92rem;background:none;cursor:default;display:block;padding:0}
+@media (max-width:520px){ .dow,.days{gap:3px} .day{padding:4px;border-radius:7px} .day .tg{font-size:.58rem} .day .n{font-size:.82rem} }
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:.88rem;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot span{text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.history{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.history>div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px}
+.history b{display:block;font-family:var(--f-display);font-size:3rem;line-height:1;color:var(--pop)}
+.history .s{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.1em;opacity:.8}
+.history .r{font-variant-numeric:tabular-nums;opacity:.9;margin-top:6px}
+@media (max-width:760px){ .history{grid-template-columns:1fr} }
+</style>
+
+<nav class="nav" aria-label="Hoofdmenu">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img src="data:image/webp;base64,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" alt="" width="24" height="40">
+      Futzalm
+    </a>
+    <button class="theme-btn" id="themeBtn" aria-label="Wissel tussen licht en donker"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="sun" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-5v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg></button>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul id="menu">
+      <li><a href="#matches">Wedstrijden</a></li>
+      <li><a href="#kalender">Kalender</a></li>
+      <li><a href="#squad">Ploeg</a></li>
+      <li><a href="#zotm">ZOTM</a></li>
+      <li><a href="#club">Club</a></li>
+      <li><a href="#spaghetti">Feest</a></li>
+                  <li><a href="#shop">Shop</a><a href="#join">Meespelen</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-vid" aria-hidden="true"><video id="heroVid" autoplay muted loop playsinline preload="auto"></video><script>(()=>{const v=document.getElementById('heroVid'),m=matchMedia('(max-width:760px)').matches;v.poster=m?'video/hero-poster-m.jpg':'video/hero-poster.jpg';v.src=m?'video/hero-loop-m.mp4':'video/hero-loop.mp4'})()</script></div>
+  <div class="wrap">
+    <div>
+      <div class="tag">ZVK · LZV Cup · 2e Klasse Brussel</div>
+      <h1><span class="z">Fut</span><br>zalm</h1>
+      <p class="lead">Een zalm zwemt tegen de stroom in, en wij ook.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#matches">Volgende match</a>
+        <a class="btn ghost" href="#squad">Bekijk de ploeg</a>
+      </div>
+    </div>
+    <div class="crest-box" aria-hidden="true"><img class="crest" src="img/t/logo-m.webp" fetchpriority="high" alt="Logo ZVK Futzalm" width="297" height="489"></div>
+  </div>
+</header>
+
+<main>
+  <section id="matches">
+    <div class="wrap">
+      <div class="label" style="margin-bottom:10px" id="nextLabel">Volgende wedstrijd</div>
+      <div class="next">
+        <div class="team"><div class="badge home" id="homeBadge">F</div><b id="homeName">Futzalm</b><span class="label">Thuis</span></div>
+        <div class="vs">
+          <div class="count" id="countdown" aria-live="off">
+            <div><b data-u="d">0</b><small>dagen</small></div>
+            <div><b data-u="h">0</b><small>uur</small></div>
+            <div><b data-u="m">0</b><small>min</small></div>
+            <div><b data-u="s">0</b><small>sec</small></div>
+          </div>
+          <div class="meta" id="nextMeta"></div>
+          <div class="h2h" id="h2h"></div>
+          <div class="cal-add"><span class="label">Zet in je agenda</span><a id="gcal" target="_blank" rel="noopener">Google Agenda</a><a id="icsDl">iPhone / Outlook</a></div>
+        </div>
+        <div class="team"><div class="badge away" id="awayBadge">?</div><b id="awayName">Tegenstander</b><span class="label">Uit</span></div>
+      </div>
+
+      <div class="sec-head" style="margin-top:64px">
+        <h2>Wedstrijden</h2>
+        <div class="tabs" role="tablist" aria-label="Wedstrijden">
+          <button role="tab" id="tabRes" aria-selected="true">Uitslagen</button>
+          <button role="tab" id="tabFix" aria-selected="false">Kalender</button>
+        </div>
+      </div>
+      <div class="grid2">
+        <div>
+          <div class="match-list" id="matchList"></div>
+          <p class="note" style="margin-top:12px">Bron: <a href="https://www.lzvcup.be/teams/detail/2267" target="_blank" rel="noopener">LZV Cup</a>, stand van 3 december 2026.</p>
+        </div>
+        <div>
+          <div class="label" style="margin-bottom:10px">Klassement 2e Klasse Brussel</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Ploeg</th><th>G</th><th>W</th><th>D</th><th>V</th><th>DS</th><th>Ptn</th></tr></thead>
+              <tbody id="tbl"></tbody>
+            </table>
+          </div>
+          <div class="tbl-key"><span><i style="background:#1f9d55"></i>Promotie</span><span><i style="background:#d63a3a"></i>Degradatie</span></div>
+          <div class="form-strip"><span class="label">Vorm</span><span id="form" style="display:flex;gap:6px"></span></div>
+          <p class="note"><a href="https://www.lzvcup.be/results/2/21/2" target="_blank" rel="noopener">Volledig klassement op LZV Cup ↗</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kalender" style="padding-top:0">
+    <div class="wrap">
+      <div class="cal-head">
+        <div><div class="label">Kalender</div><div class="cal-title" id="calTitle">December 2026</div></div>
+        <div class="gal-ctrl"><button class="round" id="calPrev" aria-label="Vorige maand"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="round" id="calToday" style="width:auto;padding:0 14px;border-radius:999px;font-family:var(--f-label);text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-size:.85rem">Vandaag</button><button class="round" id="calNext" aria-label="Volgende maand"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+      <div class="months" id="months" tabindex="0" aria-label="Kalender per maand, swipe voor andere maanden"></div>
+      <div class="legend"><span><i style="background:var(--pop)"></i>Thuismatch</span><span><i style="background:var(--club)"></i>Uitmatch</span><span><i style="background:var(--ok)"></i>Training</span></div>
+    </div>
+  </section>
+
+
+  <section id="squad">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>De ploeg</h2>
+        <div class="sortbar" id="filters">
+          <span class="label">Sorteer op</span>
+          <button class="chip" aria-pressed="true" data-k="g">Goals</button>
+          <button class="chip" aria-pressed="false" data-k="a">Assists</button>
+          <button class="chip" aria-pressed="false" data-k="m">Matchen</button>
+          <button class="chip" aria-pressed="false" data-k="n">Rugnummer</button>
+        </div>
+      </div>
+      <div class="kings" id="kings"></div>
+      <div class="squad" id="squadGrid"></div>
+    </div>
+  </section>
+
+  <section id="zotm" class="zotm-band">
+    <div class="wrap">
+      <div class="zotm-head">
+        <div class="trophy" aria-hidden="true">🏆</div>
+        <div>
+          <div class="label">Zalm of the Match</div>
+          <h2>ZOTM</h2>
+          <p>Na elke match kiest de ploeg de beste zalm van de avond. Die mag de gouden zalm mee naar huis nemen, tot de volgende match.</p>
+        </div>
+      </div>
+      <div class="label" style="margin-bottom:10px">Meeste gouden zalmen</div>
+      <ol class="zboard" id="zotmBoard"></ol>
+      <div class="zrow"><div class="label" style="margin:0">Alle gouden zalmen</div><div class="gal-ctrl"><button class="round" id="zPrev" aria-label="Vorige foto"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="round" id="zNext" aria-label="Volgende foto"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+      <div class="zotm-grid" id="zotmGrid" tabindex="0" aria-label="Foto's van de Zalm of the Match"></div>
+    </div>
+  </section>
+
+  <section class="band" id="club">
+    <div class="wrap">
+      <div class="label" style="color:inherit;opacity:.8;margin-bottom:12px">De club</div>
+      <div class="club-grid">
+        <div>
+          <h2>Tegen de<br>stroom in.</h2>
+          <div class="story">
+            <p>Futzalm werd in 2024 opgericht door twee vrienden, Dries en Ingmar. Het idee was simpel: een zaalvoetbalclub waar de vriendengroep elke week samen kan sporten en elkaar ziet.</p>
+            <p>De naam is een speelse mix van <b>futsal</b> en <b>zalm</b>. Die zalm staat voor “zoentjes aan lieve mama’s”, een knipoog binnen de vriendengroep.</p>
+            <p>In ons eerste seizoen eindigden we meteen op een knappe vierde plaats. We spelen in de 2e Klasse Brussel van de LZV Cup, een competitie voor liefhebbers van zaalvoetbal met gemiddeld een vijftiental ploegen per seizoen. Thuis spelen we meestal in de sporthal van Odisee Campus Parnas in Dilbeek.</p>
+            <p>Om het betaalbaar te houden voor de spelers ging Dries op zoek naar sponsors. De grootste steun komt uit de familie: zijn ouders van Apotheek De Maeyer en zijn grootouders, Oma &amp; Opa Dilbeek. Ook Vivium en Bee Bros steunen de club, en in ruil staan ze op onze shirts.</p>
+          </div>
+        </div>
+        <figure class="teamfoto"><img src="img/t/club.webp" data-full="img/club.jpg" decoding="async" alt="De spelers van ZVK Futzalm in het zalmroze shirt met hun supporters in de sporthal" width="1400" height="1050" loading="lazy" class="lb"><figcaption>De ploeg, seizoen 2026-2027</figcaption></figure>
+      </div>
+      <div class="facts">
+        <div><b data-to="20">0</b><span>Spelers in de kern</span></div>
+        <div><b data-to="49" id="factGoals">0</b><span>Goals dit seizoen</span></div>
+        <div><b data-to="12">0</b><span>Goals in onze grootste zege</span></div>
+        <div><b data-to="2024">0</b><span>Opgericht door Dries en Ingmar</span></div>
+      </div>
+      <div class="history">
+        <div><span class="s">2024-2025</span><b>4e</b><div class="r">12 W · 1 D · 9 V<br>145 voor · 107 tegen</div></div>
+        <div><span class="s">2025-2026</span><b>10e</b><div class="r">11 W · 1 D · 12 V<br>111 voor · 142 tegen</div></div>
+        <div><span class="s">2026-2027 · nu</span><b id="nowPos">8e</b><div class="r" id="nowRec">3 W · 1 D · 5 V<br>50 voor · 50 tegen</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sponsors">
+    <div class="wrap">
+      <div class="sec-head"><h2>Onze sponsors</h2><p class="note" style="max-width:40ch;margin:0">Zonder hen geen zalmroze shirt. Klik op een sponsor om naar hun website te gaan.</p></div>
+      <div class="spons-grid" id="sponsGrid"></div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Teamfoto's</h2>
+        <div class="gal-ctrl"><button class="round" id="galPrev" aria-label="Vorige foto"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="round" id="galNext" aria-label="Volgende foto"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+      <div class="gallery" id="gal" tabindex="0" aria-label="Teamfoto's">
+        <div class="shot wide"><img class="lb" src="img/t/team-6.webp" data-full="img/team-6.jpg" decoding="async" alt="Ploegfoto 2026-2027" loading="lazy"></div>
+        <div class="shot wide"><img class="lb" src="img/t/team-3.webp" data-full="img/team-3.jpg" decoding="async" alt="Met de trofee" loading="lazy"></div>
+        <div class="shot wide"><img class="lb" src="img/t/team-2.webp" data-full="img/team-2.jpg" decoding="async" alt="Na de match" loading="lazy"></div>
+        <div class="shot wide"><img class="lb" src="img/t/team-5.webp" data-full="img/team-5.jpg" decoding="async" alt="Volle bank" loading="lazy"></div>
+        <div class="shot wide"><img class="lb" src="img/t/team-1.webp" data-full="img/team-1.jpg" decoding="async" alt="Onder de basketbalring" loading="lazy"></div>
+        <div class="shot wide"><img class="lb" src="img/t/team-4.webp" data-full="img/team-4.jpg" decoding="async" alt="Met onze supporters" loading="lazy"></div>
+        <div class="shot wide"><img class="lb" src="img/t/team-7.webp" data-full="img/team-7.jpg" decoding="async" alt="Zalmen in de wei" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="spaghetti">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="label">Clubfeest</div><h2>Spaghetti&shy;festijn</h2></div>
+        <div class="gal-ctrl"><button class="round" id="spagPrev" aria-label="Vorige foto"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="round" id="spagNext" aria-label="Volgende foto"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        <p class="note" style="max-width:44ch;margin:0">Een zonnige dag in de tuin, lange tafels, zelfgemaakte saus en zalmen achter het fornuis. <b>Volgende editie: rond april of mei 2027.</b> Meer info volgt.</p>
+      </div>
+      <div class="gallery spag" id="spag" tabindex="0" aria-label="Foto's van het spaghettifestijn">
+        <div class="shot"><img class="lb" src="img/t/spaghetti-0.webp" data-full="img/spaghetti-0.jpg" decoding="async" alt="Foto van het spaghettifestijn" loading="lazy"></div>
+        <div class="shot"><img class="lb" src="img/t/spaghetti-1.webp" data-full="img/spaghetti-1.jpg" decoding="async" alt="Foto van het spaghettifestijn" loading="lazy"></div>
+        <div class="shot"><img class="lb" src="img/t/spaghetti-2.webp" data-full="img/spaghetti-2.jpg" decoding="async" alt="Foto van het spaghettifestijn" loading="lazy"></div>
+        <div class="shot"><img class="lb" src="img/t/spaghetti-4.webp" data-full="img/spaghetti-4.jpg" decoding="async" alt="Foto van het spaghettifestijn" loading="lazy"></div>
+        <div class="shot"><img class="lb" src="img/t/spaghetti-5.webp" data-full="img/spaghetti-5.jpg" decoding="async" alt="Foto van het spaghettifestijn" loading="lazy"></div>
+        <div class="shot"><img class="lb" src="img/t/spaghetti-6.webp" data-full="img/spaghetti-6.jpg" decoding="async" alt="Foto van het spaghettifestijn" loading="lazy"></div>
+        <div class="shot"><img class="lb" src="img/t/spaghetti-7.webp" data-full="img/spaghetti-7.jpg" decoding="async" alt="Foto van het spaghettifestijn" loading="lazy"></div>
+        <div class="shot"><img class="lb" src="img/t/spaghetti-8.webp" data-full="img/spaghetti-8.jpg" decoding="async" alt="Foto van het spaghettifestijn" loading="lazy"></div>
+        <div class="shot"><img class="lb" src="img/t/spaghetti-9.webp" data-full="img/spaghetti-9.jpg" decoding="async" alt="Foto van het spaghettifestijn" loading="lazy"></div>
+        <div class="shot"><img class="lb" src="img/t/spaghetti-10.webp" data-full="img/spaghetti-10.jpg" decoding="async" alt="Foto van het spaghettifestijn" loading="lazy"></div>
+        <div class="shot"><img class="lb" src="img/t/spaghetti-11.webp" data-full="img/spaghetti-11.jpg" decoding="async" alt="Foto van het spaghettifestijn" loading="lazy"></div>
+        <div class="shot"><img class="lb" src="img/t/spaghetti-12.webp" data-full="img/spaghetti-12.jpg" decoding="async" alt="Foto van het spaghettifestijn" loading="lazy"></div>
+        <div class="shot"><img class="lb" src="img/t/spaghetti-13.webp" data-full="img/spaghetti-13.jpg" decoding="async" alt="Foto van het spaghettifestijn" loading="lazy"></div>
+        <div class="shot"><img class="lb" src="img/t/spaghetti-14.webp" data-full="img/spaghetti-14.jpg" decoding="async" alt="Foto van het spaghettifestijn" loading="lazy"></div>
+        <div class="shot"><img class="lb" src="img/t/spaghetti-15.webp" data-full="img/spaghetti-15.jpg" decoding="async" alt="Foto van het spaghettifestijn" loading="lazy"></div>
+        <div class="shot"><img class="lb" src="img/t/spaghetti-16.webp" data-full="img/spaghetti-16.jpg" decoding="async" alt="Foto van het spaghettifestijn" loading="lazy"></div>
+        <div class="shot"><img class="lb" src="img/t/spaghetti-17.webp" data-full="img/spaghetti-17.jpg" decoding="async" alt="Foto van het spaghettifestijn" loading="lazy"></div>
+        <div class="shot"><img class="lb" src="img/t/spaghetti-18.webp" data-full="img/spaghetti-18.jpg" decoding="async" alt="Foto van het spaghettifestijn" loading="lazy"></div>
+        <div class="shot"><img class="lb" src="img/t/spaghetti-19.webp" data-full="img/spaghetti-19.jpg" decoding="async" alt="Foto van het spaghettifestijn" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="label">Shop <span class="ph">testversie</span></div><h2>Jouw eigen Futzalm-shirt</h2></div>
+        <p class="note" style="max-width:42ch;margin:0">Ons zalmroze clubshirt van Spized, met jouw naam en nummer op de rug. Typ hieronder en zie meteen hoe het eruitziet.</p></div>
+      <div class="shop">
+        <div class="shop-view">
+          <div class="shop-tabs" role="tablist"><button role="tab" aria-selected="true" data-v="back">Rug</button><button role="tab" aria-selected="false" data-v="front">Voorkant</button></div>
+          <div class="shop-stage">
+          <svg class="shirt" id="shBack" viewBox="0 0 300 340" role="img" aria-label="Rugkant van het Futzalm-shirt met jouw naam en nummer">
+            <defs>
+              <pattern id="scl" width="16" height="11" patternUnits="userSpaceOnUse"><path d="M0 11a8 8 0 0 1 16 0M-8 5.5a8 8 0 0 1 16 0M8 5.5a8 8 0 0 1 16 0" fill="none" stroke="#aeb3c2" stroke-width=".9"/></pattern>
+              <pattern id="slv" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="12" height="12" fill="#f58a80"/><rect width="12" height="5" fill="#f2665f"/></pattern>
+              <clipPath id="shirtClip"><path d="M96 20Q150 40 204 20L266 46 294 122 248 138 238 110V322Q150 334 62 322V110L52 138 6 122 34 46Z"/></clipPath>
+            </defs>
+            <g clip-path="url(#shirtClip)">
+              <rect width="300" height="340" fill="#eceef3"/><rect width="300" height="340" fill="url(#scl)"/>
+              <path d="M6 122 34 46 82 26 66 104 52 138Z M294 122 266 46 218 26 234 104 248 138Z" fill="url(#slv)"/>
+              <path d="M6 122 52 138 M294 122 248 138" stroke="#1f4fd6" stroke-width="10"/>
+              <path d="M62 110V322M238 110V322" stroke="rgba(27,37,80,.12)" stroke-width="2"/>
+            </g>
+            <path d="M96 20Q150 40 204 20" fill="none" stroke="#1f4fd6" stroke-width="7" stroke-linecap="round"/>
+            <path d="M96 20Q150 40 204 20L266 46 294 122 248 138 238 110V322Q150 334 62 322V110L52 138 6 122 34 46Z" fill="none" stroke="rgba(27,37,80,.25)" stroke-width="1.5"/>
+            <text x="150" y="52" text-anchor="middle" class="sh-small">ZOENTJES AAN LIEVE MAMA'S</text>
+            <text id="shName" x="150" y="104" text-anchor="middle" class="sh-name">JOUW NAAM</text>
+            <text id="shNr" x="150" y="252" text-anchor="middle" class="sh-nr">10</text>
+            <text x="150" y="300" text-anchor="middle" class="sh-spons">VIVIUM</text>
+          </svg>
+          <svg class="shirt" id="shFront" viewBox="0 0 300 340" role="img" aria-label="Voorkant van het Futzalm-shirt" hidden>
+            <defs>
+              <clipPath id="frClip"><path d="M96 20Q150 40 204 20L266 46 294 122 248 138 238 110V322Q150 334 62 322V110L52 138 6 122 34 46Z"/></clipPath>
+              <clipPath id="frTop"><path d="M0 0H300V196Q225 176 150 196T0 190Z"/></clipPath>
+              <clipPath id="frBot"><path d="M0 190Q75 206 150 196T300 196V340H0Z"/></clipPath>
+            </defs>
+            <g clip-path="url(#frClip)">
+              <rect width="300" height="340" fill="#f9a89e"/>
+              <path clip-path="url(#frTop)" d="M0 28.0 L15 27.4 L30 26.8 L45 26.4 L60 26.1 L75 26.0 L90 26.1 L105 26.4 L120 26.8 L135 27.4 L150 28.0 L165 28.6 L180 29.2 L195 29.6 L210 29.9 L225 30.0 L240 29.9 L255 29.6 L270 29.2 L285 28.6 L300 28.0 M0 41.2 L15 39.7 L30 38.4 L45 37.3 L60 36.5 L75 35.9 L90 35.7 L105 35.8 L120 36.2 L135 36.8 L150 37.5 L165 38.3 L180 39.1 L195 39.9 L210 40.5 L225 40.9 L240 41.2 L255 41.4 L270 41.4 L285 41.3 L300 41.3 M0 54.5 L15 52.1 L30 50.0 L45 48.2 L60 46.8 L75 45.9 L90 45.4 L105 45.3 L120 45.5 L135 46.2 L150 47.0 L165 48.0 L180 49.1 L195 50.1 L210 51.0 L225 51.9 L240 52.6 L255 53.1 L270 53.6 L285 54.0 L300 54.5 M0 67.7 L15 64.5 L30 61.6 L45 59.2 L60 57.2 L75 55.8 L90 55.0 L105 54.7 L120 54.9 L135 55.5 L150 56.5 L165 57.7 L180 59.0 L195 60.3 L210 61.6 L225 62.8 L240 63.9 L255 64.9 L270 65.8 L285 66.7 L300 67.8 M0 80.9 L15 76.9 L30 73.2 L45 70.1 L60 67.6 L75 65.8 L90 64.6 L105 64.1 L120 64.3 L135 64.9 L150 66.0 L165 67.4 L180 68.9 L195 70.6 L210 72.2 L225 73.7 L240 75.2 L255 76.6 L270 78.0 L285 79.4 L300 81.1 M0 94.2 L15 89.2 L30 84.8 L45 81.0 L60 78.0 L75 75.7 L90 74.2 L105 73.6 L120 73.6 L135 74.3 L150 75.5 L165 77.1 L180 78.9 L195 80.8 L210 82.8 L225 84.7 L240 86.5 L255 88.4 L270 90.2 L285 92.1 L300 94.3 M0 107.4 L15 101.6 L30 96.4 L45 91.9 L60 88.3 L75 85.6 L90 83.9 L105 83.0 L120 83.0 L135 83.7 L150 85.0 L165 86.8 L180 88.8 L195 91.1 L210 93.3 L225 95.6 L240 97.9 L255 100.1 L270 102.4 L285 104.8 L300 107.6 M0 120.7 L15 114.0 L30 108.0 L45 102.9 L60 98.7 L75 95.6 L90 93.5 L105 92.4 L120 92.3 L135 93.1 L150 94.5 L165 96.5 L180 98.8 L195 101.3 L210 103.9 L225 106.6 L240 109.2 L255 111.8 L270 114.6 L285 117.5 L300 120.8 M0 133.9 L15 126.4 L30 119.6 L45 113.8 L60 109.1 L75 105.5 L90 103.1 L105 101.9 L120 101.7 L135 102.5 L150 104.0 L165 106.1 L180 108.7 L195 111.5 L210 114.5 L225 117.5 L240 120.5 L255 123.6 L270 126.8 L285 130.2 L300 134.1 M0 147.1 L15 138.7 L30 131.2 L45 124.7 L60 119.4 L75 115.4 L90 112.7 L105 111.3 L120 111.0 L135 111.8 L150 113.5 L165 115.8 L180 118.7 L195 121.8 L210 125.1 L225 128.4 L240 131.9 L255 135.3 L270 139.0 L285 142.9 L300 147.4 M0 160.4 L15 151.1 L30 142.8 L45 135.7 L60 129.8 L75 125.4 L90 122.4 L105 120.7 L120 120.4 L135 121.2 L150 123.0 L165 125.5 L180 128.6 L195 132.0 L210 135.6 L225 139.4 L240 143.2 L255 147.1 L270 151.2 L285 155.6 L300 160.6 M0 173.6 L15 163.5 L30 154.4 L45 146.6 L60 140.2 L75 135.3 L90 132.0 L105 130.2 L120 129.8 L135 130.6 L150 132.5 L165 135.2 L180 138.5 L195 142.3 L210 146.2 L225 150.3 L240 154.5 L255 158.8 L270 163.4 L285 168.3 L300 173.9 M0 186.9 L15 175.9 L30 166.0 L45 157.5 L60 150.6 L75 145.3 L90 141.6 L105 139.6 L120 139.1 L135 140.0 L150 142.0 L165 144.9 L180 148.5 L195 152.5 L210 156.8 L225 161.2 L240 165.8 L255 170.6 L270 175.6 L285 181.0 L300 187.1 M0 200.1 L15 188.2 L30 177.6 L45 168.5 L60 160.9 L75 155.2 L90 151.2 L105 149.0 L120 148.5 L135 149.4 L150 151.5 L165 154.6 L180 158.4 L195 162.7 L210 167.4 L225 172.2 L240 177.2 L255 182.3 L270 187.8 L285 193.7 L300 200.4 M0 213.4 L15 200.6 L30 189.2 L45 179.4 L60 171.3 L75 165.1 L90 160.9 L105 158.5 L120 157.8 L135 158.8 L150 161.0 L165 164.3 L180 168.4 L195 173.0 L210 177.9 L225 183.1 L240 188.5 L255 194.1 L270 200.0 L285 206.4 L300 213.6 M0 226.6 L15 213.0 L30 200.8 L45 190.3 L60 181.7 L75 175.1 L90 170.5 L105 167.9 L120 167.2 L135 168.1 L150 170.5 L165 174.0 L180 178.3 L195 183.2 L210 188.5 L225 194.1 L240 199.8 L255 205.8 L270 212.2 L285 219.1 L300 226.9 M0 239.8 L15 225.4 L30 212.4 L45 201.2 L60 192.1 L75 185.0 L90 180.1 L105 177.3 L120 176.5 L135 177.5 L150 180.0 L165 183.7 L180 188.3 L195 193.5 L210 199.1 L225 205.0 L240 211.1 L255 217.6 L270 224.4 L285 231.8 L300 240.2 M0 253.1 L15 237.7 L30 224.0 L45 212.2 L60 202.4 L75 194.9 L90 189.7 L105 186.8 L120 185.9 L135 186.9 L150 189.5 L165 193.4 L180 198.2 L195 203.7 L210 209.7 L225 215.9 L240 222.5 L255 229.3 L270 236.6 L285 244.5 L300 253.4" fill="none" stroke="#f26a60" stroke-width="4.6" stroke-linejoin="round"/>
+              <path clip-path="url(#frBot)" d="M-26.5 188 L-27.4 199 L-29.7 210 L-33.6 221 L-39.0 232 L-45.5 243 L-52.5 254 L-59.5 265 L-65.8 276 L-70.8 287 L-74.2 298 L-76.1 309 L-76.7 320 L-76.5 331 L-76.0 342 M-8.1 188 L-10.1 199 L-13.6 210 L-18.6 221 L-24.8 232 L-31.5 243 L-38.2 254 L-44.2 265 L-49.0 276 L-52.3 287 L-54.0 298 L-54.3 309 L-53.8 320 L-53.1 331 L-52.8 342 M8.9 188 L5.8 199 L1.2 210 L-4.7 221 L-11.1 232 L-17.5 243 L-23.3 254 L-27.9 265 L-30.9 276 L-32.4 287 L-32.5 298 L-31.8 309 L-30.7 320 L-30.1 331 L-30.5 342 M24.6 188 L20.3 199 L14.9 210 L8.7 221 L2.6 232 L-3.0 243 L-7.3 254 L-10.1 265 L-11.4 276 L-11.3 287 L-10.3 298 L-9.0 309 L-8.0 320 L-8.0 331 L-9.4 342 M38.9 188 L33.8 199 L28.0 210 L22.1 221 L16.8 232 L12.7 243 L10.1 254 L9.0 265 L9.3 276 L10.6 287 L12.2 298 L13.5 309 L13.9 320 L12.8 331 L10.2 342 M52.2 188 L46.6 199 L41.0 210 L36.0 221 L32.1 232 L29.7 243 L28.8 254 L29.4 265 L30.9 276 L32.8 287 L34.4 298 L35.2 309 L34.5 320 L32.3 331 L28.5 342 M64.7 188 L59.4 199 L54.6 210 L50.9 221 L48.7 232 L48.1 243 L48.9 254 L50.6 265 L52.8 276 L54.8 287 L55.9 298 L55.6 309 L53.7 320 L50.3 331 L45.8 342 M77.2 188 L72.6 199 L69.2 210 L67.2 221 L66.7 232 L67.7 243 L69.8 254 L72.3 265 L74.5 276 L76.0 287 L76.0 298 L74.6 309 L71.6 320 L67.3 331 L62.4 342 M90.1 188 L86.8 199 L85.0 210 L84.8 221 L86.0 232 L88.3 243 L91.1 254 L93.7 265 L95.5 276 L95.9 287 L94.8 298 L92.2 309 L88.3 320 L83.7 331 L79.0 342 M103.9 188 L102.3 199 L102.3 210 L103.8 221 L106.3 232 L109.4 243 L112.3 254 L114.4 265 L115.2 276 L114.5 287 L112.3 298 L108.7 309 L104.4 320 L100.0 331 L96.0 342 M119.0 188 L119.2 199 L120.9 210 L123.7 221 L127.0 232 L130.2 243 L132.7 254 L133.9 265 L133.6 276 L131.7 287 L128.5 298 L124.5 309 L120.4 320 L116.7 331 L114.1 342 M135.5 188 L137.4 199 L140.5 210 L144.1 221 L147.6 232 L150.5 243 L152.1 254 L152.1 265 L150.6 276 L147.8 287 L144.1 298 L140.2 309 L136.8 320 L134.4 331 L133.5 342 M153.4 188 L156.7 199 L160.6 210 L164.4 221 L167.6 232 L169.6 243 L170.0 254 L168.9 265 L166.4 276 L163.0 287 L159.5 298 L156.3 309 L154.1 320 L153.4 331 L154.2 342 M172.3 188 L176.5 199 L180.7 210 L184.2 221 L186.5 232 L187.3 243 L186.6 254 L184.4 265 L181.4 276 L178.1 287 L175.2 298 L173.3 309 L172.7 320 L173.8 331 L176.3 342 M191.8 188 L196.3 199 L200.1 210 L202.8 221 L204.0 232 L203.6 243 L201.9 254 L199.2 265 L196.2 276 L193.5 287 L191.8 298 L191.5 309 L192.8 320 L195.5 331 L199.4 342 M211.3 188 L215.5 199 L218.6 210 L220.2 221 L220.2 232 L218.7 243 L216.4 254 L213.7 265 L211.3 276 L209.8 287 L209.7 298 L211.2 309 L214.1 320 L218.3 331 L223.1 342 M230.3 188 L233.7 199 L235.7 210 L236.1 221 L235.0 232 L233.0 243 L230.6 254 L228.4 265 L227.2 276 L227.3 287 L229.0 298 L232.2 309 L236.5 320 L241.6 331 L246.6 342 M248.3 188 L250.6 199 L251.4 210 L250.7 221 L249.0 232 L246.9 243 L245.0 254 L244.0 265 L244.3 276 L246.2 287 L249.6 298 L254.2 309 L259.5 320 L264.9 331 L269.7 342 M265.0 188 L266.1 199 L265.8 210 L264.4 221 L262.6 232 L261.0 243 L260.2 254 L260.7 265 L262.8 276 L266.5 287 L271.3 298 L276.9 309 L282.6 320 L287.7 331 L291.7 342 M280.3 188 L280.3 199 L279.3 210 L277.8 221 L276.4 232 L275.9 243 L276.6 254 L278.9 265 L282.7 276 L287.8 287 L293.7 298 L299.7 309 L305.1 320 L309.4 331 L312.3 342 M294.2 188 L293.5 199 L292.3 210 L291.2 221 L290.9 232 L291.9 243 L294.4 254 L298.4 265 L303.8 276 L309.9 287 L316.2 298 L322.0 309 L326.7 320 L329.9 331 L331.5 342 M307.2 188 L306.3 199 L305.5 210 L305.4 221 L306.6 232 L309.3 243 L313.5 254 L319.1 265 L325.5 276 L332.1 287 L338.2 298 L343.3 309 L346.9 320 L348.9 331 L349.5 342" fill="none" stroke="#f26a60" stroke-width="7.5" stroke-linejoin="round"/>
+              <path d="M6 122 52 138 M294 122 248 138" stroke="#1f4fd6" stroke-width="10"/>
+              <path d="M62 110V322M238 110V322" stroke="rgba(27,37,80,.12)" stroke-width="2"/>
+            </g>
+            <path d="M100 21Q150 58 200 21" fill="none" stroke="#1f4fd6" stroke-width="8" stroke-linecap="round"/>
+            <path d="M96 20Q150 40 204 20L266 46 294 122 248 138 238 110V322Q150 334 62 322V110L52 138 6 122 34 46Z" fill="none" stroke="rgba(27,37,80,.25)" stroke-width="1.5"/>
+            <g transform="translate(150 66)"><path d="M-30 -5l5-3 5 3-5 3z" fill="#1b2550"/><text x="-18" y="3.5" class="sh-brand">spized</text></g>
+            <g transform="translate(84 86)"><rect width="38" height="30" rx="4" fill="#b8d84a"/><text x="19" y="11" text-anchor="middle" class="sh-tiny">DE MAEYER</text><text x="19" y="18" text-anchor="middle" class="sh-tiny" style="font-size:4.5px">APOTHEEK</text><path d="M28 20h6M31 17v6" stroke="#fff" stroke-width="2"/></g>
+            <image id="frCrest" x="194" y="80" width="27" height="44" preserveAspectRatio="xMidYMid meet"/>
+            <text x="150" y="178" text-anchor="middle" class="sh-club" textLength="170" lengthAdjust="spacingAndGlyphs">ZVK FUTZALM</text>
+          </svg>
+          </div>
+        </div>
+        <form id="shopForm" novalidate>
+          <div class="shop-price"><span class="label" style="color:var(--fg)">Clubshirt 2026-2027</span><b>€ 42,90</b><s class="note" style="margin:0">€ 59,90</s><span class="note" style="margin:0">groepsprijs: we bestellen per 10 shirts</span></div>
+          <div class="shop-count">
+            <div class="sc-top"><span class="label" style="color:var(--fg)">Live teller groepsbestelling</span><span class="sc-n"><b id="scN">–</b>/10</span></div>
+            <div class="sc-bar" role="progressbar" aria-label="Bestellingen in deze ronde" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="scBar"></i></div>
+            <p class="note" id="scMsg" style="margin:0">Teller laden…</p>
+          </div>
+          <div class="row2">
+            <label for="sName">Naam op de rug<input id="sName" maxlength="12" placeholder="bv. PING PONG" autocomplete="off"></label>
+            <label for="sNr">Nummer<input id="sNr" type="number" min="0" max="99" placeholder="10"></label>
+          </div>
+          <div class="row2">
+            <label for="sSize">Maat<select id="sSize"><option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option><option>4XL</option><option>5XL</option></select></label>
+            <label for="sQty">Aantal<input id="sQty" type="number" min="1" max="10" value="1"></label>
+          </div>
+          <label for="sWho">Jouw naam<input id="sWho" autocomplete="name" placeholder="Voor- en achternaam"></label>
+          <label for="sContact">E-mail of gsm<input id="sContact" placeholder="zodat we je kunnen bereiken"></label>
+          <button class="btn primary" type="submit" style="justify-content:center">Bestellen</button>
+          <p class="note" style="margin:0">Bestellen is nog gratis. Je betaalt pas als de ronde van 10 vol is: dan krijg je van ons een betaalverzoek van € 42,90 per shirt. Daarna gaat de bestelling naar Spized en haal je je shirt af bij een thuismatch in Dilbeek.</p>
+          <div id="shopOut" class="note" aria-live="polite"></div>
+          <p class="note" style="margin:0;font-size:.85rem">Je naam en contact ziet alleen het bestuur. De teller toont enkel aantallen.</p>
+          <div id="shopAdmin" class="shop-admin" hidden><div class="label" style="color:var(--fg)">Bestellingen <span class="ph">alleen voor beheerders</span></div><ol id="saList"></ol><p class="note" id="saSum" style="margin:0"></p></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" style="padding-top:0">
+    <div class="wrap join">
+      <div>
+        <h2>Kom kijken of meespelen</h2>
+        <p style="max-width:46ch;margin-top:16px">Supporters zijn altijd welkom in de tribune. Wil je zelf meespelen, keeper of veldspeler, laat het ons weten.</p>
+        <div class="slots">
+          <div class="slot"><b>Thuismatchen</b><span>Meestal in Odisee Campus Parnas, Dilbeek</span></div>
+          <div class="slot"><b>Wanneer?</b><a href="#kalender">Bekijk de kalender ↑</a></div>
+        </div>
+        <div class="label">Contact</div>
+        <p style="margin:8px 0 0">Teamverantwoordelijke: Dries De Luyck.<br>Sneller via Instagram: <a href="https://www.instagram.com/zvk_futzalm/" target="_blank" rel="noopener">@zvk_futzalm</a></p>
+      </div>
+      <form id="joinForm" novalidate>
+        <div class="label" style="color:var(--fg)">Ik wil meespelen</div>
+        <div class="row2">
+          <label for="fName">Naam<input id="fName" required autocomplete="name" placeholder="Je naam"></label>
+          <label for="fAge">Leeftijd<input id="fAge" type="number" min="14" max="70" placeholder="25"></label>
+        </div>
+        <label for="fPos">Positie
+          <select id="fPos"><option>Maakt niet uit</option><option>Keeper</option><option>Verdediger</option><option>Flank</option><option>Pivot (spits)</option><option>Supporter</option></select>
+        </label>
+        <label for="fContact">Instagram of gsm<input id="fContact" required placeholder="@jouwnaam"></label>
+        <label for="fMsg">Bericht<textarea id="fMsg" rows="3" placeholder="Al eens gespeeld? Vertel kort iets over jezelf."></textarea></label>
+        <button class="btn primary" type="submit" style="justify-content:center">Verstuur</button>
+        <div id="formOut" class="note" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="ig">
+        <div>
+          <div class="label" style="color:inherit;opacity:.85">Volg de club</div>
+          <h2>Dagelijkse dosis futsal</h2>
+          <div class="handle">@zvk_futzalm</div>
+        </div>
+        <a class="btn primary" href="https://www.instagram.com/zvk_futzalm/" target="_blank" rel="noopener">Open Instagram ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-label="Foto vergroot">
+  <button class="lb-x" id="lbClose" aria-label="Sluiten">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Vorige"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <img id="lbImg" alt="">
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Volgende"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+
+<footer><div class="wrap">
+  <span>© 2026 ZVK Futzalm</span>
+  <span>LZV Cup · 2e Klasse Brussel · Odisee Campus Parnas, Dilbeek</span>
+  <span><a href="https://www.lzvcup.be/teams/detail/2267" target="_blank" rel="noopener">LZV Cup</a> · <a href="https://www.instagram.com/zvk_futzalm/" target="_blank" rel="noopener">Instagram</a></span>
+</div></footer>
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* theme toggle: remembered per viewer */
+try{const t=localStorage.getItem('fz-theme'); if(t) document.documentElement.dataset.theme=t}catch(e){}
+$('#themeBtn').addEventListener('click',()=>{const r=document.documentElement; const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme=dark?'light':'dark'; try{localStorage.setItem('fz-theme',r.dataset.theme)}catch(e){} });
+
+/* menu */
+$('#menuBtn').addEventListener('click',e=>{const o=$('#menu').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)});
+$$('#menu a').forEach(a=>a.addEventListener('click',()=>{$('#menu').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded',false)}));
+
+/* version B: hero court replaced by background video */
+
+/* REAL data from lzvcup.be (team 2267, 2e Klasse Brussel), read 2 Dec 2026 */
+const M=[
+ ['2026-09-02T19:00',"Les Diables D'Alcool",'Futzalm',0,12,'Odisee Campus Parnas Dilbeek',120723],
+ ['2026-09-15T22:00','Black Eagles','Futzalm',4,3,'B.Sports St-Agatha-Berchem',120836],
+ ['2026-09-23T19:00','Futzalm','FC Via Via',6,3,'Odisee Campus Parnas Dilbeek',120729],
+ ['2026-10-07T19:00','Futzalm','The Blue Balls',8,4,'Odisee Campus Parnas Dilbeek',120735],
+ ['2026-10-17T18:00','Masters United','Futzalm',9,6,'Campus Spoor West Anderlecht',120740],
+ ['2026-10-28T19:00','FC Pilar','Futzalm',9,9,'Maalbeek Etterbeek',120744],
+ ['2026-11-05T20:00','The Big Legoalski','Futzalm',8,2,'Muhammad Ali St-Jans-Molenbeek',120746],
+ ['2026-11-18T19:00','Futzalm','The Big Legoalski',3,6,'Odisee Campus Parnas Dilbeek',120752],
+ ['2026-12-02T19:00','Futzalm','Les Pêcheurs',1,7,'Odisee Campus Parnas Dilbeek',120759],
+ ['2026-12-18T21:00','Sergio Quisflater','Futzalm',null,null,'VUB Groene Zaal L456 Oudergem'],
+ ['2027-01-06T21:00','Les Pêcheurs','Futzalm',null,null,'Forêts de Soignes H1 Oudergem'],
+ ['2027-01-17T20:00','FC Via Via','Futzalm',null,null,'Campus Spoor West Anderlecht'],
+ ['2027-02-04T21:30','The Blue Balls','Futzalm',null,null,'St-Michel Sint-Jans-Molenbeek'],
+ ['2027-02-10T19:00','Futzalm','Masters United',null,null,'Odisee Campus Parnas Dilbeek'],
+ ['2027-02-24T19:00','Futzalm',"Les Diables D'Alcool",null,null,'Odisee Campus Parnas Dilbeek'],
+ ['2027-03-04T21:00','Futzalm','Sergio Quisflater',null,null,'Odisee Campus Parnas Dilbeek'],
+ ['2027-03-10T19:00','Futzalm','FC Pilar',null,null,'Odisee Campus Parnas Dilbeek'],
+ ['2027-03-24T19:00','Futzalm','Black Eagles',null,null,'Odisee Campus Parnas Dilbeek'],
+ ['2027-04-13T21:00','FC Sancho Panna','Futzalm',null,null,'Campus Kompas Schaarbeek'],
+ ['2027-04-21T19:00','Futzalm','Recht Op Doel Af',null,null,'Odisee Campus Parnas Dilbeek'],
+ ['2027-05-05T19:00','Futzalm','FC Sancho Panna',null,null,'Odisee Campus Parnas Dilbeek'],
+].map(([d,h,a,hs,as,v,id])=>{const home=h==='Futzalm';const us=home?hs:as, them=home?as:hs;
+  return {d,h,a,hs,as,v,id,home,opp:home?a:h,played:hs!=null,r:hs==null?null:us>them?'W':us<them?'V':'D'}});
+const results=M.filter(m=>m.played).reverse();
+const fixtures=M.filter(m=>!m.played);
+const dt=s=>{const y=+s.slice(0,4),mo=+s.slice(5,7)-1,d=+s.slice(8,10);
+  const lastSun=m=>{const x=new Date(Date.UTC(y,m+1,0));return x.getUTCDate()-x.getUTCDay()};
+  const summer=(mo>2&&mo<9)||(mo===2&&d>=lastSun(2))||(mo===9&&d<lastSun(9));
+  return new Date(s+(summer?'+02:00':'+01:00'))};
+const fmt=(s,o)=>dt(s).toLocaleDateString('nl-BE',{timeZone:'Europe/Brussels',...o});
+const hhmm=s=>s.slice(11,13)+'u'+s.slice(14,16);
+const sameDay=(a,b)=>a.toLocaleDateString('nl-BE',{timeZone:'Europe/Brussels'})===b.toLocaleDateString('nl-BE',{timeZone:'Europe/Brussels'});
+const resClass={W:'W',V:'L',D:'D'};
+
+/* match details from the LZV match pages: us = [nr, name, goals, assists, keeper?], them = [name, goals, assists] */
+const DET={"120723": {"us": [[12, "David De Vos", 4, 1], [16, "Yoan Decubber", 2, 2], [33, "Dries De Luyck", 1, 2], [3, "Lennert Eskens", 1, 1], [4, "Wouter Magnus", 1, 1], [13, "Cas De Luyck", 1, 1], [55, "Stefaan Decubber", 1, 1], [7, "Ingmar De Temmerman", 1, 0], [5, "Maxime Devoogeleer", 0, 1, 1], [8, "Kristof Kusmirczak", 0, 0]], "them": []}, "120836": {"us": [[55, "Stefaan Decubber", 2, 0], [33, "Dries De Luyck", 1, 1], [5, "Maxime Devoogeleer", 0, 1, 1], [69, "Nathan Paquay", 0, 1], [3, "Lennert Eskens", 0, 0], [7, "Ingmar De Temmerman", 0, 0], [16, "Yoan Decubber", 0, 0], [23, "Christian Cyubaniro-Ndemeye", 0, 0]], "them": [["Sefa Sever", 3, 0], ["Firat Karaca", 1, 1], ["Baris Gokce", 0, 1], ["Kadir Eryoruk", 0, 1], ["Metehan Turk", 0, 1]]}, "120729": {"us": [[13, "Cas De Luyck", 2, 0], [33, "Dries De Luyck", 1, 2], [4, "Wouter Magnus", 1, 0], [7, "Ingmar De Temmerman", 1, 0], [16, "Yoan Decubber", 1, 0], [55, "Stefaan Decubber", 0, 1], [69, "Nathan Paquay", 0, 1], [5, "Maxime Devoogeleer", 0, 0, 1], [3, "Lennert Eskens", 0, 0]], "them": [["Johannes Devos", 2, 0], ["Hannes Lierman", 1, 0], ["Flor Severens", 0, 1], ["Jaan Van Parys", 0, 1], ["Thomas Vandendorpe", 0, 1]]}, "120735": {"us": [[12, "David De Vos", 3, 1], [7, "Ingmar De Temmerman", 2, 0], [33, "Dries De Luyck", 1, 1], [4, "Wouter Magnus", 1, 0], [13, "Cas De Luyck", 1, 0], [3, "Lennert Eskens", 0, 1], [5, "Maxime Devoogeleer", 0, 0, 1], [8, "Kristof Kusmirczak", 0, 0], [55, "Stefaan Decubber", 0, 0]], "them": [["Jeroen Colon", 2, 2], ["Klaas Charlier", 1, 1], ["Simon Renty", 1, 0]]}, "120740": {"us": [[17, "Hendrik De Vos", 4, 1], [3, "Lennert Eskens", 1, 0], [55, "Stefaan Decubber", 1, 0], [13, "Cas De Luyck", 0, 1, 1], [33, "Dries De Luyck", 0, 1], [98, "Loïc Hemelaer", 0, 1], [99, "Alexander Kerkhofs", 0, 0]], "them": [["Julen Van Kerkhoven", 4, 2], ["Tom Stoop", 4, 0], ["Emil Vansteenwegen", 1, 0], ["Egon Lenaerts", 0, 4], ["Jeff Brown", 0, 2], ["Vasco Debruyckere", 0, 1]]}, "120744": {"us": [[12, "David De Vos", 4, 2], [33, "Dries De Luyck", 2, 1], [3, "Lennert Eskens", 2, 0], [69, "Nathan Paquay", 1, 2], [7, "Ingmar De Temmerman", 0, 1], [5, "Maxime Devoogeleer", 0, 0, 1], [55, "Stefaan Decubber", 0, 0]], "them": [["Taylan Kasaba", 1, 3], ["Jan Meeus", 1, 1], ["Alec Guillaume", 1, 1], ["Idir Gyssens", 1, 0], ["Arno Saber", 1, 0], ["Ahmed Touzani", 1, 0]]}, "120746": {"us": [[33, "Dries De Luyck", 1, 1], [55, "Stefaan Decubber", 1, 1], [13, "Cas De Luyck", 0, 0, 1], [4, "Wouter Magnus", 0, 0], [7, "Ingmar De Temmerman", 0, 0], [69, "Nathan Paquay", 0, 0], [70, "Lander De Temmerman", 0, 0]], "them": []}, "120752": {"us": [[12, "David De Vos", 2, 0], [3, "Lennert Eskens", 1, 0], [33, "Dries De Luyck", 0, 2], [5, "Maxime Devoogeleer", 0, 0, 1], [4, "Wouter Magnus", 0, 0], [7, "Ingmar De Temmerman", 0, 0], [8, "Kristof Kusmirczak", 0, 0], [55, "Stefaan Decubber", 0, 0]], "them": [["Ivo Paermentier", 2, 0], ["Wout Tourwe", 1, 0], ["Andreas Vandekerckhove", 1, 0], ["Kasper Beque", 1, 0], ["August Veys", 1, 0]]}, "120759": {"us": [[3, "Lennert Eskens", 1, 0], [5, "Maxime Devoogeleer", 0, 0, 1], [8, "Kristof Kusmirczak", 0, 0], [13, "Cas De Luyck", 0, 0], [17, "Hendrik De Vos", 0, 0], [33, "Dries De Luyck", 0, 0], [55, "Stefaan Decubber", 0, 0]], "them": [["Harold Corluy", 3, 0], ["David van Hees", 2, 2], ["Hugo De Miranda Ribeiro Rios", 2, 2]]}};
+function detHtml(m){ const d=DET[m.id]; if(!d) return '';
+  const opp=m.opp, us=m.home?m.hs:m.as, them=m.home?m.as:m.hs;
+  const row=([nr,n,g,a,k])=>`<li><span class="nr">${nr}</span><span class="nm">${n}${k?' <em>keeper</em>':''}</span><span class="ga">${[g?`<b>${g}</b> ${g>1?'goals':'goal'}`:'',a?`<b>${a}</b> ${a>1?'assists':'assist'}`:''].filter(Boolean).join(' · ')}</span></li>`;
+  const act=d.us.filter(p=>p[2]||p[3]), rest=d.us.filter(p=>!p[2]&&!p[3]);
+  const sumThem=d.them.reduce((t,p)=>t+p[1],0);
+  const themTxt=d.them.filter(p=>p[1]).map(p=>`${p[0]}${p[1]>1?' ('+p[1]+')':''}`).join(', ');
+  return `<div class="mdet-in">
+    <div><div class="label">Futzalm · ${us} ${us===1?'goal':'goals'}</div><ul class="plist">${act.map(row).join('')}</ul>
+      ${rest.length?`<p class="also">Ook gespeeld: ${rest.map(p=>p[1].split(' ')[0]+(p[4]?' (keeper)':'')).join(', ')}</p>`:''}</div>
+    <div><div class="label">${opp} · ${them} ${them===1?'goal':'goals'}</div>
+      <p class="also">${themTxt?'Doelpunten: '+themTxt+'.':'Geen doelpuntenmakers geregistreerd.'}${themTxt&&sumThem<them?' Niet alle doelpunten zijn op naam gezet.':''}</p></div>
+  </div>`;
+}
+/* opponent badges: a real logo when we have one (OPP_LOGO), otherwise the club's own opponent shield with initials */
+const CREST_SM='<img src="data:image/webp;base64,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" alt="">';
+const OPP_LOGO={'FC Via Via':'img/opp/fc-via-via.webp','Black Eagles':'img/opp/black-eagles.webp','FC Sancho Panna':'img/opp/fc-sancho-panna.webp','Masters United':'img/opp/masters-united.webp'};
+const oppInit=n=>n.replace(/^The /,'').split(/[\s']+/).filter(w=>/^[A-Za-zÀ-ÿ]/.test(w)).map(w=>w[0].toUpperCase()).join('').slice(0,3);
+/* own crest for every opponent without a logo: each has its own shape, colours and emblem */
+const BALL=(x,y,r)=>`<g transform="translate(${x} ${y}) scale(${r/9.5})"><circle r="9.5" fill="#fff" stroke="#1b2550" stroke-width="1.6"/><path d="M0-4.2 L4 -1.3 L2.5 3.4 H-2.5 L-4 -1.3Z" fill="#1b2550"/><path d="M0-4.2V-9.3M4-1.3L8.9-2.9M2.5 3.4L5.5 7.6M-2.5 3.4L-5.5 7.6M-4-1.3L-8.9-2.9" stroke="#1b2550" stroke-width="1.3"/></g>`;
+const TXT=(t,x,y,fs,fill='#fff')=>`<text class="oc-t" x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" fill="${fill}">${t}</text>`;
+const OPP_CREST={
+  'Les Pêcheurs':{c:'#127c86',d:'M32 11 A27 27 0 1 1 31.99 11Z',
+    b:`<path d="M0 54 Q8 49 16 54 T32 54 T48 54 T64 54 V76 H0Z" fill="#7fd3d0"/><path d="M0 61 Q8 56 16 61 T32 61 T48 61 T64 61 V76 H0Z" fill="#0d5e66"/>
+       ${TXT('LP',32,29,13)}<circle cx="36" cy="33.5" r="2.2" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M36 35.7 V49 A6.5 6.5 0 0 1 23 49 V45.5 L26.5 48.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`},
+  'The Big Legoalski':{c:'#d6402f',d:'M8 22 Q8 18 12 18 H52 Q56 18 56 22 V64 Q56 68 52 68 H12 Q8 68 8 64Z M14 11 H26 V19 H14Z M38 11 H50 V19 H38Z',
+    b:`<rect x="14" y="11" width="12" height="3" fill="#ff7a6a"/><rect x="38" y="11" width="12" height="3" fill="#ff7a6a"/><rect x="0" y="50" width="64" height="30" fill="#ffcf3a"/>
+       ${TXT('BL',32,45,21)}${BALL(32,59,6.5)}`},
+  'Sergio Quisflater':{c:'#6b3fc4',d:'M32 6 L59 21.5 V54.5 L32 70 L5 54.5 V21.5Z',
+    b:`<path d="M-10 70 L70 10 V22 L-10 82Z" fill="#8f6be0"/><path d="M22 29 L22 19 L27 24 L32 16 L37 24 L42 19 L42 29Z" fill="#ffd76a" stroke="#1b2550" stroke-width="1" stroke-linejoin="round"/>
+       ${TXT('SQ',32,52,20)}`},
+  'The Blue Balls':{c:'#1f4fd6',d:'M8 9 H56 V40 C56 57 45 69 32 69 C19 69 8 57 8 40Z',
+    b:`<path d="M17 0h5v80h-5zM29.5 0h5v80h-5zM42 0h5v80h-5z" fill="#4f7df0"/><rect width="64" height="25" fill="#1b2550"/><line x1="0" x2="64" y1="25" y2="25" stroke="#fff" stroke-width="1.2"/>
+       ${TXT('BB',32,22,15)}${BALL(25,46,8)}${BALL(39,46,8)}`},
+  'FC Pilar':{c:'#2f7d4f',d:'M6 12 H18 Q32 4 46 12 H58 V38 C58 54 46 65 32 71 C18 65 6 54 6 38Z',
+    b:`<path d="M0 50 L32 62 L64 50 V80 H0Z" fill="#256640"/><path d="M23 22 H41 V26 H23Z M26 26 H38 V51 H26Z M22.5 51 H41.5 V56 H22.5Z" fill="#fff"/><path d="M29 28.5 V49 M32 28.5 V49 M35 28.5 V49" stroke="#2f7d4f" stroke-width="1"/>
+       ${TXT('F',14.5,46,17)}${TXT('P',49.5,46,17)}`},
+  'Recht Op Doel Af':{c:'#c98f12',d:'M8 8 H56 V48 L32 71 L8 48Z',
+    b:`<rect width="64" height="23" fill="#1b2550"/><line x1="0" x2="64" y1="23" y2="23" stroke="#fff" stroke-width="1.2"/>${TXT('ROD',32,20.5,14)}
+       <path d="M20 54 V40 H44 V54" fill="none" stroke="#fff" stroke-width="2"/><path d="M24 40V54M28 40V54M32 40V54M36 40V54M40 40V54M20 44.5H44M20 49H44" stroke="#fff" stroke-width=".6" opacity=".7"/>
+       <path d="M32 27 V43" stroke="#1b2550" stroke-width="2.6"/><path d="M27 39 L32 46 L37 39Z" fill="#1b2550"/>`},
+  "Les Diables D'Alcool":{c:'#a3213a',d:'M12 22 C9 15 6 10 3 5 C11 8 16 12 19 17 H45 C48 12 53 8 61 5 C58 10 55 15 52 22 V41 C52 56 43 65 32 71 C21 65 12 56 12 41Z',
+    b:`<path d="M0 0 H64 V30 H0Z" fill="#7d1529"/>${TXT('LDA',32,29,11.5)}
+       <path d="M25 37 H39 L37.6 60 H26.4Z" fill="#ffcf3a"/><path d="M24.5 37.5 Q24.5 33 28 33.5 Q30 31 32.5 32.5 Q35.5 31 37.5 33.5 Q40 34 39.5 37.5Z" fill="#fff"/><path d="M38.8 41 H42.5 Q44 41 44 43 V50 Q44 52 42.5 52 H38" fill="none" stroke="#fff" stroke-width="1.8"/>`}
+};
+let crestN=0;
+function oppCrest(n){
+  const id='oc'+(++crestN); let o=OPP_CREST[n];
+  if(!o){ let h=0; for(const ch of n) h=(h*31+ch.charCodeAt(0))>>>0;   /* a new team: plain shield in one of four colours */
+    o={c:['#1f4fd6','#127c86','#a3213a','#2f7d4f'][h%4],d:'M32 4 L57 11 V36 C57 54 45 65 32 72 C19 65 7 54 7 36 V11Z',b:`<rect width="64" height="26" fill="#1b2550"/>${TXT(oppInit(n),32,22,oppInit(n).length>2?13:16)}${BALL(32,46,9.5)}`}; }
+  return `<svg class="crest-opp" viewBox="0 0 64 76" aria-hidden="true"><defs><clipPath id="${id}"><path d="${o.d}"/></clipPath></defs>
+<path d="${o.d}" fill="none" stroke="#1b2550" stroke-width="7" stroke-linejoin="round"/><path d="${o.d}" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="${o.d}" fill="${o.c}"/>
+<g clip-path="url(#${id})">${o.b}</g></svg>`;
+}
+function oppBadge(n){
+  if(n==='Futzalm') return `<span class="ob">${CREST_SM}</span>`;
+  return `<span class="ob">${OPP_LOGO[n]?`<img src="${OPP_LOGO[n]}" alt="">`:oppCrest(n)}</span>`;
+}
+function renderMatches(kind){
+  const L=$('#matchList'); L.innerHTML='';
+  (kind==='res'?results:fixtures).forEach((m,i)=>{
+    const el=document.createElement('div'); el.className='m'+(!m.played&&sameDay(dt(m.d),new Date())?' today':''); el.style.animationDelay=(i*50)+'ms';
+    const right=m.played?`<div class="score">${m.hs}–${m.as}<span class="res ${resClass[m.r]}" title="${{W:'Winst',V:'Verlies',D:'Gelijk'}[m.r]}">${m.r}</span></div>`
+      :(sameDay(dt(m.d),new Date())?'<span class="live">Vandaag</span>':`<span class="label">${m.home?'Thuis':'Uit'}</span>`);
+    el.innerHTML=`<div class="d">${fmt(m.d,{day:'numeric',month:'short'})}<small>${fmt(m.d,{weekday:'short'})} · ${hhmm(m.d)}</small></div>
+      <div class="t"><span class="tn">${oppBadge(m.h)}<span>${m.h}</span></span><span class="tn">${oppBadge(m.a)}<span>${m.a}</span></span><small>${m.v}${DET[m.id]?` · <button class="det-btn" aria-expanded="false">Details <span aria-hidden="true">▾</span></button>`:''}</small></div>${right}`;
+    L.appendChild(el);
+    if(DET[m.id]){ const det=document.createElement('div'); det.className='mdet'; det.hidden=true; det.innerHTML=detHtml(m); L.appendChild(det);
+      const b=el.querySelector('.det-btn'); const tog=()=>{ const o=det.hidden; det.hidden=!o; b.setAttribute('aria-expanded',o); el.classList.toggle('open',o) };
+      b.addEventListener('click',e=>{e.stopPropagation();tog()}); el.addEventListener('click',e=>{ if(!e.target.closest('a')) tog() }); el.style.cursor='pointer'; }
+  });
+}
+function selTab(k){ $('#tabRes').setAttribute('aria-selected',k==='res'); $('#tabFix').setAttribute('aria-selected',k==='fix'); renderMatches(k) }
+$('#tabRes').addEventListener('click',()=>selTab('res')); $('#tabFix').addEventListener('click',()=>selTab('fix'));
+selTab('res');
+$('#form').innerHTML=results.slice(0,5).reverse().map(m=>`<span class="res ${resClass[m.r]}">${m.r}</span>`).join('');
+
+const table=[['Masters United',8,5,1,2,29,16],['FC Sancho Panna',7,4,1,2,6,13],['FC Via Via',7,4,0,3,36,12],['Les Pêcheurs',5,4,0,1,19,12],['The Big Legoalski',7,3,2,2,27,11],['Black Eagles',6,3,2,1,4,11],['Sergio Quisflater',5,3,1,1,10,10],['Futzalm',9,3,1,5,0,10],['The Blue Balls',6,3,0,3,35,9],['FC Pilar',8,1,2,5,-44,5],['Recht Op Doel Af',0,0,0,0,0,0],["Les Diables D'Alcool",8,0,0,8,-122,0]];
+$('#tbl').innerHTML=table.map((r,i)=>`<tr class="${[r[0]==='Futzalm'?'us':'',i<3?'promo':'',i>=table.length-3?'releg':''].join(' ')}"><td>${i+1}</td><td><span class="tn">${oppBadge(r[0])}<span>${r[0]}</span></span></td>${r.slice(1).map((v,j)=>`<td>${j===4&&v>0?'+'+v:v}</td>`).join('')}</tr>`).join('');
+
+/* countdown to next match: during a match (kick-off + 75 min) it shows "Nu bezig",
+   afterwards it moves on to the following fixture by itself, without a reload */
+const LIVE_MS=75*60e3; let shown=null;
+function showNext(next){
+  shown=next;
+  $('#homeName').textContent=next.h; $('#awayName').textContent=next.a;
+  const logo=CREST_SM;
+  $('#homeBadge').innerHTML=next.home?logo:oppBadge(next.h); $('#awayBadge').innerHTML=next.home?oppBadge(next.a):logo;
+  $('#homeBadge').className='badge '+(next.home?'logo':'opp'); $('#awayBadge').className='badge '+(next.home?'opp':'logo');
+  $('#nextMeta').textContent=`${fmt(next.d,{weekday:'long',day:'numeric',month:'long'})} · ${hhmm(next.d)} · ${next.v}`;
+  const prev=results.find(m=>m.opp===next.opp);
+  $('#h2h').innerHTML=prev?`<span class="label">Vorige ontmoeting</span><span class="r ${prev.r}">${prev.r}</span><span>${prev.h} <b>${prev.hs}-${prev.as}</b> ${prev.a} · ${fmt(prev.d,{day:'numeric',month:'short'})}</span>`
+    :`<span class="label">Eerste ontmoeting dit seizoen</span>`;
+  const st=dt(next.d), en=new Date(st.getTime()+60*60e3), z=d=>d.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  const title=`${next.h} - ${next.a} (LZV Cup)`, info='Zaalvoetbal, 2e Klasse Brussel. Kom ons supporteren! Meer info: instagram.com/zvk_futzalm';
+  $('#gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+z(st)+'/'+z(en)+'&location='+encodeURIComponent(next.v)+'&details='+encodeURIComponent(info);
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Futzalm//NL','BEGIN:VEVENT','UID:'+next.d+'@futzalm','DTSTAMP:'+z(new Date()),'DTSTART:'+z(st),'DTEND:'+z(en),'SUMMARY:'+title,'LOCATION:'+next.v,'DESCRIPTION:'+info,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  $('#icsDl').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics); $('#icsDl').download=`futzalm-${next.d.slice(0,10)}.ics`;
+}
+function tickCount(){
+  const now=Date.now(); const next=fixtures.find(m=>dt(m.d).getTime()+LIVE_MS>now);
+  if(!next) return;
+  if(next!==shown) showNext(next);
+  const k=dt(next.d).getTime();
+  $('#nextLabel').innerHTML= now>=k ? 'Volgende wedstrijd <span class="live">Nu bezig</span>'
+    : sameDay(dt(next.d),new Date()) ? 'Volgende wedstrijd <span class="live">Vandaag</span>' : 'Volgende wedstrijd';
+  const s=Math.max(0,(k-now)/1000);
+  const v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:Math.floor(s%60)};
+  $$('#countdown b').forEach(b=>b.textContent=String(v[b.dataset.u]).padStart(b.dataset.u==='d'?1:2,'0'));
+}
+tickCount(); setInterval(tickCount,1000);
+
+/* squad from lzvcup.be: [nr, name, matches, goals, assists, fairplay rank] */
+const squad=[[33,'Dries De Luyck',9,7,11,1],[55,'Stefaan Decubber',9,5,3,2],[3,'Lennert Eskens',8,6,2,3],[8,'Kristof Kusmirczak',4,0,0,4],[12,'David De Vos',4,13,4,5],[69,'Nathan Paquay',4,1,4,6],[5,'Maxime Devoogeleer',7,0,2,7],[7,'Ingmar De Temmerman',7,4,1,8],[13,'Cas De Luyck',6,4,2,9],[16,'Yoan Decubber',3,3,2,10],[4,'Wouter Magnus',5,3,1,11],[6,'Douglas Mumenye',0,0,0,0],[15,'Jovi Verstuyf',0,0,0,0],[17,'Hendrik De Vos',2,4,1,0],[21,'Thomas Matthijs',0,0,0,0],[22,'Kenzo Deheegher',0,0,0,0],[23,'Christian Cyubaniro-Ndemeye',1,0,0,0],[70,'Lander De Temmerman',1,0,0,0],[98,'Loïc Hemelaer',1,0,1,0],[99,'Alexander Kerkhofs',1,0,0,0]]
+  .map(([n,name,m,g,a,fp])=>({n,name,m,g,a,fp,photo:[33,12,55,3,13,17,4,16,69,8,23,6,7,21,22,15,5].includes(n)?`img/t/speler-${n}.webp`:''}));
+const label={g:'goals',a:'assists',m:'matchen',n:''};
+const sil='<svg class="sil" viewBox="0 0 60 80" aria-hidden="true"><circle cx="30" cy="18" r="13" fill="currentColor"/><path d="M4 80c0-20 12-34 26-34s26 14 26 34z" fill="currentColor"/></svg>';
+function renderSquad(k){
+  const list=squad.slice().sort((x,y)=>k==='n'?x.n-y.n:(y[k]-x[k])||(y.m-x.m)||(x.n-y.n));
+  $('#squadGrid').innerHTML=list.map(p=>{const [first,...rest]=p.name.split(' ');
+    return `<button class="card" aria-label="${p.name}, nummer ${p.n}. Toon statistieken">
+    <div class="in"><div class="face front${p.photo?' has-photo':''}">${p.photo?`<img class="ph-img" src="${p.photo}" alt="" loading="lazy">`:''}${p.fp===1?'<span class="fp">Fairplay #1</span>':''}<span class="num">${p.n}</span>${p.photo?'':sil}
+      ${k!=='n'?`<span class="big">${p[k]}<small>${label[k]}</small></span>`:''}
+      <span class="pos">${first}</span><b>${rest.join(' ')}</b></div>
+    <div class="face back"><div><div class="label">#${p.n}</div><b style="font-family:var(--f-display);font-size:1.4rem;text-transform:uppercase;line-height:1">${p.name}</b></div>
+      <div class="stats"><div><b>${p.m}</b><small>Matchen</small></div><div><b>${p.g}</b><small>Goals</small></div><div><b>${p.a}</b><small>Assists</small></div><div><b>${p.fp?p.fp+'e':'–'}</b><small>Fairplay</small></div></div>
+      <span class="note" style="font-size:.75rem">Seizoen 2026-2027</span></div></div></button>`}).join('');
+  $$('.card').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('flip')));
+}
+$$('#filters .chip').forEach(ch=>ch.addEventListener('click',()=>{ $$('#filters .chip').forEach(x=>x.setAttribute('aria-pressed',x===ch)); renderSquad(ch.dataset.k) }));
+renderSquad('g');
+const KW=`<g><path d="M-400 108 Q-375 100 -350 108 T-300 108 T-250 108 T-200 108 T-150 108 T-100 108 T-50 108 T0 108 T50 108 T100 108 T150 108 T200 108 T250 108 T300 108 T350 108 T400 108 T450 108 T500 108 T550 108 T600 108 T650 108 T700 108 T750 108 T800 108 V120 H-400Z" fill="rgba(255,255,255,.16)"/>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="-100 0" dur="4s" repeatCount="indefinite"/></g>
+<circle cx="180" cy="120" r="2.5" fill="none" stroke="rgba(255,255,255,.45)"><animate attributeName="cy" values="120;-10" dur="5s" repeatCount="indefinite"/></circle><circle cx="240" cy="120" r="2" fill="none" stroke="rgba(255,255,255,.45)"><animate attributeName="cy" values="120;-10" dur="4s" begin="1.5s" repeatCount="indefinite"/></circle><circle cx="290" cy="120" r="3" fill="none" stroke="rgba(255,255,255,.45)"><animate attributeName="cy" values="120;-10" dur="6s" begin=".7s" repeatCount="indefinite"/></circle>`;
+const KBALL=`<g><circle r="9" fill="#fff"/><path d="M0-3.8 3.6-1.2 2.2 3.1h-4.4L-3.6-1.2Z" fill="#1b2550"/><path d="M0-3.8V-8.8M3.6-1.2 8.4-2.7M2.2 3.1 5.2 7.2M-2.2 3.1-5.2 7.2M-3.6-1.2-8.4-2.7" stroke="#1b2550" stroke-width="1.3"/></g>`;
+const KGOAL=(x,y,w,h,t)=>`<g stroke-linejoin="round"><path d="M${x} ${y+h} V${y} H${x+w} V${y+h}" stroke="#fff" stroke-width="3" fill="none"/>
+<g stroke="rgba(255,255,255,.4)" stroke-width=".8">${[...Array(7)].map((_,i)=>`<path d="M${x+w*(i+1)/8} ${y}V${y+h}"/>`).join('')}${[...Array(5)].map((_,i)=>`<path d="M${x} ${y+h*(i+1)/6}H${x+w}"/>`).join('')}
+<animateTransform attributeName="transform" type="translate" values="0 0;0 0;5 0;-3 0;2 0;0 0;0 0" keyTimes="0;${t};${t+.03};${t+.06};${t+.09};${t+.12};1" dur="4s" repeatCount="indefinite"/></g>
+<animateTransform attributeName="transform" type="translate" values="0 0;0 0;2 0;-2 0;0 0;0 0" keyTimes="0;${t};${t+.02};${t+.04};${t+.06};1" dur="4s" repeatCount="indefinite"/></g>`;
+const KPOP=(word,x,y,t)=>`<g transform="translate(${x} ${y})"><g opacity="0"><text text-anchor="middle" fill="#f2665f" stroke="#fff" stroke-width="1.2" paint-order="stroke" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="900" font-size="36" letter-spacing="1">${word}</text>
+<animateTransform attributeName="transform" type="scale" values=".3;.3;1.25;1;1;1" keyTimes="0;${t};${t+.05};${t+.1};.9;1" dur="4s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;${t};${t+.02};.86;.92;1" dur="4s" repeatCount="indefinite"/></g></g>`;
+const KBURST=(x,y,t)=>`<g transform="translate(${x} ${y})" stroke="#ffd76a" stroke-width="2.5" stroke-linecap="round" opacity="0">${[0,45,90,135,180,225,270,315].map(a=>`<path d="M0 -16 V-24" transform="rotate(${a})"/>`).join('')}
+<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;${t};${t+.02};${t+.16};1" dur="4s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" additive="sum" type="scale" values=".6;.6;1.4;1.4" keyTimes="0;${t};${t+.16};1" dur="4s" repeatCount="indefinite"/></g>`;
+/* top scorer: the ball jumps out of the water and flies into the goal */
+const KSC=`<svg class="kbg" viewBox="128 0 268 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${KW}
+<ellipse cx="165" cy="106" rx="0" ry="0" fill="none" stroke="#fff" stroke-width="1.6"><animate attributeName="rx" values="0;0;26;26" keyTimes="0;.1;.26;1" dur="4s" repeatCount="indefinite"/><animate attributeName="ry" values="0;0;6;6" keyTimes="0;.1;.26;1" dur="4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.09;.1;.27;1" dur="4s" repeatCount="indefinite"/></ellipse>
+${KGOAL(312,38,70,68,.55)}${KBURST(350,72,.55)}
+<g opacity="0">${KBALL}<animateMotion path="M165 104 Q262 -30 350 78" keyPoints="0;0;1;1" keyTimes="0;.1;.55;1" calcMode="linear" dur="4s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.09;.11;.84;.9;1" dur="4s" repeatCount="indefinite"/></g>
+${KPOP('GOAL!',258,50,.55)}</svg>`;
+/* assist king: a pass from one buoy to the other, who heads it into the goal */
+const KBUOY=(x,t)=>`<g transform="translate(${x} 98)"><g><circle r="13" fill="none" stroke="#fff" stroke-width="6"/><circle r="13" fill="none" stroke="#f2665f" stroke-width="6" stroke-dasharray="10.2 10.2"/>
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="2.2s" repeatCount="indefinite"/></g>${t!=null?`<animateTransform attributeName="transform" additive="sum" type="translate" values="0 0;0 0;0 -9;0 0;0 0" keyTimes="0;${t-.02};${t+.02};${t+.08};1" dur="4s" repeatCount="indefinite"/>`:''}</g>`;
+const KAS=`<svg class="kbg" viewBox="128 0 268 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${KW}
+<defs><mask id="kasPass"><rect x="130" y="0" height="120" width="0" fill="#fff"><animate attributeName="width" values="0;0;130;130" keyTimes="0;.08;.34;1" dur="4s" repeatCount="indefinite"/></rect></mask></defs>
+<path d="M155 80 Q202 8 248 76" fill="none" stroke="#ffd76a" stroke-width="2.4" stroke-dasharray="5 6" stroke-linecap="round" mask="url(#kasPass)" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0;0" keyTimes="0;.08;.1;.84;.9;1" dur="4s" repeatCount="indefinite"/></path>
+${KBUOY(155)}${KBUOY(248,.36)}${KGOAL(318,40,64,66,.6)}${KBURST(352,74,.6)}
+<g opacity="0">${KBALL}<animateMotion path="M155 80 Q202 8 248 76 Q300 20 352 76" keyPoints="0;0;.5;1;1" keyTimes="0;.08;.36;.6;1" calcMode="linear" dur="4s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.04;.84;.9;1" dur="4s" repeatCount="indefinite"/></g>
+${KPOP('ASSIST!',246,50,.6)}</svg>`;
+{ const top=k=>squad.slice().sort((x,y)=>(y[k]-x[k])||(x.m-y.m))[0];
+  const kc=(t,ic,p,v,u,bg)=>`<div class="king">${reduce?'':bg}${p.photo?`<img src="${p.photo}" alt="">`:'<span class="noph"></span>'}<div><span class="label">${t}</span><strong>${p.name}</strong></div><div class="val">${v}<small>${u}</small></div></div>`;
+  const g=top('g'), a=top('a');
+  $('#kings').innerHTML=kc('Topschutter','⚽',g,g.g,'goals',KSC)+kc('Assistkoning','🎯',a,a.a,'assists',KAS); }
+
+/* club numbers from the match data */
+{ const gf=results.reduce((t,m)=>t+(m.home?m.hs:m.as),0), ga=results.reduce((t,m)=>t+(m.home?m.as:m.hs),0);
+  const W=results.filter(m=>m.r==='W').length, D=results.filter(m=>m.r==='D').length, L=results.filter(m=>m.r==='V').length;
+  $('#factGoals').dataset.to=gf; $('#nowPos').textContent=(table.findIndex(r=>r[0]==='Futzalm')+1)+'e';
+  $('#nowRec').innerHTML=`${W} W · ${D} D · ${L} V<br>${gf} voor · ${ga} tegen`; }
+
+/* count-up facts: real numbers shown at rest, animate when scrolled in */
+const facts=$$('[data-to]'); facts.forEach(f=>f.textContent=f.dataset.to);
+if(!reduce && 'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting)return; io.unobserve(e.target);
+    const el=e.target,to=+el.dataset.to,t1=performance.now();
+    (function f(t){const k=Math.min(1,(t-t1)/1100);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t1);
+  }),{threshold:.6}); facts.forEach(f=>io.observe(f));
+}
+
+
+/* sponsors: add a url to make the card a link */
+const sponsors=[
+  {name:'Apotheek De Maeyer',role:'Borstsponsor',url:'https://www.apotheekdemaeyer.be',logo:'img/t/sp-demaeyer.webp'},
+  {name:'Vivium',role:'Rugsponsor',url:'https://vivium.be/fr/private-individuals/home',logo:'img/t/sp-vivium.webp'},
+  {name:'ping+',role:'Mouwsponsor',url:'https://www.instagram.com/ping.gezondheid/',ig:1,logo:'img/t/sp-ping.webp'},
+  {name:'Bee Bros',role:'Mouwsponsor',url:'https://www.instagram.com/beeebros/',ig:1,logo:'img/t/sp-beebros.webp'},
+  {name:'Oma & Opa Dilbeek',role:'Familiesponsor',fam:1},
+  {name:'Spized',role:'Kledingpartner',url:'https://www.spized.com',logo:'img/t/sp-spized.webp'},
+];
+$('#sponsGrid').innerHTML=sponsors.map(sp=>{const inner=`${sp.logo?`<img class="sp-logo" src="${sp.logo}" alt="Logo ${sp.name}" loading="lazy">`:''}<span class="role">${sp.role}</span><span class="mark">${sp.name}</span>${sp.url?`<span class="go">${sp.ig?'Naar hun Instagram':'Naar hun website'} ↗</span>`:sp.fam?'<span class="go" style="color:var(--muted)">Met dank, oma en opa ♥</span>':''}`;
+  return sp.url?`<a class="spons" href="${sp.url}" target="_blank" rel="noopener">${inner}</a>`:`<div class="spons">${inner}</div>`}).join('')
+ + `<a class="spons cta" href="https://www.instagram.com/zvk_futzalm/" target="_blank" rel="noopener"><span class="role">Jouw naam hier?</span><span class="mark">Word sponsor</span><span class="go">Stuur ons een bericht ↗</span></a>`;
+
+/* calendar: matches from M, trainings to be added as ['YYYY-MM-DDTHH:MM','Locatie'] */
+const TRAININGS=[['2026-10-21T19:00','Odisee Campus Parnas Dilbeek'],['2026-11-04T19:00','Odisee Campus Parnas Dilbeek'],['2026-12-16T19:00','Odisee Campus Parnas Dilbeek'],['2026-12-30T19:00','Odisee Campus Parnas Dilbeek'],['2027-01-13T19:00','Odisee Campus Parnas Dilbeek'],['2027-01-20T19:00','Odisee Campus Parnas Dilbeek'],['2027-05-19T19:00','Odisee Campus Parnas Dilbeek'],['2027-06-02T19:00','Odisee Campus Parnas Dilbeek']];
+const ev={}; const key=d=>d.slice(0,10);
+M.forEach(m=>(ev[key(m.d)]=ev[key(m.d)]||[]).push({t:'match',m}));
+TRAININGS.forEach(([d,loc])=>(ev[key(d)]=ev[key(d)]||[]).push({t:'train',d,loc}));
+const monthsEl=$('#months'); const mNames=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+const span=[]; for(let y=2026,mo=8;y<2027||mo<=5;){span.push([y,mo]); mo++; if(mo>11){mo=0;y++}}
+const todayKey=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Brussels'});
+monthsEl.innerHTML=span.map(([y,mo])=>{
+  const first=new Date(Date.UTC(y,mo,1)), len=new Date(Date.UTC(y,mo+1,0)).getUTCDate(), off=(first.getUTCDay()+6)%7;
+  let cells='<div class="day empty"></div>'.repeat(off);
+  for(let d=1;d<=len;d++){const k=`${y}-${String(mo+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`; const e=ev[k]||[];
+    const mm=e.find(x=>x.t==='match'), tr=e.some(x=>x.t==='train');
+    const cls=['day',mm?(mm.m.home?'home':'away'):'',tr?'train':'',e.length?'has':'',k===todayKey?'today':''].join(' ');
+    const tag=mm?(mm.m.played?`${mm.m.hs}-${mm.m.as}`:hhmm(mm.m.d)):(tr?hhmm(e.find(x=>x.t==='train').d):'');
+    const extra=mm?`<span class="op">${mm.m.home?'vs ':'@ '}${mm.m.opp}</span><span class="vn">${mm.m.v.split(' ')[0]}</span>`:(tr?`<span class="op">Training</span><span class="vn">${e.find(x=>x.t==='train').loc.split(' ')[0]}</span>`:'');
+    cells+=e.length?`<button class="${cls}" data-k="${k}" aria-pressed="false" aria-label="${d} ${mNames[mo]}: ${mm?mm.m.h+' tegen '+mm.m.a+', '+hhmm(mm.m.d)+', '+mm.m.v:'training, '+hhmm(e.find(x=>x.t==='train').d)+', '+e.find(x=>x.t==='train').loc}"><span class="n">${d}</span><span class="tg">${tag}</span>${extra}</button>`:`<div class="${cls}"><span class="n">${d}</span></div>`}
+  const ym=`${y}-${String(mo+1).padStart(2,'0')}`;
+  const inMonth=[...M.filter(m=>m.d.startsWith(ym)).map(m=>({...m,tr:false})),...TRAININGS.filter(([d])=>d.startsWith(ym)).map(([d,v])=>({d,v,tr:true}))].sort((a,b)=>a.d<b.d?-1:1);
+  const list=inMonth.length?inMonth.map(m=>m.tr?`<li data-k="${key(m.d)}"><span class="dd">${+m.d.slice(8,10)}<small>${fmt(m.d,{weekday:'short'})}</small></span><span><span class="who">Training</span><br><span class="where">${hhmm(m.d)} · ${m.v}</span></span><span class="chip2 train">Training</span></li>`:`<li data-k="${key(m.d)}"><span class="dd">${+m.d.slice(8,10)}<small>${fmt(m.d,{weekday:'short'})}</small></span><span><span class="who">${m.home?'Futzalm vs '+m.opp:m.opp+' vs Futzalm'}${m.played?` · <strong>${m.hs}–${m.as}</strong>`:''}</span><br><span class="where">${hhmm(m.d)} · ${m.v}</span></span><span class="chip2 ${m.home?'home':'away'}">${m.home?'Thuis':'Uit'}</span></li>`).join(''):'<li class="none">Geen wedstrijden of trainingen deze maand.</li>';
+  return `<div class="month" data-title="${mNames[mo]} ${y}"><div class="dow">${['ma','di','wo','do','vr','za','zo'].map(x=>`<span>${x}</span>`).join('')}</div><div class="days">${cells}</div><ul class="mlist">${list}</ul></div>`}).join('');
+const months=$$('.month');
+function showDay(k){ $$('.day[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k)); $$('.mlist li[data-k]').forEach(l=>l.classList.toggle('sel',l.dataset.k===k)); return;
+  $('#calDetail').innerHTML=(ev[k]||[]).map(x=>x.t==='match'
+    ?`<b>${fmt(x.m.d,{weekday:'long',day:'numeric',month:'long'})} · ${hhmm(x.m.d)}</b><br>${x.m.h} – ${x.m.a}${x.m.played?` <strong>${x.m.hs}–${x.m.as}</strong>`:''}<br><span class="note">${x.m.v} · ${x.m.home?'Thuismatch':'Uitmatch'}</span>`
+    :`<b>Training · ${hhmm(x.d)}</b><br>${x.loc}`).join('<hr style="border:0;border-top:1px solid var(--line)">') }
+monthsEl.addEventListener('click',e=>{const b=e.target.closest('.day[data-k],.mlist li[data-k]'); if(b) showDay(b.dataset.k)});
+const curIdx=()=>Math.round(monthsEl.scrollLeft/monthsEl.clientWidth);
+const goMonth=(i,smooth=true)=>{i=Math.max(0,Math.min(months.length-1,i)); monthsEl.scrollTo({left:i*(monthsEl.clientWidth+16),behavior:smooth&&!reduce?'smooth':'auto'})};
+const setTitle=()=>{const mEl=months[Math.min(months.length-1,Math.round(monthsEl.scrollLeft/(monthsEl.clientWidth+16)))]; $('#calTitle').textContent=mEl.dataset.title; monthsEl.style.height=mEl.offsetHeight+'px'};
+monthsEl.addEventListener('scroll',()=>requestAnimationFrame(setTitle));
+const idxNow=()=>{const n=new Date(); const i=span.findIndex(([y,mo])=>y===n.getFullYear()&&mo===n.getMonth()); return i<0?(n<new Date(2026,8,1)?0:span.length-1):i};
+$('#calPrev').addEventListener('click',()=>goMonth(Math.round(monthsEl.scrollLeft/(monthsEl.clientWidth+16))-1));
+$('#calNext').addEventListener('click',()=>goMonth(Math.round(monthsEl.scrollLeft/(monthsEl.clientWidth+16))+1));
+$('#calToday').addEventListener('click',()=>goMonth(idxNow()));
+monthsEl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('#calNext').click()} if(e.key==='ArrowLeft'){e.preventDefault();$('#calPrev').click()}});
+requestAnimationFrame(()=>{goMonth(idxNow(),false); setTitle()});
+if(shown) showDay(key(shown.d));
+let lastIdx=0; monthsEl.addEventListener('scroll',()=>{lastIdx=Math.round(monthsEl.scrollLeft/(monthsEl.clientWidth+16))}); addEventListener('resize',()=>goMonth(lastIdx,false));
+
+/* ZOTM winners: fill in name + match per photo */
+const ZOTM=['Maxime','Yoan','Stefaan','Cas','Lennert','Cas','Dries','Cas','Thomas','Yoan','David','Hendrik','Dries'].map((name,i)=>({img:`img/t/zotm-${i+1}.webp`,full:`img/zotm-${i+1}.jpg`,name,match:''}));
+ZOTM[12].label='Dries & Filip'; /* Filip speelt niet meer: telt niet mee in het klassement */
+const zCount={}; ZOTM.forEach(z=>zCount[z.name]=(zCount[z.name]||0)+1);
+$('#zotmBoard').innerHTML=Object.entries(zCount).sort((a,b)=>b[1]-a[1]).map(([n,c],i)=>`<li${i===0?' class="top"':''}><span class="zc">${'🐟'.repeat(c)}</span><b>${n}</b><span class="zx">${c}×</span></li>`).join('');
+$('#zotmGrid').innerHTML=ZOTM.map((z,i)=>`<figure class="zcard" style="--r:${[-2,1.5,-1,2,-1.5,1,-2.5,1.8][i%8]}deg"><img class="lb" src="${z.img}" data-full="${z.full}" decoding="async" alt="${z.label||z.name}, Zalm of the Match, met de gouden zalm" loading="lazy"><figcaption><span class="zb">ZOTM</span><span class="zn">${z.label||z.name||'Naam?'}</span></figcaption></figure>`).join('');
+
+/* lightbox for every .lb image */
+const lbEl=$('#lightbox'), lbImg=$('#lbImg'); let lbSet=[], lbI=0;
+function lbShow(i){ lbI=(i+lbSet.length)%lbSet.length; lbImg.src=lbSet[lbI].dataset.full||lbSet[lbI].src; lbImg.alt=lbSet[lbI].alt }
+document.addEventListener('click',e=>{const im=e.target.closest('img.lb'); if(!im) return;
+  const scope=im.closest('section')||document; lbSet=[...scope.querySelectorAll('img.lb')]; lbShow(lbSet.indexOf(im)); lbEl.hidden=false; $('#lbClose').focus() });
+$('#lbClose').addEventListener('click',()=>lbEl.hidden=true);
+$('#lbPrev').addEventListener('click',()=>lbShow(lbI-1)); $('#lbNext').addEventListener('click',()=>lbShow(lbI+1));
+lbEl.addEventListener('click',e=>{ if(e.target===lbEl) lbEl.hidden=true });
+document.addEventListener('keydown',e=>{ if(lbEl.hidden) return; if(e.key==='Escape') lbEl.hidden=true; if(e.key==='ArrowRight') lbShow(lbI+1); if(e.key==='ArrowLeft') lbShow(lbI-1) });
+
+
+
+/* spaghetti carousel */
+const spag=$('#spag'); const sby=d=>spag.scrollBy({left:d*(spag.querySelector('.shot').offsetWidth+16),behavior:reduce?'auto':'smooth'});
+const zg=$('#zotmGrid'); const zby=d=>zg.scrollBy({left:d*(zg.querySelector('.zcard').offsetWidth+18),behavior:reduce?'auto':'smooth'});
+$('#zPrev').addEventListener('click',()=>zby(-1)); $('#zNext').addEventListener('click',()=>zby(1));
+$('#spagPrev').addEventListener('click',()=>sby(-1)); $('#spagNext').addEventListener('click',()=>sby(1));
+
+/* gallery */
+const gal=$('#gal'); const by=d=>gal.scrollBy({left:d*(gal.querySelector('.shot').offsetWidth+16),behavior:reduce?'auto':'smooth'});
+$('#galPrev').addEventListener('click',()=>by(-1)); $('#galNext').addEventListener('click',()=>by(1));
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();by(1)} if(e.key==='ArrowLeft'){e.preventDefault();by(-1)}});
+
+/* nav highlight */
+if('IntersectionObserver' in window){ const links=$$('#menu a');
+  const so=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)) }),{rootMargin:'-45% 0px -50% 0px'});
+  ['matches','kalender','squad','zotm','club','sponsors','spaghetti','shop','join'].forEach(id=>so.observe(document.getElementById(id))); }
+
+/* join form: posts to a form service (Formspree) that mails the club.
+   FORM_URL is set when the site goes online (e.g. 'https://formspree.io/f/xxxx'). */
+const FORM_URL='';
+$('#joinForm').addEventListener('submit',e=>{ e.preventDefault();
+  const n=$('#fName').value.trim(), c=$('#fContact').value.trim(), out=$('#formOut');
+  if(!n||!c){ out.className='note'; out.textContent='Vul je naam en je Instagram of gsm-nummer in, zodat we je kunnen bereiken.'; (n?$('#fContact'):$('#fName')).focus(); return }
+  if(!FORM_URL){ out.className='note'; out.innerHTML=`<span class="ph">preview</span> Dit formulier wordt gekoppeld zodra de site online staat. Tot dan: stuur ons een bericht op <a href="https://www.instagram.com/zvk_futzalm/" target="_blank" rel="noopener">Instagram</a>.`; return }
+  const btn=e.target.querySelector('button[type=submit]'); btn.disabled=true; out.className='note'; out.textContent='Bezig met versturen…';
+  fetch(FORM_URL,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},
+    body:JSON.stringify({_subject:'Ik wil meespelen bij Futzalm: '+n,naam:n,leeftijd:$('#fAge').value,positie:$('#fPos').value,contact:c,bericht:$('#fMsg').value.trim()})})
+   .then(r=>{ if(!r.ok) throw 0; out.className='done'; out.textContent=`Bedankt ${n.split(' ')[0]}! We nemen snel contact met je op.`; e.target.reset(); })
+   .catch(()=>{ out.className='note'; out.innerHTML='Versturen lukte niet. Probeer later opnieuw of stuur ons een bericht op <a href="https://www.instagram.com/zvk_futzalm/" target="_blank" rel="noopener">Instagram</a>.'; })
+   .finally(()=>btn.disabled=false);
+});
+/* shop (test): live preview of name and number on the shirt; orders use the same form service */
+{ const nm=$('#sName'), nr=$('#sNr'), shN=$('#shName'), shR=$('#shNr');
+  const upd=()=>{ const n=(nm.value.trim()||'JOUW NAAM').toUpperCase(); shN.textContent=n;
+    shN.style.fontSize=(n.length>9?Math.max(16,Math.floor(270/n.length)):30)+'px';   /* long names get smaller letters so they stay on the back */
+    const v=nr.value===''?'10':String(Math.max(0,Math.min(99,parseInt(nr.value)||0))); shR.textContent=v; };
+  nm.addEventListener('input',upd); nr.addEventListener('input',upd); upd();
+  $$('.shop-tabs button').forEach(b=>b.addEventListener('click',()=>{ $$('.shop-tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+    const back=b.dataset.v==='back'; $('#shBack').toggleAttribute('hidden',!back); $('#shFront').toggleAttribute('hidden',back); }));
+  { const m=CREST_SM.match(/src="([^"]+)"/); if(m) $('#frCrest').setAttribute('href',m[1]); }
+  /* live order counter (artifact db): tally/<viewer> holds only a quantity and is readable by all;
+     orders/<viewer> holds name and contact, readable by that viewer and the admins only */
+  const BATCH=10; let db=null, uid=null, canW=false;
+  const showCount=total=>{ const n=total%BATCH, full=total>0&&n===0, shown=full?BATCH:n, done=Math.floor((total-(full?1:0))/BATCH);
+    $('#scN').textContent=shown; $('#scBar').style.width=(shown/BATCH*100)+'%'; $('.sc-bar').setAttribute('aria-valuenow',shown);
+    $('.shop-count').classList.toggle('full',full);
+    $('#scMsg').textContent=(full?'Vol! Deze ronde gaat naar Spized aan € 42,90 per shirt.':shown===0?'Nog geen bestellingen in deze ronde. Wees de eerste!':
+      `Nog ${BATCH-shown} ${BATCH-shown===1?'shirt':'shirts'} tot € 42,90 per stuk.`)+(done>0?` (${done} ${done===1?'ronde':'rondes'} al vol)`:''); };
+  const noDb=()=>{ if($('#scN').textContent==='–') $('#scMsg').textContent='De live teller komt binnenkort.'; };
+  const qtyOf=d=>Math.max(0,Math.min(100,parseInt(d&&d.qty)||0));
+  (async()=>{ const c=window.claude; if(!c||typeof c.use!=='function'){ noDb(); return }
+    const timer=setTimeout(noDb,10000);
+    try{ db=await c.use('db'); }catch{ db=null }
+    if(!db){ clearTimeout(timer); noDb(); return }
+    db.collection('tally').onSnapshot(snap=>{ clearTimeout(timer); let t=0; snap.docs.forEach(d=>t+=qtyOf(d.data())); showCount(t); },()=>{ clearTimeout(timer); noDb(); });
+    let user=null; try{ user=await c.use('user'); }catch{}
+    if(!user) return;
+    try{ uid=await user.id(); canW=!!uid&&(await user.can('data.write'))!==false; }catch{}
+    let admin=false; try{ admin=await user.canEdit(); }catch{}
+    if(!admin) return;
+    $('#shopAdmin').hidden=false;
+    /* paid/<viewer> {qty}: only admins read and write it, so buyers cannot mark themselves as paid */
+    let ordersSnap=null, paid={};
+    const renderAdmin=()=>{ if(!ordersSnap) return; const ol=$('#saList'); ol.textContent=''; let tot=0, totPaid=0;
+      ordersSnap.docs.forEach(d=>{ const o=d.data()||{}, items=Array.isArray(o.items)?o.items:[]; let q=0;
+        const li=document.createElement('li'), head=document.createElement('strong'); head.textContent=`${o.who||'?'} (${o.contact||'?'})`; li.appendChild(head);
+        items.forEach(it=>{ const n=Math.max(0,parseInt(it.aantal)||0); q+=n; const row=document.createElement('div');
+          row.textContent=`${n} × ${it.maat||'?'}, rug ${(it.rugnaam||'zonder naam').toString().toUpperCase()} ${it.nummer||''}`; li.appendChild(row); });
+        tot+=q; const pq=Math.min(q,paid[d.id]||0); totPaid+=pq;
+        const lab=document.createElement('label'), cb=document.createElement('input'); cb.type='checkbox'; cb.checked=q>0&&pq>=q;
+        lab.className='sa-paid'; lab.append(cb,' betaald'+(pq>0&&pq<q?` (${pq} van ${q})`:''));
+        cb.addEventListener('change',async()=>{ cb.disabled=true; try{ cb.checked?await db.doc('paid/'+d.id).set({qty:q}):await db.doc('paid/'+d.id).delete(); }catch{ $('#saSum').textContent='Opslaan lukte niet. Probeer opnieuw.'; cb.checked=!cb.checked; } cb.disabled=false; });
+        const del=document.createElement('button'); del.type='button'; del.textContent='wis';
+        /* two-step delete inside the page: pop-up dialogs (confirm/alert) are blocked in the artifact frame */
+        del.addEventListener('click',async()=>{ if(del.dataset.sure!=='1'){ del.dataset.sure='1'; del.textContent='zeker wissen?'; del.classList.add('sure');
+            setTimeout(()=>{ if(del.isConnected&&del.dataset.sure==='1'){ del.dataset.sure=''; del.textContent='wis'; del.classList.remove('sure'); } },4000); return }
+          del.disabled=true; del.textContent='wissen…';
+          try{ await db.doc('orders/'+d.id).delete(); await db.doc('tally/'+d.id).delete(); await db.doc('paid/'+d.id).delete(); }
+          catch{ del.disabled=false; del.dataset.sure=''; del.textContent='wis'; del.classList.remove('sure'); $('#saSum').textContent='Wissen lukte niet. Probeer opnieuw.'; } });
+        const act=document.createElement('div'); act.className='sa-act'; act.append(lab,del); li.appendChild(act); ol.appendChild(li); });
+      $('#saSum').textContent=tot?`Totaal: ${tot} ${tot===1?'shirt':'shirts'}, waarvan ${totPaid} betaald (€ ${(totPaid*42.9).toFixed(2).replace('.',',')}).`:'Nog geen bestellingen.'; };
+    db.collection('orders').onSnapshot(snap=>{ ordersSnap=snap; renderAdmin(); },()=>{});
+    db.collection('paid').onSnapshot(snap=>{ paid={}; snap.docs.forEach(d=>paid[d.id]=qtyOf(d.data())); renderAdmin(); },()=>{});
+  })();
+  $('#shopForm').addEventListener('submit',async e=>{ e.preventDefault(); const out=$('#shopOut'), who=$('#sWho').value.trim(), c=$('#sContact').value.trim();
+    if(!who||!c){ out.className='note'; out.textContent='Vul je naam en je e-mail of gsm in, zodat we je bestelling kunnen bevestigen.'; (who?$('#sContact'):$('#sWho')).focus(); return }
+    const item={rugnaam:nm.value.trim().slice(0,12),nummer:nr.value===''?'':String(Math.max(0,Math.min(99,parseInt(nr.value)||0))),maat:$('#sSize').value,
+      aantal:Math.max(1,Math.min(10,parseInt($('#sQty').value)||1)),at:Date.now()};
+    const btn=e.target.querySelector('button[type=submit]'), first=who.split(' ')[0];
+    const ok=()=>{ out.className='done'; out.textContent=`Bedankt ${first}! Je bestelling staat in de teller. Zodra we aan 10 zitten, krijg je het betaalverzoek.`; e.target.reset(); upd(); };
+    if(db&&uid&&canW){ btn.disabled=true; out.className='note'; out.textContent='Bezig met bestellen…';
+      try{ const ref=db.doc('orders/'+uid), cur=await ref.get(), prev=cur.exists&&Array.isArray(cur.data().items)?cur.data().items.map(x=>({...x})):[];
+        const items=[...prev,item].slice(-20);
+        await ref.set({who:who.slice(0,80),contact:c.slice(0,120),items});
+        await db.doc('tally/'+uid).set({qty:items.reduce((a,x)=>a+(parseInt(x.aantal)||0),0)});
+        if(FORM_URL) fetch(FORM_URL,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({_subject:'Shirtbestelling: '+who,naam:who,contact:c,...item})}).catch(()=>{});
+        ok(); }
+      catch{ out.className='note'; out.textContent='Bestellen lukte niet. Probeer later opnieuw of stuur ons een bericht op Instagram.'; }
+      finally{ btn.disabled=false; }
+      return }
+    if(!FORM_URL){ out.className='note'; out.innerHTML='<span class="ph">testversie</span> '; out.append(`Bestellen werkt hier nog niet. Je koos: ${item.aantal} × maat ${item.maat}, rug: ${(item.rugnaam||'zonder naam').toUpperCase()} ${item.nummer}.`); return }
+    btn.disabled=true; out.className='note'; out.textContent='Bezig met versturen…';
+    fetch(FORM_URL,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({_subject:'Shirtbestelling: '+who,naam:who,contact:c,...item})})
+     .then(r=>{ if(!r.ok) throw 0; out.className='done'; out.textContent=`Bedankt ${first}! We bevestigen je bestelling snel.`; e.target.reset(); upd(); })
+     .catch(()=>{ out.className='note'; out.textContent='Versturen lukte niet. Probeer later opnieuw.'; })
+     .finally(()=>btn.disabled=false);
+  });
+}
+})();
+</script>
+<div class="roam" id="roam"></div>
+<div class="ffpop" id="ffPop" role="dialog" aria-label="Fun fact" hidden></div>
+<script>
+/* fun-fact fish: now and then a fish swims across the screen with a "Fun fact?" bubble.
+   Tap it for a random fun fact or quiz question from FACTS.
+   FACTS: {fact:'text'}  or  {q:'question', options:['a','b','c'], a:<index of the right answer>, extra:'optional explanation'} */
+const FACTS=[
+  {q:'Wie was topschutter in het seizoen 2025-2026?', options:['Drizou','David','Castaar'], a:2, extra:'Cas, alias Castaar, scoorde vorig seizoen maar liefst 30 goals.'},
+  {q:'Wie heeft als bijnaam “Panabeast”?', options:['Nathan','Stefaan','Wouter'], a:0},
+  {fact:'Wist je dat ZALM staat voor “zoentjes aan lieve mama’s”?'},
+  {fact:'Perfect chemistry! Er spelen drie paar broers in de ploeg: Dries en Cas, Stefaan en Yoan, en Lander en Ingmar.'},
+  {fact:'Wist je dat Cas vorig seizoen gemiddeld 2 goals of assists per match had?'},
+  {fact:'Perfect start! We begonnen dit seizoen met onze grootste zege: 12-0!'},
+  {fact:'Ons spaghettifestijn bracht maar liefst €600 op, en iedereen vond het super gezellig. Kom jij volgende keer ook?'},
+];
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const box=document.getElementById('roam'), pop=document.getElementById('ffPop');
+  const kinds=['b','lb','s']; let lastFact=-1, swimming=false, timer=null;
+  function pickFact(){ let i=Math.floor(Math.random()*FACTS.length); if(FACTS.length>1&&i===lastFact) i=(i+1)%FACTS.length; lastFact=i; return FACTS[i]; }
+  function openFact(){
+    const f=pickFact();
+    if(f.fact){ pop.innerHTML=`<button class="ff-x" aria-label="Sluiten">×</button><div class="label">Fun fact</div><p class="ff-q">${f.fact}</p>`; }
+    else{
+      pop.innerHTML=`<button class="ff-x" aria-label="Sluiten">×</button><div class="label">Quiz · raad eens</div><p class="ff-q">${f.q}</p><div class="ff-opts">${f.options.map((o,i)=>`<button class="ff-o" data-i="${i}">${o}</button>`).join('')}</div><p class="ff-res" aria-live="polite"></p>`;
+      pop.querySelectorAll('.ff-o').forEach(b=>b.addEventListener('click',()=>{
+        const g=+b.dataset.i; pop.querySelectorAll('.ff-o').forEach((x,i)=>{x.disabled=true; x.classList.add(i===f.a?'ok':i===g?'no':'dim')});
+        pop.querySelector('.ff-res').innerHTML=(g===f.a?'<b>Juist!</b> ':`<b>Bijna!</b> Het juiste antwoord is <b>${f.options[f.a]}</b>. `)+(f.extra||'');
+      }));
+    }
+    pop.querySelector('.ff-x').addEventListener('click',()=>pop.hidden=true);
+    pop.hidden=false; (pop.querySelector('.ff-o')||pop.querySelector('.ff-x')).focus({preventScroll:true});
+  }
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') pop.hidden=true });
+  function schedule(ms){ clearTimeout(timer); timer=setTimeout(swimOnce,ms); }
+  function swimOnce(){
+    if(swimming) return; swimming=true;
+    const W=innerWidth,H=innerHeight,phone=W<=760;
+    const w=phone?34:40, k=kinds[Math.floor(Math.random()*kinds.length)], ltr=Math.random()<.5;
+    box.innerHTML=`<button class="ffish ${k}" aria-label="Fun fact over Futzalm: tik op het visje"><span class="ff-tip">Fun fact? Tik me!</span><svg viewBox="0 0 60 24" width="${w}" height="${w*.4}"><path d="M2 12 C12 0 34 0 46 10 L58 2 L54 12 L58 22 L46 14 C34 24 12 24 2 12Z"/><circle cx="12" cy="10" r="2" fill="#fff"/><circle cx="12" cy="10" r="1" fill="#1b2550"/></svg></button>`;
+    const el=box.firstElementChild, fishSvg=el.querySelector('svg');
+    el.addEventListener('click',()=>{ openFact(); });
+    const y0=H*(.3+Math.random()*.4), y1=H*(.3+Math.random()*.4), amp=8+Math.random()*10, waves=1.2+Math.random();
+    const dur=(phone?11000:15000)+Math.random()*3000;
+    let t0=null, paused=0, pStart=null;
+    el.addEventListener('pointerenter',()=>{pStart=performance.now()}); el.addEventListener('pointerleave',()=>{ if(pStart){paused+=performance.now()-pStart; pStart=null} });
+    function step(t){
+      if(t0===null) t0=t;
+      if(pStart){ requestAnimationFrame(step); return; }       // hold still while the mouse is on it
+      const u=(t-t0-paused)/dur;
+      if(u>=1){ box.innerHTML=''; swimming=false; return schedule(20000+Math.random()*15000); }
+      const x=ltr? -80+(W+160)*u : W+80-(W+160)*u;
+      const y=y0+(y1-y0)*u+amp*Math.sin(u*Math.PI*2*waves);
+      const slope=((y1-y0)/(W+160)) + amp*Math.cos(u*Math.PI*2*waves)*Math.PI*2*waves/(W+160);
+      const tilt=Math.max(-.3,Math.min(.3,Math.atan(slope)))*(ltr?1:-1);
+      el.style.transform=`translate(${x}px,${y}px)`;
+      fishSvg.style.transform=`rotate(${tilt}rad) scaleX(${ltr?-1:1})`;
+      requestAnimationFrame(step);
+    }
+    if(reduce){ el.style.transform=`translate(${W-90}px,${H-140}px)`; return; } // no swimming: just sit in the corner
+    requestAnimationFrame(step);
+  }
+  schedule(reduce?1500:4000);
+})();
+</script>
+
+</html>
