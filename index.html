@@ -1226,6 +1226,29 @@ $('#joinForm').addEventListener('submit',e=>{ e.preventDefault();
      .finally(()=>btn.disabled=false);
   });
 }
+/* fun facts computed from the LZV data above, so they stay correct after every daily update */
+{ const played=M.filter(m=>m.played), nP=played.length;
+  const nl=(x,d)=>String(Math.round(x*10**d)/10**d).replace('.',',');
+  const first=p=>{ const f=p.name.split(' ')[0]; return squad.filter(q=>q.name.split(' ')[0]===f).length>1?p.name:f; };
+  const shuffle=(opts,ok)=>{ const o=opts.map((t,i)=>({t,ok:i===0})); for(let i=o.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [o[i],o[j]]=[o[j],o[i]]; } return {options:o.map(x=>x.t),a:o.findIndex(x=>x.ok)}; };
+  const LF=[];
+  if(nP>=3){
+    const byGoals=played.slice().sort((x,y)=>(y.hs+y.as)-(x.hs+x.as)), lab=m=>`${m.home?m.hs:m.as}-${m.home?m.as:m.hs} tegen ${m.opp}`, top=byGoals[0];
+    if(byGoals[1].hs+byGoals[1].as<top.hs+top.as) LF.push({q:'Welke match had dit seizoen de meeste goals?',...shuffle([lab(top),lab(byGoals[1]),lab(byGoals[2])]),extra:`${top.hs+top.as} goals in één match!`});
+    const gf=played.reduce((a,m)=>a+(m.home?m.hs:m.as),0), ga=played.reduce((a,m)=>a+(m.home?m.as:m.hs),0), avg=gf/nP;
+    LF.push({q:'Hoeveel goals scoren we gemiddeld per match?',...shuffle([nl(avg,1),nl(avg*.68,1),nl(avg*1.37,1)]),extra:`${gf} goals in ${nP} matchen.`});
+    LF.push({fact:gf===ga?`Perfect in balans: we scoorden dit seizoen ${gf} goals en kregen er precies ${ga} tegen.`:`We scoorden dit seizoen al ${gf} goals en kregen er ${ga} tegen.`});
+  }
+  const byA=squad.slice().sort((x,y)=>y.a-x.a||x.m-y.m);
+  if(byA[0].a>byA[1].a) LF.push({q:'Wie gaf dit seizoen de meeste assists?',...shuffle([first(byA[0]),first(byA[1]),first(byA[2])]),extra:`${first(byA[0])} gaf al ${byA[0].a} assists in ${byA[0].m} matchen.${byA[0].a>byA[0].g?' Meer assists dan goals!':''}`});
+  const rate=squad.filter(p=>p.m>=3).sort((x,y)=>y.g/y.m-x.g/x.m)[0];
+  if(rate&&rate.g/rate.m>=1) LF.push({fact:`${first(rate)} scoort gemiddeld ${nl(rate.g/rate.m,2)} goals per match: ${rate.g} goals in ${rate.m} matchen.`});
+  const iron=squad.filter(p=>nP>0&&p.m===nP).map(first);
+  if(iron.length&&iron.length<=4) LF.push({fact:`${iron.length===1?iron[0]+' speelde':iron.slice(0,-1).join(', ')+' en '+iron.slice(-1)+' speelden'} alle ${nP} matchen. IJzer${iron.length===1?'man':'mannen'}!`});
+  const fp=squad.find(p=>p.fp===1);
+  if(fp) LF.push({fact:fp===byA[0]?`${first(fp)} is niet alleen assistkoning, maar ook de braafste: nummer 1 in het fairplayklassement.`:`${first(fp)} is de braafste van de ploeg: nummer 1 in het fairplayklassement.`});
+  window.LIVE_FACTS=LF;
+}
 })();
 </script>
 <div class="roam" id="roam"></div>
@@ -1242,6 +1265,7 @@ const FACTS=[
   {fact:'Wist je dat Cas vorig seizoen gemiddeld 2 goals of assists per match had?'},
   {fact:'Perfect start! We begonnen dit seizoen met onze grootste zege: 12-0!'},
   {fact:'Ons spaghettifestijn bracht maar liefst €600 op, en iedereen vond het super gezellig. Kom jij volgende keer ook?'},
+  ...(window.LIVE_FACTS||[]),
 ];
 (()=>{
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
