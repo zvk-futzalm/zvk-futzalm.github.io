@@ -759,7 +759,7 @@ a.spons:hover::before{transform:scale(1.6)}
         <div class="team"><div class="badge away" id="awayBadge">?</div><b id="awayName">Tegenstander</b><span class="label">Uit</span></div>
       </div>
       <div class="watch">
-        <div><div class="label">Supporters welkom</div><h3>Kom kijken!</h3><p>Iedereen is welkom in de tribune om de zalmen aan te moedigen. Een match duurt 2 x 25 minuten.</p></div>
+        <div><div class="label">Supporters welkom</div><h3>Kom kijken!</h3><p id="watchTxt">Iedereen is welkom in de tribune om de zalmen aan te moedigen. Een match duurt 2 x 25 minuten.</p></div>
         <div class="watch-btns"><a class="btn primary" id="routeBtn" target="_blank" rel="noopener">Route naar de sporthal</a><a class="btn ghost" id="supBtn" href="#kalender">Alle matchen</a></div>
       </div>
 
@@ -1267,7 +1267,7 @@ function showNext(next){
   $('#homeBadge').innerHTML=next.home?logo:oppBadge(next.h); $('#awayBadge').innerHTML=next.home?oppBadge(next.a):logo;
   $('#homeBadge').className='badge '+(next.home?'logo':'opp'); $('#awayBadge').className='badge '+(next.home?'opp':'logo');
   $('#routeBtn').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(next.v+', België');
-  if(PAGES_LIVE){ $('#supBtn').href='/supporters/'; $('#supBtn').textContent='Agenda en alle sporthallen'; }
+  if(PAGES_LIVE){ $('#supBtn').href='/supporters/'; $('#supBtn').textContent='Supporterspagina: alle info'; $('#watchTxt').textContent='Iedereen is welkom in de tribune om de zalmen aan te moedigen. Een match duurt 2 x 25 minuten. Op onze supporterspagina vind je alle info: de agenda, alle sporthallen, de route en waar je kunt parkeren.'; }
   $('#nextMeta').textContent=`${fmt(next.d,{weekday:'long',day:'numeric',month:'long'})} · ${hhmm(next.d)} · ${next.v}`;
   const prev=results.find(m=>m.opp===next.opp);
   $('#h2h').innerHTML=prev?`<span class="label">Vorige ontmoeting</span><span class="r ${prev.r}">${prev.r}</span><span>${prev.h} <b>${prev.hs}-${prev.as}</b> ${prev.a} · ${fmt(prev.d,{day:'numeric',month:'short'})}</span>`
