@@ -546,6 +546,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--club);outline:none}
 /* Instagram */
 .ig{background:linear-gradient(120deg,var(--club) 0%,var(--club-deep) 100%);color:var(--on-club);border-radius:24px;padding:clamp(28px,6vw,56px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;position:relative;overflow:hidden}
 .ig h2{font-size:clamp(2.2rem,6vw,3.6rem)}
+.soon{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-family:var(--f-label);font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;background:var(--pop);color:var(--club-deep);padding:4px 12px;border-radius:999px}
+.soon i{width:8px;height:8px;border-radius:50%;background:var(--club-deep);animation:soonp 1.6s ease-in-out infinite}
+@keyframes soonp{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+@media (prefers-reduced-motion:reduce){.soon i{animation:none}}
 .ig-btns{display:flex;gap:10px;flex-wrap:wrap}
 .ig .handle{font-family:var(--f-label);font-size:1.3rem;letter-spacing:.04em;color:var(--pop);font-weight:700}
 
@@ -898,9 +902,9 @@ a.spons:hover::before{transform:scale(1.6)}
   <section id="spaghetti">
     <div class="wrap">
       <div class="sec-head">
-        <div><div class="label">Clubfeest</div><h2>Spaghetti&shy;festijn</h2></div>
+        <div><div class="label">Clubfeest</div><h2>Spaghetti&shy;festijn</h2><span class="soon"><i aria-hidden="true"></i>Binnenkort meer info · stay tuned 🍝</span></div>
         <div class="gal-ctrl"><button class="round" id="spagPrev" aria-label="Vorige foto"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="round" id="spagNext" aria-label="Volgende foto"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-        <p class="note" style="max-width:44ch;margin:0">Een zonnige dag in de tuin, lange tafels, zelfgemaakte saus en zalmen achter het fornuis. <b>Volgende editie: rond april of mei 2027.</b> Meer info volgt.</p>
+        <p class="note" style="max-width:44ch;margin:0">Een zonnige dag in de tuin, lange tafels, zelfgemaakte saus en zalmen achter het fornuis. <b>Volgende editie: rond april of mei 2027.</b></p>
       </div>
       <div class="gallery spag" id="spag" tabindex="0" aria-label="Foto's van het spaghettifestijn">
         <div class="shot"><img class="lb" src="img/t/spaghetti-0.webp" data-full="img/spaghetti-0.jpg" decoding="async" alt="Foto van het spaghettifestijn" loading="lazy"></div>
