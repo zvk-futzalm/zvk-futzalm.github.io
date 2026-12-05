@@ -525,6 +525,10 @@ td:last-child{font-weight:700}
 .join{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .join>*{min-width:0}
 @media (max-width:860px){ .join{grid-template-columns:1fr} }
+.watch{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap;background:linear-gradient(120deg,rgba(242,102,95,.16),rgba(31,79,214,.16));border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+.watch h3{font-family:var(--f-display);text-transform:uppercase;font-size:clamp(1.8rem,4vw,2.4rem);line-height:1;margin:4px 0 6px}
+.watch p{margin:0;max-width:52ch}
+.watch-btns{display:flex;gap:10px;flex-wrap:wrap}
 .slots{display:flex;flex-direction:column;gap:10px;margin:22px 0}
 .slot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
 .slot b{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.06em;font-size:1.1rem}
@@ -753,6 +757,10 @@ a.spons:hover::before{transform:scale(1.6)}
           <div class="cal-add"><span class="label">Zet in je agenda</span><a id="gcal" target="_blank" rel="noopener">Google Agenda</a><a id="icsDl">iPhone / Outlook</a><a href="/supporters/#kalender">Alle matchen</a></div>
         </div>
         <div class="team"><div class="badge away" id="awayBadge">?</div><b id="awayName">Tegenstander</b><span class="label">Uit</span></div>
+      </div>
+      <div class="watch">
+        <div><div class="label">Supporters welkom</div><h3>Kom kijken!</h3><p>Iedereen is welkom in de tribune om de zalmen aan te moedigen. Een match duurt 2 x 25 minuten.</p></div>
+        <div class="watch-btns"><a class="btn primary" id="routeBtn" target="_blank" rel="noopener">Route naar de sporthal</a><a class="btn ghost" id="supBtn" href="#kalender">Alle matchen</a></div>
       </div>
 
       <div class="sec-head" style="margin-top:64px">
@@ -995,12 +1003,10 @@ a.spons:hover::before{transform:scale(1.6)}
   <section id="join" style="padding-top:0">
     <div class="wrap join">
       <div>
-        <h2>Kom kijken of meespelen</h2>
-        <p style="max-width:46ch;margin-top:16px">Supporters zijn altijd welkom in de tribune. Wil je zelf meespelen, keeper of veldspeler, laat het ons weten.</p>
+        <h2>Zelf meespelen?</h2>
+        <p style="max-width:46ch;margin-top:16px">Keeper of veldspeler: we zoeken altijd nieuwe zalmen. Laat het ons weten, dan nemen we contact met je op.</p>
         <div class="slots">
-          <div class="slot"><b>Thuismatchen</b><span>Meestal in Odisee Campus Parnas, Dilbeek</span></div>
-          <div class="slot"><b>Wanneer?</b><a href="#kalender">Bekijk de kalender ↑</a></div>
-          <div class="slot"><b>Supporters</b><a href="/supporters/">Route en agenda →</a></div>
+          <div class="slot"><b>Training</b><span>Woensdag 19u, Odisee Campus Parnas, Dilbeek</span></div>
         </div>
         <div class="label">Contact</div>
         <p style="margin:8px 0 0">Teamverantwoordelijke: Dries De Luyck.<br>Sneller via Instagram: <a href="https://www.instagram.com/zvk_futzalm/" target="_blank" rel="noopener">@zvk_futzalm</a></p>
@@ -1116,6 +1122,8 @@ a.spons:hover::before{transform:scale(1.6)}
 /* Analytics events: only sent when the visitor accepted statistics (gtag exists only then) */
 window.fzTrack=(name,params)=>{ try{ if(window.gtag) gtag('event',name,params||{}); }catch(e){} };
 (()=>{
+/* static SEO pages exist only on the public site (build-online.py flips this to true) */
+const PAGES_LIVE=true;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1258,6 +1266,8 @@ function showNext(next){
   const logo=CREST_SM;
   $('#homeBadge').innerHTML=next.home?logo:oppBadge(next.h); $('#awayBadge').innerHTML=next.home?oppBadge(next.a):logo;
   $('#homeBadge').className='badge '+(next.home?'logo':'opp'); $('#awayBadge').className='badge '+(next.home?'opp':'logo');
+  $('#routeBtn').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(next.v+', België');
+  if(PAGES_LIVE){ $('#supBtn').href='/supporters/'; $('#supBtn').textContent='Agenda en alle sporthallen'; }
   $('#nextMeta').textContent=`${fmt(next.d,{weekday:'long',day:'numeric',month:'long'})} · ${hhmm(next.d)} · ${next.v}`;
   const prev=results.find(m=>m.opp===next.opp);
   $('#h2h').innerHTML=prev?`<span class="label">Vorige ontmoeting</span><span class="r ${prev.r}">${prev.r}</span><span>${prev.h} <b>${prev.hs}-${prev.as}</b> ${prev.a} · ${fmt(prev.d,{day:'numeric',month:'short'})}</span>`
@@ -1464,8 +1474,6 @@ const GA_ID='G-SQFTQ23226';
     if(live){ $('#legal').hidden=true; bar.hidden=false; $('#cbYes').focus(); }
     else document.querySelector('footer [data-legal="privacy"]').click(); });
 }
-/* static player pages exist only on the public site (built by build-online.py, which flips this to true) */
-const PAGES_LIVE=true;
 /* player profile: opens from a squad card, deep link #speler-<nr> */
 let openPlayer=()=>{};
 { const box=$('#pp'); let cur=0, back=null, order=[];
@@ -1518,6 +1526,7 @@ let openPlayer=()=>{};
 /* Analytics: clicks on links that leave the site */
 document.addEventListener('click',e=>{ const a=e.target.closest('a[href]'); if(!a) return; const h=a.getAttribute('href')||'';
   const plek=a.closest('footer')?'footer':(a.closest('section')||{}).id||'pagina';
+  if(a.id==='routeBtn') return fzTrack('route_klik',{sporthal:a.href.split('destination=')[1]?decodeURIComponent(a.href.split('destination=')[1]).replace(', België',''):''});
   if(a.id==='gcal') return fzTrack('agenda_toevoegen',{soort:'google'});
   if(a.id==='icsDl') return fzTrack('agenda_toevoegen',{soort:'iphone_outlook'});
   const sp=a.closest('.spons:not(.cta)'); if(sp) return fzTrack('sponsor_klik',{sponsor:(sp.querySelector('.mark')||sp).textContent.trim().slice(0,40)});
