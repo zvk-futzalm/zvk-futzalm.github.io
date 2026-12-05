@@ -10,4 +10,4 @@ Op de site vind je:
 - de [supporterspagina](https://zvk-futzalm.github.io/supporters/) met de matchkalender en de route naar elke sporthal
 - het [clubshirt](https://zvk-futzalm.github.io/shop/)
 
-Volg ons op Instagram: [@zvk_futzalm](https://www.instagram.com/zvk_futzalm/)
+Volg ons op Instagram: [@zvk_futzalm](https://www.instagram.com/zvk_futzalm/) · YouTube: [@FUTZALM](https://www.youtube.com/@FUTZALM)
