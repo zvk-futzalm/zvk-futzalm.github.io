@@ -11,6 +11,7 @@
 - [Wedstrijden en klassement](https://zvk-futzalm.github.io/wedstrijden/): alle uitslagen en volgende matchen 2026-2027
 - [Spelers](https://zvk-futzalm.github.io/spelers/): 20 spelers met goals en assists
 - [Tegenstanders](https://zvk-futzalm.github.io/tegenstanders/): uitslagen en doelpuntenmakers per tegenstander
+- [Supporters](https://zvk-futzalm.github.io/supporters/): kalender om op te abonneren en route naar elke sporthal
 - [Futsal in Dilbeek](https://zvk-futzalm.github.io/futsal-dilbeek/): uitleg en veelgestelde vragen
 - [Shop](https://zvk-futzalm.github.io/shop/): clubshirt met eigen naam
 

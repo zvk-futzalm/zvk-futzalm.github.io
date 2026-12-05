@@ -1,0 +1,230 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ZVK Futzalm//Kalender//NL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ZVK Futzalm matchen
+X-WR-TIMEZONE:Europe/Brussels
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:2026-09-02T1900-les-diables-d-alcool@zvk-futzalm.github.io
+DTSTAMP:20261205T191836Z
+DTSTART:20260902T170000Z
+DTEND:20260902T180000Z
+SUMMARY:Les Diables D'Alcool - Futzalm (0-12) · LZV Cup
+LOCATION:Odisee Campus Parnas Dilbeek\, België
+DESCRIPTION:Futsal\, LZV Cup 2e klasse Brussel. Info: https://zvk-futzalm.github.io/supporters/
+URL:https://zvk-futzalm.github.io/supporters/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-09-15T2200-black-eagles@zvk-futzalm.github.io
+DTSTAMP:20261205T191836Z
+DTSTART:20260915T200000Z
+DTEND:20260915T210000Z
+SUMMARY:Black Eagles - Futzalm (4-3) · LZV Cup
+LOCATION:B.Sports St-Agatha-Berchem\, België
+DESCRIPTION:Futsal\, LZV Cup 2e klasse Brussel. Info: https://zvk-futzalm.github.io/supporters/
+URL:https://zvk-futzalm.github.io/supporters/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-09-23T1900-fc-via-via@zvk-futzalm.github.io
+DTSTAMP:20261205T191836Z
+DTSTART:20260923T170000Z
+DTEND:20260923T180000Z
+SUMMARY:Futzalm - FC Via Via (6-3) · LZV Cup
+LOCATION:Odisee Campus Parnas Dilbeek\, België
+DESCRIPTION:Futsal\, LZV Cup 2e klasse Brussel. Info: https://zvk-futzalm.github.io/supporters/
+URL:https://zvk-futzalm.github.io/supporters/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-07T1900-the-blue-balls@zvk-futzalm.github.io
+DTSTAMP:20261205T191836Z
+DTSTART:20261007T170000Z
+DTEND:20261007T180000Z
+SUMMARY:Futzalm - The Blue Balls (8-4) · LZV Cup
+LOCATION:Odisee Campus Parnas Dilbeek\, België
+DESCRIPTION:Futsal\, LZV Cup 2e klasse Brussel. Info: https://zvk-futzalm.github.io/supporters/
+URL:https://zvk-futzalm.github.io/supporters/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-17T1800-masters-united@zvk-futzalm.github.io
+DTSTAMP:20261205T191836Z
+DTSTART:20261017T160000Z
+DTEND:20261017T170000Z
+SUMMARY:Masters United - Futzalm (9-6) · LZV Cup
+LOCATION:Campus Spoor West Anderlecht\, België
+DESCRIPTION:Futsal\, LZV Cup 2e klasse Brussel. Info: https://zvk-futzalm.github.io/supporters/
+URL:https://zvk-futzalm.github.io/supporters/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-28T1900-fc-pilar@zvk-futzalm.github.io
+DTSTAMP:20261205T191836Z
+DTSTART:20261028T180000Z
+DTEND:20261028T190000Z
+SUMMARY:FC Pilar - Futzalm (9-9) · LZV Cup
+LOCATION:Maalbeek Etterbeek\, België
+DESCRIPTION:Futsal\, LZV Cup 2e klasse Brussel. Info: https://zvk-futzalm.github.io/supporters/
+URL:https://zvk-futzalm.github.io/supporters/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-05T2000-the-big-legoalski@zvk-futzalm.github.io
+DTSTAMP:20261205T191836Z
+DTSTART:20261105T190000Z
+DTEND:20261105T200000Z
+SUMMARY:The Big Legoalski - Futzalm (8-2) · LZV Cup
+LOCATION:Muhammad Ali St-Jans-Molenbeek\, België
+DESCRIPTION:Futsal\, LZV Cup 2e klasse Brussel. Info: https://zvk-futzalm.github.io/supporters/
+URL:https://zvk-futzalm.github.io/supporters/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-18T1900-the-big-legoalski@zvk-futzalm.github.io
+DTSTAMP:20261205T191836Z
+DTSTART:20261118T180000Z
+DTEND:20261118T190000Z
+SUMMARY:Futzalm - The Big Legoalski (3-6) · LZV Cup
+LOCATION:Odisee Campus Parnas Dilbeek\, België
+DESCRIPTION:Futsal\, LZV Cup 2e klasse Brussel. Info: https://zvk-futzalm.github.io/supporters/
+URL:https://zvk-futzalm.github.io/supporters/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-02T1900-les-pecheurs@zvk-futzalm.github.io
+DTSTAMP:20261205T191836Z
+DTSTART:20261202T180000Z
+DTEND:20261202T190000Z
+SUMMARY:Futzalm - Les Pêcheurs (1-7) · LZV Cup
+LOCATION:Odisee Campus Parnas Dilbeek\, België
+DESCRIPTION:Futsal\, LZV Cup 2e klasse Brussel. Info: https://zvk-futzalm.github.io/supporters/
+URL:https://zvk-futzalm.github.io/supporters/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-18T2100-sergio-quisflater@zvk-futzalm.github.io
+DTSTAMP:20261205T191836Z
+DTSTART:20261218T200000Z
+DTEND:20261218T210000Z
+SUMMARY:Sergio Quisflater - Futzalm · LZV Cup
+LOCATION:VUB Groene Zaal L456 Oudergem\, België
+DESCRIPTION:Futsal\, LZV Cup 2e klasse Brussel. Info: https://zvk-futzalm.github.io/supporters/
+URL:https://zvk-futzalm.github.io/supporters/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-06T2100-les-pecheurs@zvk-futzalm.github.io
+DTSTAMP:20261205T191836Z
+DTSTART:20270106T200000Z
+DTEND:20270106T210000Z
+SUMMARY:Les Pêcheurs - Futzalm · LZV Cup
+LOCATION:Forêts de Soignes H1 Oudergem\, België
+DESCRIPTION:Futsal\, LZV Cup 2e klasse Brussel. Info: https://zvk-futzalm.github.io/supporters/
+URL:https://zvk-futzalm.github.io/supporters/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-17T2000-fc-via-via@zvk-futzalm.github.io
+DTSTAMP:20261205T191836Z
+DTSTART:20270117T190000Z
+DTEND:20270117T200000Z
+SUMMARY:FC Via Via - Futzalm · LZV Cup
+LOCATION:Campus Spoor West Anderlecht\, België
+DESCRIPTION:Futsal\, LZV Cup 2e klasse Brussel. Info: https://zvk-futzalm.github.io/supporters/
+URL:https://zvk-futzalm.github.io/supporters/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-04T2130-the-blue-balls@zvk-futzalm.github.io
+DTSTAMP:20261205T191836Z
+DTSTART:20270204T203000Z
+DTEND:20270204T213000Z
+SUMMARY:The Blue Balls - Futzalm · LZV Cup
+LOCATION:St-Michel Sint-Jans-Molenbeek\, België
+DESCRIPTION:Futsal\, LZV Cup 2e klasse Brussel. Info: https://zvk-futzalm.github.io/supporters/
+URL:https://zvk-futzalm.github.io/supporters/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-10T1900-masters-united@zvk-futzalm.github.io
+DTSTAMP:20261205T191836Z
+DTSTART:20270210T180000Z
+DTEND:20270210T190000Z
+SUMMARY:Futzalm - Masters United · LZV Cup
+LOCATION:Odisee Campus Parnas Dilbeek\, België
+DESCRIPTION:Futsal\, LZV Cup 2e klasse Brussel. Info: https://zvk-futzalm.github.io/supporters/
+URL:https://zvk-futzalm.github.io/supporters/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-18T2100-sporting-gorix@zvk-futzalm.github.io
+DTSTAMP:20261205T191836Z
+DTSTART:20270218T200000Z
+DTEND:20270218T210000Z
+SUMMARY:Sporting Gorix - Futzalm · LZV Cup
+LOCATION:B.Sports St-Agatha-Berchem\, België
+DESCRIPTION:Futsal\, LZV Cup 2e klasse Brussel. Info: https://zvk-futzalm.github.io/supporters/
+URL:https://zvk-futzalm.github.io/supporters/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-24T1900-les-diables-d-alcool@zvk-futzalm.github.io
+DTSTAMP:20261205T191836Z
+DTSTART:20270224T180000Z
+DTEND:20270224T190000Z
+SUMMARY:Futzalm - Les Diables D'Alcool · LZV Cup
+LOCATION:Odisee Campus Parnas Dilbeek\, België
+DESCRIPTION:Futsal\, LZV Cup 2e klasse Brussel. Info: https://zvk-futzalm.github.io/supporters/
+URL:https://zvk-futzalm.github.io/supporters/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-04T2100-sergio-quisflater@zvk-futzalm.github.io
+DTSTAMP:20261205T191836Z
+DTSTART:20270304T200000Z
+DTEND:20270304T210000Z
+SUMMARY:Futzalm - Sergio Quisflater · LZV Cup
+LOCATION:Odisee Campus Parnas Dilbeek\, België
+DESCRIPTION:Futsal\, LZV Cup 2e klasse Brussel. Info: https://zvk-futzalm.github.io/supporters/
+URL:https://zvk-futzalm.github.io/supporters/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-10T1900-fc-pilar@zvk-futzalm.github.io
+DTSTAMP:20261205T191836Z
+DTSTART:20270310T180000Z
+DTEND:20270310T190000Z
+SUMMARY:Futzalm - FC Pilar · LZV Cup
+LOCATION:Odisee Campus Parnas Dilbeek\, België
+DESCRIPTION:Futsal\, LZV Cup 2e klasse Brussel. Info: https://zvk-futzalm.github.io/supporters/
+URL:https://zvk-futzalm.github.io/supporters/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-24T1900-black-eagles@zvk-futzalm.github.io
+DTSTAMP:20261205T191836Z
+DTSTART:20270324T180000Z
+DTEND:20270324T190000Z
+SUMMARY:Futzalm - Black Eagles · LZV Cup
+LOCATION:Odisee Campus Parnas Dilbeek\, België
+DESCRIPTION:Futsal\, LZV Cup 2e klasse Brussel. Info: https://zvk-futzalm.github.io/supporters/
+URL:https://zvk-futzalm.github.io/supporters/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-13T2100-fc-sancho-panna@zvk-futzalm.github.io
+DTSTAMP:20261205T191836Z
+DTSTART:20270413T190000Z
+DTEND:20270413T200000Z
+SUMMARY:FC Sancho Panna - Futzalm · LZV Cup
+LOCATION:Campus Kompas Schaarbeek\, België
+DESCRIPTION:Futsal\, LZV Cup 2e klasse Brussel. Info: https://zvk-futzalm.github.io/supporters/
+URL:https://zvk-futzalm.github.io/supporters/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-21T1900-sporting-gorix@zvk-futzalm.github.io
+DTSTAMP:20261205T191836Z
+DTSTART:20270421T170000Z
+DTEND:20270421T180000Z
+SUMMARY:Futzalm - Sporting Gorix · LZV Cup
+LOCATION:Odisee Campus Parnas Dilbeek\, België
+DESCRIPTION:Futsal\, LZV Cup 2e klasse Brussel. Info: https://zvk-futzalm.github.io/supporters/
+URL:https://zvk-futzalm.github.io/supporters/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-05T1900-fc-sancho-panna@zvk-futzalm.github.io
+DTSTAMP:20261205T191836Z
+DTSTART:20270505T170000Z
+DTEND:20270505T180000Z
+SUMMARY:Futzalm - FC Sancho Panna · LZV Cup
+LOCATION:Odisee Campus Parnas Dilbeek\, België
+DESCRIPTION:Futsal\, LZV Cup 2e klasse Brussel. Info: https://zvk-futzalm.github.io/supporters/
+URL:https://zvk-futzalm.github.io/supporters/
+END:VEVENT
+END:VCALENDAR
