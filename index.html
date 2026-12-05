@@ -1110,6 +1110,8 @@ a.spons:hover::before{transform:scale(1.6)}
   </div>
 </div></div>
 <script>
+/* Analytics events: only sent when the visitor accepted statistics (gtag exists only then) */
+window.fzTrack=(name,params)=>{ try{ if(window.gtag) gtag('event',name,params||{}); }catch(e){} };
 (()=>{
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1118,7 +1120,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* first visit: dark mode; after that the visitor's own choice */
 { let t=null; try{ t=localStorage.getItem('fz-theme') }catch(e){} document.documentElement.dataset.theme=t||'dark'; }
 $('#themeBtn').addEventListener('click',()=>{const r=document.documentElement; const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
-  r.dataset.theme=dark?'light':'dark'; try{localStorage.setItem('fz-theme',r.dataset.theme)}catch(e){} });
+  r.dataset.theme=dark?'light':'dark'; try{localStorage.setItem('fz-theme',r.dataset.theme)}catch(e){} fzTrack('thema_wissel',{thema:r.dataset.theme}); });
 
 /* menu */
 $('#menuBtn').addEventListener('click',e=>{const o=$('#menu').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)});
@@ -1494,19 +1496,29 @@ let openPlayer=()=>{};
     $('#ppZ').innerHTML=zs.length?`<div class="label" style="margin-bottom:8px">Zalm of the Match</div><div class="pp-zotm">${zs.map(q=>`<img class="lb" src="${q.img}" data-full="${q.full}" alt="${esc(q.label||q.name)} met de gouden zalm" loading="lazy">`).join('')}</div>`:'';
     try{ history.replaceState(null,'','#speler-'+n); }catch(e){}
   };
-  openPlayer=n=>{ order=$$('#squadGrid .card').map(c=>+c.dataset.n); if(box.hidden) back=document.activeElement; show(n); box.hidden=false; box.querySelector('.pp-box').scrollTop=0; $('#ppX').focus(); };
+  openPlayer=n=>{ { const p=squad.find(q=>q.n===n); if(p) fzTrack('spelersprofiel',{speler:'#'+p.n+' '+p.name}); } order=$$('#squadGrid .card').map(c=>+c.dataset.n); if(box.hidden) back=document.activeElement; show(n); box.hidden=false; box.querySelector('.pp-box').scrollTop=0; $('#ppX').focus(); };
   const close=()=>{ box.hidden=true; try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} if(back) back.focus(); };
   const step=d=>{ const i=order.indexOf(cur); show(order[(i+d+order.length)%order.length]); box.querySelector('.pp-box').scrollTop=0; };
   $('#ppX').addEventListener('click',close);
   $('#ppPrev').addEventListener('click',()=>step(-1)); $('#ppNext').addEventListener('click',()=>step(1));
   box.addEventListener('click',e=>{ if(e.target===box) close(); });
   document.addEventListener('keydown',e=>{ if(box.hidden||!$('#lightbox').hidden) return; if(e.key==='Escape') close(); else if(e.key==='ArrowLeft') step(-1); else if(e.key==='ArrowRight') step(1); });
-  $('#ppShare').addEventListener('click',async()=>{ const p=squad.find(q=>q.n===cur), url=location.href.split('#')[0]+'#speler-'+cur, b=$('#ppShare');
+  $('#ppShare').addEventListener('click',async()=>{ const p=squad.find(q=>q.n===cur), url=location.href.split('#')[0]+'#speler-'+cur, b=$('#ppShare'); fzTrack('profiel_gedeeld',{speler:'#'+p.n+' '+p.name});
     try{ if(navigator.share){ await navigator.share({title:p.name+' | ZVK Futzalm',url}); return; } await navigator.clipboard.writeText(url); b.textContent='Link gekopieerd'; }
     catch(e){ if(e&&e.name==='AbortError') return; b.textContent='Kopiëren lukte niet'; }
     setTimeout(()=>b.textContent='Deel profiel',2000); });
   const m=location.hash.match(/^#speler-(\d+)$/); if(m) setTimeout(()=>openPlayer(+m[1]),300);
 }
+/* Analytics: clicks on links that leave the site */
+document.addEventListener('click',e=>{ const a=e.target.closest('a[href]'); if(!a) return; const h=a.getAttribute('href')||'';
+  const plek=a.closest('footer')?'footer':(a.closest('section')||{}).id||'pagina';
+  if(a.id==='gcal') return fzTrack('agenda_toevoegen',{soort:'google'});
+  if(a.id==='icsDl') return fzTrack('agenda_toevoegen',{soort:'iphone_outlook'});
+  const sp=a.closest('.spons:not(.cta)'); if(sp) return fzTrack('sponsor_klik',{sponsor:(sp.querySelector('.mark')||sp).textContent.trim().slice(0,40)});
+  if(/instagram\.com\/zvk_futzalm/.test(h)) return fzTrack('instagram_klik',{plek});
+  if(/lzvcup\.be/.test(h)) return fzTrack('lzv_klik',{plek});
+  if(/^mailto:/.test(h)) return fzTrack('mail_klik',{plek});
+},true);
 /* privacy and shop terms in one dialog, opened from the footer and the form checkboxes */
 { const box=$('#legal'); let back=null;
   const open=k=>{ back=document.activeElement; ['privacy','shopvoorwaarden'].forEach(x=>$('#lg-'+x).hidden=x!==k);
@@ -1527,7 +1539,7 @@ $('#joinForm').addEventListener('submit',e=>{ e.preventDefault();
   if(!SHEET_URL){ out.className='note'; out.innerHTML=`<span class="ph">preview</span> Dit formulier wordt gekoppeld zodra de site online staat. Tot dan: stuur ons een bericht op <a href="https://www.instagram.com/zvk_futzalm/" target="_blank" rel="noopener">Instagram</a>.`; return }
   const btn=e.target.querySelector('button[type=submit]'); btn.disabled=true; out.className='note'; out.textContent='Bezig met versturen…';
   sheetPost({type:'join',naam:n,leeftijd:$('#fAge').value,positie:$('#fPos').value,contact:c,bericht:$('#fMsg').value.trim()})
-   .then(()=>{ out.className='done'; out.textContent=`Bedankt ${n.split(' ')[0]}! We nemen snel contact met je op.`; e.target.reset(); })
+   .then(()=>{ fzTrack('inschrijving',{positie:$('#fPos').value||'onbekend'}); out.className='done'; out.textContent=`Bedankt ${n.split(' ')[0]}! We nemen snel contact met je op.`; e.target.reset(); })
    .catch(()=>{ out.className='note'; out.innerHTML='Versturen lukte niet. Probeer later opnieuw of stuur ons een bericht op <a href="https://www.instagram.com/zvk_futzalm/" target="_blank" rel="noopener">Instagram</a>.'; })
    .finally(()=>btn.disabled=false);
 });
@@ -1599,7 +1611,7 @@ $('#joinForm').addEventListener('submit',e=>{ e.preventDefault();
     const item={rugnaam:nm.value.trim().slice(0,15),nummer:nr.value===''?'':String(Math.max(0,Math.min(99,parseInt(nr.value)||0))),maat:$('#sSize').value,
       aantal:Math.max(1,Math.min(10,parseInt($('#sQty').value)||1)),at:Date.now()};
     const btn=e.target.querySelector('button[type=submit]'), first=who.split(' ')[0];
-    const ok=()=>{ out.className='done'; out.textContent=`Bedankt ${first}! Je bestelling staat in de teller. Zodra we aan 10 zitten, krijg je het betaalverzoek.`; e.target.reset(); upd(); };
+    const ok=()=>{ fzTrack('shirt_bestelling',{aantal:item.aantal,maat:item.maat,met_naam:item.rugnaam?'ja':'nee',value:+(item.aantal*42.9).toFixed(2),currency:'EUR'}); out.className='done'; out.textContent=`Bedankt ${first}! Je bestelling staat in de teller. Zodra we aan 10 zitten, krijg je het betaalverzoek.`; e.target.reset(); upd(); };
     if(db&&uid&&canW){ btn.disabled=true; out.className='note'; out.textContent='Bezig met bestellen…';
       try{ const ref=db.doc('orders/'+uid), cur=await ref.get(), prev=cur.exists&&Array.isArray(cur.data().items)?cur.data().items.map(x=>({...x})):[];
         const items=[...prev,item].slice(-20);
@@ -1667,7 +1679,7 @@ const FACTS=[
   const kinds=['b','lb','s']; let lastFact=-1, swimming=false, timer=null;
   function pickFact(){ let i=Math.floor(Math.random()*FACTS.length); if(FACTS.length>1&&i===lastFact) i=(i+1)%FACTS.length; lastFact=i; return FACTS[i]; }
   function openFact(){
-    const f=pickFact();
+    const f=pickFact(); window.fzTrack&&fzTrack('funfact_open',{soort:f.fact?'weetje':'quiz'});
     if(f.fact){ pop.innerHTML=`<button class="ff-x" aria-label="Sluiten">×</button><div class="label">Fun fact</div><p class="ff-q">${f.fact}</p>`; }
     else{
       pop.innerHTML=`<button class="ff-x" aria-label="Sluiten">×</button><div class="label">Quiz · raad eens</div><p class="ff-q">${f.q}</p><div class="ff-opts">${f.options.map((o,i)=>`<button class="ff-o" data-i="${i}">${o}</button>`).join('')}</div><p class="ff-res" aria-live="polite"></p>`;
