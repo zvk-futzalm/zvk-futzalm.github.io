@@ -453,6 +453,7 @@ td:last-child{font-weight:700}
 .zotm-grid .zcard{flex:0 0 min(64%,250px);scroll-snap-align:start}
 .zcard{position:relative;margin:0;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#ffe58a,#c98f12);padding:6px;transform:rotate(var(--r,0deg));transition:transform .3s ease, box-shadow .3s;box-shadow:0 14px 30px rgba(0,0,0,.35)}
 .zcard:hover{transform:rotate(0) translateY(-6px) scale(1.03);z-index:1}
+.zcard .zk{position:absolute;top:14px;left:14px;z-index:1;font-family:var(--f-label);font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;background:var(--pop);color:var(--club-deep);padding:2px 8px;border-radius:999px}
 .zcard img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
 .zcard figcaption{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
 .zcard .zb{font-family:var(--f-display);font-size:1.4rem;color:#1b2550;background:#ffd76a;border-radius:8px;padding:2px 8px;line-height:1.1}
@@ -1306,9 +1307,9 @@ function renderSquad(k){
   const list=squad.slice().sort((x,y)=>k==='n'?x.n-y.n:(y[k]-x[k])||(y.m-x.m)||(x.n-y.n));
   $('#squadGrid').innerHTML=list.map(p=>{const [first,...rest]=p.name.split(' ');
     return `<button class="card" data-n="${p.n}" aria-label="${p.name}, nummer ${p.n}. Open spelersprofiel"><span class="more" aria-hidden="true">＋</span>
-    <div class="in"><div class="face front${p.photo?' has-photo':''}">${p.photo?`<img class="ph-img" src="${p.photo}" alt="" loading="lazy">`:''}${p.fp===1?'<span class="fp">Fairplay #1</span>':''}<span class="num">${p.n}</span>${p.photo?'':sil}
+    <div class="in"><div class="face front${p.photo?' has-photo':''}">${p.photo?`<img class="ph-img" src="${p.photo}" alt="" loading="lazy">`:''}${(KEEPERS.includes(p.n)||p.fp===1)?`<span class="fp">${[KEEPERS.includes(p.n)?'Keeper':'',p.fp===1?'Fairplay #1':''].filter(Boolean).join(' · ')}</span>`:''}<span class="num">${p.n}</span>${p.photo?'':sil}
       ${k!=='n'?`<span class="big">${p[k]}<small>${label[k]}</small></span>`:''}
-      <span class="pos">${first}${KEEPERS.includes(p.n)?' · keeper':''}</span><b>${rest.join(' ')}</b></div>
+      <span class="pos">${first}</span><b>${rest.join(' ')}</b></div>
     <div class="face back"><div><div class="label">#${p.n}</div><b style="font-family:var(--f-display);font-size:1.4rem;text-transform:uppercase;line-height:1">${p.name}</b></div>
       <div class="stats"><div><b>${p.m}</b><small>Matchen</small></div><div><b>${p.g}</b><small>Goals</small></div><div><b>${p.a}</b><small>Assists</small></div><div><b>${p.fp?p.fp+'e':'–'}</b><small>Fairplay</small></div></div>
       <span class="note" style="font-size:.75rem">Seizoen 2026-2027</span></div></div></button>`}).join('');
@@ -1426,9 +1427,10 @@ const ZOTM=['Maxime','Yoan','Stefaan','Cas','Lennert','Cas','Dries','Cas','Thoma
 ZOTM[12].label='Dries & Filip';
 /* vanaf november 2026: ZOTM per match (match = LZV-id), nieuwste vooraan */
 Object.entries(ZOTM_MATCH).reverse().forEach(([id,z])=>ZOTM.unshift({...z,match:+id})); /* Filip speelt niet meer: telt niet mee in het klassement */
+const KEEPER_NAMES=squad.filter(p=>KEEPERS.includes(p.n)).map(p=>p.name.split(' ')[0]);
 const zCount={}; ZOTM.forEach(z=>zCount[z.name]=(zCount[z.name]||0)+1);
 $('#zotmBoard').innerHTML=Object.entries(zCount).sort((a,b)=>b[1]-a[1]).map(([n,c],i)=>`<li${i===0?' class="top"':''}><span class="zc">${'🐟'.repeat(c)}</span><b>${n}</b><span class="zx">${c}×</span></li>`).join('');
-$('#zotmGrid').innerHTML=ZOTM.map((z,i)=>`<figure class="zcard" style="--r:${[-2,1.5,-1,2,-1.5,1,-2.5,1.8][i%8]}deg"><img class="lb" src="${z.img}" data-full="${z.full}" decoding="async" alt="${z.label||z.name}, Zalm of the Match, met de gouden zalm" loading="lazy"><figcaption><span class="zb">ZOTM</span><span class="zn">${z.label||z.name||'Naam?'}</span></figcaption></figure>`).join('');
+$('#zotmGrid').innerHTML=ZOTM.map((z,i)=>`<figure class="zcard" style="--r:${[-2,1.5,-1,2,-1.5,1,-2.5,1.8][i%8]}deg">${KEEPER_NAMES.includes(z.name)?'<span class="zk">Keeper</span>':''}<img class="lb" src="${z.img}" data-full="${z.full}" decoding="async" alt="${z.label||z.name}, Zalm of the Match, met de gouden zalm" loading="lazy"><figcaption><span class="zb">ZOTM</span><span class="zn">${z.label||z.name||'Naam?'}</span></figcaption></figure>`).join('');
 
 /* lightbox for every .lb image */
 const lbEl=$('#lightbox'), lbImg=$('#lbImg'); let lbSet=[], lbI=0;
