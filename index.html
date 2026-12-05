@@ -908,7 +908,7 @@ a.spons:hover::before{transform:scale(1.6)}
             <p class="note" id="scMsg" style="margin:0">Teller laden…</p>
           </div>
           <div class="sh-edit"><div class="sh-mini" aria-hidden="true"></div><div class="row2">
-            <label for="sName">Naam op de rug<input id="sName" maxlength="12" placeholder="bv. PING PONG" autocomplete="off"></label>
+            <label for="sName">Naam op de rug<input id="sName" maxlength="15" placeholder="bv. PING PONG" autocomplete="off"></label>
             <label for="sNr">Nummer<input id="sNr" type="number" min="0" max="99" placeholder="10"></label>
           </div></div>
           <div class="row2">
@@ -1384,13 +1384,16 @@ $('#joinForm').addEventListener('submit',e=>{ e.preventDefault();
 });
 /* shop (test): live preview of name and number on the shirt; orders use the same form service */
 { const nm=$('#sName'), nr=$('#sNr'), shN=$('#shName'), shR=$('#shNr');
+  /* wide letters (W, M) can still run onto the sleeves: squeeze the name to the width of the back */
+  const fitName=t=>{ t.removeAttribute('textLength'); t.removeAttribute('lengthAdjust'); try{ if(t.getComputedTextLength()>166){ t.setAttribute('textLength','166'); t.setAttribute('lengthAdjust','spacingAndGlyphs'); } }catch(e){} };
   let upd=()=>{ const n=(nm.value.trim()||'JOUW NAAM').toUpperCase(); shN.textContent=n;
     shN.style.fontSize=(n.length>9?Math.max(16,Math.floor(270/n.length)):30)+'px';   /* long names get smaller letters so they stay on the back */
+    fitName(shN);
     const v=nr.value===''?'10':String(Math.max(0,Math.min(99,parseInt(nr.value)||0))); shR.textContent=v; };
   /* small copy of the shirt back next to the name and number fields (phones only, via CSS) */
   const mSvg=$('#shBack').cloneNode(true); mSvg.removeAttribute('id'); mSvg.removeAttribute('hidden'); mSvg.querySelector('defs').remove();
   mSvg.querySelectorAll('[id]').forEach(x=>{ x.dataset.m=x.id; x.removeAttribute('id'); }); $('.sh-mini').appendChild(mSvg);
-  const upd0=upd; upd=()=>{ upd0(); mSvg.querySelector('[data-m="shName"]').textContent=shN.textContent; mSvg.querySelector('[data-m="shName"]').style.fontSize=shN.style.fontSize; mSvg.querySelector('[data-m="shNr"]').textContent=shR.textContent; };
+  const upd0=upd; upd=()=>{ upd0(); mSvg.querySelector('[data-m="shName"]').textContent=shN.textContent; mSvg.querySelector('[data-m="shName"]').style.fontSize=shN.style.fontSize; fitName(mSvg.querySelector('[data-m="shName"]')); mSvg.querySelector('[data-m="shNr"]').textContent=shR.textContent; };
   nm.addEventListener('input',upd); nr.addEventListener('input',upd); upd();
   $$('.shop-tabs button').forEach(b=>b.addEventListener('click',()=>{ $$('.shop-tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
     const back=b.dataset.v==='back'; $('#shBack').toggleAttribute('hidden',!back); $('#shFront').toggleAttribute('hidden',back); }));
@@ -1444,7 +1447,7 @@ $('#joinForm').addEventListener('submit',e=>{ e.preventDefault();
     if(!who||!c){ out.className='note'; out.textContent='Vul je naam en je e-mail of gsm in, zodat we je bestelling kunnen bevestigen.'; (who?$('#sContact'):$('#sWho')).focus(); return }
     if(!$('#sOk').checked){ out.className='note'; out.textContent='Vink aan dat je akkoord gaat met de shopvoorwaarden en de privacyverklaring.'; $('#sOk').focus(); return }
     if(isBot('#sHp')){ out.className='done'; out.textContent='Bedankt! Je bestelling is ontvangen.'; return }
-    const item={rugnaam:nm.value.trim().slice(0,12),nummer:nr.value===''?'':String(Math.max(0,Math.min(99,parseInt(nr.value)||0))),maat:$('#sSize').value,
+    const item={rugnaam:nm.value.trim().slice(0,15),nummer:nr.value===''?'':String(Math.max(0,Math.min(99,parseInt(nr.value)||0))),maat:$('#sSize').value,
       aantal:Math.max(1,Math.min(10,parseInt($('#sQty').value)||1)),at:Date.now()};
     const btn=e.target.querySelector('button[type=submit]'), first=who.split(' ')[0];
     const ok=()=>{ out.className='done'; out.textContent=`Bedankt ${first}! Je bestelling staat in de teller. Zodra we aan 10 zitten, krijg je het betaalverzoek.`; e.target.reset(); upd(); };
