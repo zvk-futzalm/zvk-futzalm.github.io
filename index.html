@@ -546,6 +546,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--club);outline:none}
 :root[data-theme="dark"] .shop-price b{color:var(--pop)}
 :root[data-theme="dark"] .det-btn,:root[data-theme="dark"] .cal-add a{color:#8fb0ff;border-color:#8fb0ff}
 :root[data-theme="dark"] .cal-add a:hover,:root:not([data-theme="light"]) .cal-add a:hover{color:#fff}
+.cookiebar{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:95;width:min(640px,calc(100% - 24px));background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(6,10,26,.35);padding:16px 18px;display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap}
+.cookiebar[hidden]{display:none}
+.cookiebar p{margin:0;flex:1 1 300px;font-size:.92rem;line-height:1.45}
+.cb-btns{display:flex;gap:10px;flex:0 0 auto}
+.cb-btns .btn{padding:10px 18px}
+#cbNo{background:transparent;color:var(--fg);border:1.5px solid var(--line)}
 footer{padding-block:40px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 
@@ -986,8 +992,12 @@ a.spons:hover::before{transform:scale(1.6)}
   <span>LZV Cup · 2e Klasse Brussel · Odisee Campus Parnas, Dilbeek</span>
   <span><a href="https://www.lzvcup.be/teams/detail/2267" target="_blank" rel="noopener">LZV Cup</a> · <a href="https://www.instagram.com/zvk_futzalm/" target="_blank" rel="noopener">Instagram</a></span>
   <span>ZVK Futzalm is een feitelijke vereniging (amateurclub zonder winstoogmerk), Dilbeek. Contact: <a href="mailto:yoan.futzalm@outlook.com">yoan.futzalm@outlook.com</a> · <a href="https://www.instagram.com/zvk_futzalm/" target="_blank" rel="noopener">@zvk_futzalm</a> · Teamverantwoordelijke: Dries De Luyck</span>
-  <span><button type="button" class="linkbtn" data-legal="privacy">Privacy &amp; cookies</button> · <button type="button" class="linkbtn" data-legal="shopvoorwaarden">Shopvoorwaarden</button></span>
+  <span><button type="button" class="linkbtn" data-legal="privacy">Privacy &amp; cookies</button> · <button type="button" class="linkbtn" data-cookies>Cookie-instellingen</button> · <button type="button" class="linkbtn" data-legal="shopvoorwaarden">Shopvoorwaarden</button></span>
 </div></footer>
+<div class="cookiebar" id="cookieBar" hidden role="region" aria-label="Cookies">
+  <p><b>Mogen we bezoeken aan de site meten?</b> Met Google Analytics zien we hoeveel mensen de site bekijken en wat ze interessant vinden. Geen reclame. <button type="button" class="linkbtn" data-legal="privacy">Meer info</button></p>
+  <div class="cb-btns"><button type="button" class="btn" id="cbNo">Weigeren</button><button type="button" class="btn primary" id="cbYes">Accepteren</button></div>
+</div>
 <div class="legal" id="legal" hidden role="dialog" aria-modal="true" aria-labelledby="legalTitle"><div class="legal-box" tabindex="-1">
   <button class="legal-x" id="legalX" aria-label="Sluiten">✕</button>
   <div id="lg-privacy">
@@ -997,6 +1007,7 @@ a.spons:hover::before{transform:scale(1.6)}
     <p>ZVK Futzalm is een amateur-futsalploeg uit Dilbeek (feitelijke vereniging, zonder winstoogmerk) die speelt in de LZV Cup. Wij zijn verantwoordelijk voor de gegevens die je via deze site doorstuurt. Vragen of verzoeken? Mail naar <a href="mailto:yoan.futzalm@outlook.com">yoan.futzalm@outlook.com</a> of stuur ons een bericht via Instagram <a href="https://www.instagram.com/zvk_futzalm/" target="_blank" rel="noopener">@zvk_futzalm</a>.</p>
     <h3>Welke gegevens en waarom?</h3>
     <ul>
+      <li><b>Statistieken:</b> alleen met je toestemming, zie "Cookies en statistieken" hieronder.</li>
       <li><b>Shirt bestellen:</b> je naam, e-mail of gsm, en de naam, het nummer, de maat en het aantal voor op het shirt. We gebruiken dit enkel om je bestelling te verwerken, je een betaalverzoek te sturen en je shirt te bezorgen.</li>
       <li><b>Meespelen:</b> je naam, Instagram of gsm, positie, en als je dat wil je leeftijd en een bericht. We gebruiken dit enkel om contact met je op te nemen.</li>
     </ul>
@@ -1007,8 +1018,11 @@ a.spons:hover::before{transform:scale(1.6)}
     <p>Bestellingen tot het einde van het seizoen waarin je shirt geleverd is. Inschrijvingen om mee te spelen maximaal één jaar. Daarna wissen we ze.</p>
     <h3>Jouw rechten</h3>
     <p>Je mag altijd vragen welke gegevens we van je hebben, ze laten verbeteren of wissen, of je toestemming intrekken. Mail ons of stuur een bericht via Instagram. Ben je niet tevreden over hoe we ermee omgaan, dan kan je klacht indienen bij de <a href="https://www.gegevensbeschermingsautoriteit.be" target="_blank" rel="noopener">Gegevensbeschermingsautoriteit</a>.</p>
-    <h3>Cookies en tracking</h3>
-    <p>Deze site gebruikt geen cookies, geen statistieken (analytics) en geen advertenties. Je browser onthoudt alleen of je de lichte of donkere stijl koos; dat blijft op je eigen toestel. De lettertypes staan op onze eigen site, dus ook daarvoor wordt niets naar Google gestuurd. De site draait op GitHub Pages, dat zoals elke webserver je IP-adres kort verwerkt om de pagina te kunnen tonen.</p>
+    <h3>Cookies en statistieken</h3>
+    <p>Zonder jouw toestemming plaatst deze site geen cookies. Je browser onthoudt alleen of je de lichte of donkere stijl koos en wat je in de cookiebanner koos; dat blijft op je eigen toestel. De lettertypes staan op onze eigen site, dus daarvoor wordt niets naar Google gestuurd.</p>
+    <p><b>Google Analytics (alleen als je "Accepteren" kiest):</b> we tellen dan hoeveel mensen de site bezoeken, welke delen ze bekijken en met welk soort toestel, zodat we de site kunnen verbeteren. Daarvoor zet Google Analytics (Google Ireland Ltd.) cookies (<code>_ga</code>, <code>_ga_…</code>) die maximaal 14 maanden bewaard worden. We gebruiken het niet voor advertenties, Google Signals staat uit, en we zien nooit wie je bent. Google kan gegevens ook buiten de EU verwerken, onder de afspraken tussen de EU en de VS. Kies je "Weigeren", dan wordt Google Analytics niet geladen.</p>
+    <p>Je keuze wijzigen kan altijd via <button type="button" class="linkbtn" data-cookies>Cookie-instellingen</button> onderaan de site.</p>
+    <p>De site draait op GitHub Pages, dat zoals elke webserver je IP-adres kort verwerkt om de pagina te kunnen tonen.</p>
     <h3>Links en foto's</h3>
     <p>Links naar Instagram, LZV Cup, Google Agenda of sponsors openen hun eigen site, met hun eigen privacyregels. Op de foto's staan spelers en supporters van de club. Sta je erop en wil je dat liever niet? Laat het weten en we halen de foto weg.</p>
   </div>
@@ -1358,6 +1372,25 @@ if('IntersectionObserver' in window){ const links=$$('#menu a');
 const SHEET_URL='https://script.google.com/macros/s/AKfycbz5X3e30OaqIj2KqyjlKPCLLlycAMq_TOuxP-9uCNcaoKa9gOO3VY18VxKay-mPfvlK/exec';
 /* anti-spam: a hidden honeypot field (bots fill it, people never see it) and the time spent on the page; the Sheet script checks both */
 const T_OPEN=Date.now(), isBot=f=>!!$(f).value || Date.now()-T_OPEN<3000;
+/* Google Analytics with consent: nothing is loaded and no cookie is set until the visitor clicks "Accepteren".
+   Only runs on the public site (zvk-futzalm.github.io) and only once GA_ID is filled in. */
+const GA_ID='';
+{ const KEY='fz-consent', live=GA_ID&&location.hostname==='zvk-futzalm.github.io', bar=$('#cookieBar');
+  const get=()=>{ try{return localStorage.getItem(KEY)}catch(e){return null} }, set=v=>{ try{localStorage.setItem(KEY,v)}catch(e){} };
+  const loadGA=()=>{ if(window.gtag) return; window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)};
+    gtag('js',new Date()); gtag('config',GA_ID,{allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:36720000});
+    const sc=document.createElement('script'); sc.async=true; sc.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID; document.head.appendChild(sc); };
+  const clearGA=()=>{ window['ga-disable-'+GA_ID]=true; document.cookie.split(';').map(c=>c.trim().split('=')[0]).filter(n=>/^_ga/.test(n))
+    .forEach(n=>{ const host=location.hostname; [host,'.'+host,''].forEach(d=>document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+(d?'; domain='+d:'')); }); };
+  if(live){
+    const c=get(); if(c==='yes') loadGA(); else if(c!=='no') bar.hidden=false;
+    $('#cbYes').addEventListener('click',()=>{ set('yes'); bar.hidden=true; loadGA(); });
+    $('#cbNo').addEventListener('click',()=>{ const was=get()==='yes'; set('no'); bar.hidden=true; clearGA(); if(was) location.reload(); });
+  }
+  document.addEventListener('click',e=>{ if(!e.target.closest('[data-cookies]')) return; e.preventDefault();
+    if(live){ $('#legal').hidden=true; bar.hidden=false; $('#cbYes').focus(); }
+    else document.querySelector('footer [data-legal="privacy"]').click(); });
+}
 /* privacy and shop terms in one dialog, opened from the footer and the form checkboxes */
 { const box=$('#legal'); let back=null;
   const open=k=>{ back=document.activeElement; ['privacy','shopvoorwaarden'].forEach(x=>$('#lg-'+x).hidden=x!==k);
