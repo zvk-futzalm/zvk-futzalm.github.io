@@ -540,7 +540,7 @@ a.spons:hover::before{transform:scale(1.6)}
       <div class="grid2">
         <div>
           <div class="match-list" id="matchList"></div>
-          <p class="note" style="margin-top:12px">Bron: <a href="https://www.lzvcup.be/teams/detail/2267" target="_blank" rel="noopener">LZV Cup</a>, stand van 3 december 2026.</p>
+          <p class="note" style="margin-top:12px">Bron: <a href="https://www.lzvcup.be/teams/detail/2267" target="_blank" rel="noopener">LZV Cup</a>, stand van 5 december 2026.</p>
         </div>
         <div>
           <div class="label" style="margin-bottom:10px">Klassement 2e Klasse Brussel</div>
@@ -852,12 +852,13 @@ const M=[
  ['2027-01-17T20:00','FC Via Via','Futzalm',null,null,'Campus Spoor West Anderlecht'],
  ['2027-02-04T21:30','The Blue Balls','Futzalm',null,null,'St-Michel Sint-Jans-Molenbeek'],
  ['2027-02-10T19:00','Futzalm','Masters United',null,null,'Odisee Campus Parnas Dilbeek'],
+ ['2027-02-18T21:00','Sporting Gorix','Futzalm',null,null,'B.Sports St-Agatha-Berchem'],
  ['2027-02-24T19:00','Futzalm',"Les Diables D'Alcool",null,null,'Odisee Campus Parnas Dilbeek'],
  ['2027-03-04T21:00','Futzalm','Sergio Quisflater',null,null,'Odisee Campus Parnas Dilbeek'],
  ['2027-03-10T19:00','Futzalm','FC Pilar',null,null,'Odisee Campus Parnas Dilbeek'],
  ['2027-03-24T19:00','Futzalm','Black Eagles',null,null,'Odisee Campus Parnas Dilbeek'],
  ['2027-04-13T21:00','FC Sancho Panna','Futzalm',null,null,'Campus Kompas Schaarbeek'],
- ['2027-04-21T19:00','Futzalm','Recht Op Doel Af',null,null,'Odisee Campus Parnas Dilbeek'],
+ ['2027-04-21T19:00','Futzalm','Sporting Gorix',null,null,'Odisee Campus Parnas Dilbeek'],
  ['2027-05-05T19:00','Futzalm','FC Sancho Panna',null,null,'Odisee Campus Parnas Dilbeek'],
 ].map(([d,h,a,hs,as,v,id])=>{const home=h==='Futzalm';const us=home?hs:as, them=home?as:hs;
   return {d,h,a,hs,as,v,id,home,opp:home?a:h,played:hs!=null,r:hs==null?null:us>them?'W':us<them?'V':'D'}});
@@ -910,8 +911,8 @@ const OPP_CREST={
   'FC Pilar':{c:'#2f7d4f',d:'M6 12 H18 Q32 4 46 12 H58 V38 C58 54 46 65 32 71 C18 65 6 54 6 38Z',
     b:`<path d="M0 50 L32 62 L64 50 V80 H0Z" fill="#256640"/><path d="M23 22 H41 V26 H23Z M26 26 H38 V51 H26Z M22.5 51 H41.5 V56 H22.5Z" fill="#fff"/><path d="M29 28.5 V49 M32 28.5 V49 M35 28.5 V49" stroke="#2f7d4f" stroke-width="1"/>
        ${TXT('F',14.5,46,17)}${TXT('P',49.5,46,17)}`},
-  'Recht Op Doel Af':{c:'#c98f12',d:'M8 8 H56 V48 L32 71 L8 48Z',
-    b:`<rect width="64" height="23" fill="#1b2550"/><line x1="0" x2="64" y1="23" y2="23" stroke="#fff" stroke-width="1.2"/>${TXT('ROD',32,20.5,14)}
+  'Sporting Gorix':{c:'#c98f12',d:'M8 8 H56 V48 L32 71 L8 48Z',
+    b:`<rect width="64" height="23" fill="#1b2550"/><line x1="0" x2="64" y1="23" y2="23" stroke="#fff" stroke-width="1.2"/>${TXT('SG',32,20.5,15)}
        <path d="M20 54 V40 H44 V54" fill="none" stroke="#fff" stroke-width="2"/><path d="M24 40V54M28 40V54M32 40V54M36 40V54M40 40V54M20 44.5H44M20 49H44" stroke="#fff" stroke-width=".6" opacity=".7"/>
        <path d="M32 27 V43" stroke="#1b2550" stroke-width="2.6"/><path d="M27 39 L32 46 L37 39Z" fill="#1b2550"/>`},
   "Les Diables D'Alcool":{c:'#a3213a',d:'M12 22 C9 15 6 10 3 5 C11 8 16 12 19 17 H45 C48 12 53 8 61 5 C58 10 55 15 52 22 V41 C52 56 43 65 32 71 C21 65 12 56 12 41Z',
@@ -950,7 +951,7 @@ $('#tabRes').addEventListener('click',()=>selTab('res')); $('#tabFix').addEventL
 selTab('res');
 $('#form').innerHTML=results.slice(0,5).reverse().map(m=>`<span class="res ${resClass[m.r]}">${m.r}</span>`).join('');
 
-const table=[['Masters United',8,5,1,2,29,16],['FC Sancho Panna',7,4,1,2,6,13],['FC Via Via',7,4,0,3,36,12],['Les Pêcheurs',5,4,0,1,19,12],['The Big Legoalski',7,3,2,2,27,11],['Black Eagles',6,3,2,1,4,11],['Sergio Quisflater',5,3,1,1,10,10],['Futzalm',9,3,1,5,0,10],['The Blue Balls',6,3,0,3,35,9],['FC Pilar',8,1,2,5,-44,5],['Recht Op Doel Af',0,0,0,0,0,0],["Les Diables D'Alcool",8,0,0,8,-122,0]];
+const table=[['Masters United',8,5,1,2,29,16],['FC Sancho Panna',7,4,1,2,6,13],['FC Via Via',7,4,0,3,36,12],['Les Pêcheurs',5,4,0,1,19,12],['The Big Legoalski',7,3,2,2,27,11],['Black Eagles',6,3,2,1,4,11],['Sergio Quisflater',5,3,1,1,10,10],['Futzalm',9,3,1,5,0,10],['The Blue Balls',6,3,0,3,35,9],['FC Pilar',8,1,2,5,-44,5],['Sporting Gorix',0,0,0,0,0,0],["Les Diables D'Alcool",8,0,0,8,-122,0]];
 $('#tbl').innerHTML=table.map((r,i)=>`<tr class="${[r[0]==='Futzalm'?'us':'',i<3?'promo':'',i>=table.length-3?'releg':''].join(' ')}"><td>${i+1}</td><td><span class="tn">${oppBadge(r[0])}<span>${r[0]}</span></span></td>${r.slice(1).map((v,j)=>`<td>${j===4&&v>0?'+'+v:v}</td>`).join('')}</tr>`).join('');
 
 /* countdown to next match: during a match (kick-off + 75 min) it shows "Nu bezig",
