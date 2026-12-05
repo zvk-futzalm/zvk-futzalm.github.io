@@ -1374,7 +1374,7 @@ const SHEET_URL='https://script.google.com/macros/s/AKfycbz5X3e30OaqIj2KqyjlKPCL
 const T_OPEN=Date.now(), isBot=f=>!!$(f).value || Date.now()-T_OPEN<3000;
 /* Google Analytics with consent: nothing is loaded and no cookie is set until the visitor clicks "Accepteren".
    Only runs on the public site (zvk-futzalm.github.io) and only once GA_ID is filled in. */
-const GA_ID='';
+const GA_ID='G-SQFTQ23226';
 { const KEY='fz-consent', live=GA_ID&&location.hostname==='zvk-futzalm.github.io', bar=$('#cookieBar');
   const get=()=>{ try{return localStorage.getItem(KEY)}catch(e){return null} }, set=v=>{ try{localStorage.setItem(KEY,v)}catch(e){} };
   const loadGA=()=>{ if(window.gtag) return; window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)};
