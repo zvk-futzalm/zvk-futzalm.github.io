@@ -15,9 +15,152 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#1b2550">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
 <style>
+/* fonts are served from this site itself (no Google Fonts request, so no visitor IP goes to Google) */
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/barlow-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/barlow-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/barlow-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/barlow-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/barlow-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/barlow-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/barlow-condensed-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/barlow-condensed-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/barlow-condensed-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/barlow-condensed-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/barlow-condensed-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/barlow-condensed-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Big Shoulders Display';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/big-shoulders-display-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Big Shoulders Display';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/big-shoulders-display-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Big Shoulders Display';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/big-shoulders-display-800-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Big Shoulders Display';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/big-shoulders-display-800-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Big Shoulders Display';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/big-shoulders-display-900-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Big Shoulders Display';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/big-shoulders-display-900-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 /* Layout: a futsal court as the page's spine. Hero = the court from above, sections read like a match program. */
 :root{
   
@@ -385,6 +528,24 @@ input:focus,select:focus,textarea:focus{border-color:var(--club);outline:none}
 .ig h2{font-size:clamp(2.2rem,6vw,3.6rem)}
 .ig .handle{font-family:var(--f-label);font-size:1.3rem;letter-spacing:.04em;color:var(--pop);font-weight:700}
 
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.45;color:var(--muted);text-transform:none;letter-spacing:0;font-family:var(--f-body);font-weight:500}
+.consent input{width:20px;height:20px;flex:0 0 20px;margin:2px 0 0;accent-color:var(--pop)}
+.consent a{color:inherit}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.legal{position:fixed;inset:0;z-index:110;background:rgba(6,10,26,.7);display:grid;place-items:center;padding:16px}
+.legal[hidden]{display:none}
+.legal-box{background:var(--surface);color:var(--fg);border-radius:20px;max-width:720px;width:100%;max-height:calc(100dvh - 32px);overflow:auto;padding:28px 24px 24px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.legal-box h2{font-size:clamp(1.8rem,4vw,2.4rem);margin-right:44px}
+.legal-box h3{font-size:1.25rem;margin:22px 0 6px}
+.legal-box p,.legal-box li{font-size:.95rem;line-height:1.55}
+.legal-box ul{padding-left:1.2em;margin:6px 0}
+.legal-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--line);color:var(--fg);font-size:1.3rem;cursor:pointer}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.shop-price b{color:#d3423a}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .shop-price b{color:var(--pop)} :root:not([data-theme="light"]) .det-btn,:root:not([data-theme="light"]) .cal-add a{color:#8fb0ff;border-color:#8fb0ff} }
+:root[data-theme="dark"] .shop-price b{color:var(--pop)}
+:root[data-theme="dark"] .det-btn,:root[data-theme="dark"] .cal-add a{color:#8fb0ff;border-color:#8fb0ff}
+:root[data-theme="dark"] .cal-add a:hover,:root:not([data-theme="light"]) .cal-add a:hover{color:#fff}
 footer{padding-block:40px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 
@@ -439,7 +600,8 @@ a.spons:hover::before{transform:scale(1.6)}
 .day.home{background:var(--pop);border-color:var(--pop);color:#1b2550}
 .day.away{background:var(--club);border-color:var(--club);color:#fff}
 .day.train{box-shadow:inset 0 -4px 0 var(--ok)}
-.day.train:not(.home):not(.away){background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:none}
+.day.train:not(.home):not(.away){background:#167a45;border-color:#167a45;color:#fff;box-shadow:none}
+.day.train .vn,.day.home .vn{opacity:1}
 .day.today{outline:2.5px solid var(--fg);outline-offset:1px}
 .day .tg{font-family:var(--f-label);font-weight:700;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;line-height:1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .day[aria-pressed="true"]{transform:scale(1.06);box-shadow:0 8px 18px rgba(27,37,80,.3);z-index:1}
@@ -456,7 +618,7 @@ a.spons:hover::before{transform:scale(1.6)}
 .mlist .dd small{display:block;font-family:var(--f-label);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .mlist .who{font-weight:600}.mlist .where{font-size:.88rem;color:var(--muted)}
 .mlist .chip2{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.78rem;padding:4px 10px;border-radius:999px;white-space:nowrap}
-.mlist .chip2.train{background:var(--ok);color:#fff}
+.mlist .chip2.train{background:#167a45;color:#fff}
 .mlist .chip2.home{background:var(--pop);color:#1b2550}.mlist .chip2.away{background:var(--club);color:#fff}
 .mlist li.sel{outline:2.5px solid var(--pop);outline-offset:-1px}
 .months{transition:height .3s ease}
@@ -691,7 +853,7 @@ a.spons:hover::before{transform:scale(1.6)}
 
   <section id="shop">
     <div class="wrap">
-      <div class="sec-head"><div><div class="label">Shop <span class="ph">testversie</span></div><h2>Jouw eigen Futzalm-shirt</h2></div>
+      <div class="sec-head"><div><div class="label">Shop</div><h2>Jouw eigen Futzalm-shirt</h2></div>
         <p class="note" style="max-width:42ch;margin:0">Ons zalmroze clubshirt van Spized, met jouw naam en nummer op de rug. Typ hieronder en zie meteen hoe het eruitziet.</p></div>
       <div class="shop">
         <div class="shop-view">
@@ -755,10 +917,12 @@ a.spons:hover::before{transform:scale(1.6)}
           </div>
           <label for="sWho">Jouw naam<input id="sWho" autocomplete="name" placeholder="Voor- en achternaam"></label>
           <label for="sContact">E-mail of gsm<input id="sContact" placeholder="zodat we je kunnen bereiken"></label>
+          <label class="hp" aria-hidden="true">Laat leeg<input name="website" id="sHp" tabindex="-1" autocomplete="off"></label>
+          <label class="consent"><input type="checkbox" id="sOk" required> <span>Ik ga akkoord dat ZVK Futzalm mijn naam en contact gebruikt om deze bestelling te verwerken, en met de <button type="button" class="linkbtn" data-legal="shopvoorwaarden">shopvoorwaarden</button> en de <button type="button" class="linkbtn" data-legal="privacy">privacyverklaring</button>.</span></label>
           <button class="btn primary" type="submit" style="justify-content:center">Bestellen</button>
           <p class="note" style="margin:0">Bestellen is nog gratis. Je betaalt pas als de ronde van 10 vol is: dan krijg je van ons een betaalverzoek van € 42,90 per shirt. Daarna gaat de bestelling naar Spized en haal je je shirt af bij een thuismatch in Dilbeek.</p>
           <div id="shopOut" class="note" aria-live="polite"></div>
-          <p class="note" style="margin:0;font-size:.85rem">Je naam en contact ziet alleen het bestuur. De teller toont enkel aantallen.</p>
+          <p class="note" style="margin:0;font-size:.85rem">Je naam en contact ziet alleen het bestuur. De teller toont enkel aantallen. Gepersonaliseerde shirts kunnen niet geruild of teruggestuurd worden.</p>
           <div id="shopAdmin" class="shop-admin" hidden><div class="label" style="color:var(--fg)">Bestellingen <span class="ph">alleen voor beheerders</span></div><ol id="saList"></ol><p class="note" id="saSum" style="margin:0"></p></div>
         </form>
       </div>
@@ -781,13 +945,15 @@ a.spons:hover::before{transform:scale(1.6)}
         <div class="label" style="color:var(--fg)">Ik wil meespelen</div>
         <div class="row2">
           <label for="fName">Naam<input id="fName" required autocomplete="name" placeholder="Je naam"></label>
-          <label for="fAge">Leeftijd<input id="fAge" type="number" min="14" max="70" placeholder="25"></label>
+          <label for="fAge">Leeftijd (optioneel)<input id="fAge" type="number" min="14" max="70" placeholder="25"></label>
         </div>
         <label for="fPos">Positie
           <select id="fPos"><option>Maakt niet uit</option><option>Keeper</option><option>Verdediger</option><option>Flank</option><option>Pivot (spits)</option><option>Supporter</option></select>
         </label>
         <label for="fContact">Instagram of gsm<input id="fContact" required placeholder="@jouwnaam"></label>
         <label for="fMsg">Bericht<textarea id="fMsg" rows="3" placeholder="Al eens gespeeld? Vertel kort iets over jezelf."></textarea></label>
+        <label class="hp" aria-hidden="true">Laat leeg<input name="website" id="fHp" tabindex="-1" autocomplete="off"></label>
+        <label class="consent"><input type="checkbox" id="fOk" required> <span>Ik ga akkoord dat ZVK Futzalm deze gegevens gebruikt om contact met me op te nemen over meespelen. Meer in de <button type="button" class="linkbtn" data-legal="privacy">privacyverklaring</button>.</span></label>
         <button class="btn primary" type="submit" style="justify-content:center">Verstuur</button>
         <div id="formOut" class="note" aria-live="polite"></div>
       </form>
@@ -819,7 +985,49 @@ a.spons:hover::before{transform:scale(1.6)}
   <span>© 2026 ZVK Futzalm</span>
   <span>LZV Cup · 2e Klasse Brussel · Odisee Campus Parnas, Dilbeek</span>
   <span><a href="https://www.lzvcup.be/teams/detail/2267" target="_blank" rel="noopener">LZV Cup</a> · <a href="https://www.instagram.com/zvk_futzalm/" target="_blank" rel="noopener">Instagram</a></span>
+  <span>ZVK Futzalm is een feitelijke vereniging (amateurclub zonder winstoogmerk), Dilbeek. Contact: <a href="https://www.instagram.com/zvk_futzalm/" target="_blank" rel="noopener">@zvk_futzalm</a> · Teamverantwoordelijke: Dries De Luyck</span>
+  <span><button type="button" class="linkbtn" data-legal="privacy">Privacy &amp; cookies</button> · <button type="button" class="linkbtn" data-legal="shopvoorwaarden">Shopvoorwaarden</button></span>
 </div></footer>
+<div class="legal" id="legal" hidden role="dialog" aria-modal="true" aria-labelledby="legalTitle"><div class="legal-box" tabindex="-1">
+  <button class="legal-x" id="legalX" aria-label="Sluiten">✕</button>
+  <div id="lg-privacy">
+    <h2 id="legalTitle">Privacy &amp; cookies</h2>
+    <p class="note">Laatst bijgewerkt: 5 december 2026</p>
+    <h3>Wie zijn we?</h3>
+    <p>ZVK Futzalm is een amateur-futsalploeg uit Dilbeek (feitelijke vereniging, zonder winstoogmerk) die speelt in de LZV Cup. Wij zijn verantwoordelijk voor de gegevens die je via deze site doorstuurt. Vragen of verzoeken? Stuur ons een bericht via Instagram <a href="https://www.instagram.com/zvk_futzalm/" target="_blank" rel="noopener">@zvk_futzalm</a>.</p>
+    <h3>Welke gegevens en waarom?</h3>
+    <ul>
+      <li><b>Shirt bestellen:</b> je naam, e-mail of gsm, en de naam, het nummer, de maat en het aantal voor op het shirt. We gebruiken dit enkel om je bestelling te verwerken, je een betaalverzoek te sturen en je shirt te bezorgen.</li>
+      <li><b>Meespelen:</b> je naam, Instagram of gsm, positie, en als je dat wil je leeftijd en een bericht. We gebruiken dit enkel om contact met je op te nemen.</li>
+    </ul>
+    <p>Dat doen we op basis van je toestemming (het vinkje bij het formulier) en, voor bestellingen, om de bestelling uit te voeren. We vragen niet meer dan nodig, verkopen niets door en sturen geen reclame.</p>
+    <h3>Wie ziet je gegevens?</h3>
+    <p>Alleen het bestuur van de club. Je gegevens komen in een afgeschermd Google-spreadsheet van de club terecht (Google is daarbij onze verwerker), en het bestuur krijgt een mail per inzending. Voor de shirts geven we enkel naam, nummer en maat door aan de maker Spized. De teller op de site toont alleen aantallen, nooit namen.</p>
+    <h3>Hoe lang bewaren we ze?</h3>
+    <p>Bestellingen tot het einde van het seizoen waarin je shirt geleverd is. Inschrijvingen om mee te spelen maximaal één jaar. Daarna wissen we ze.</p>
+    <h3>Jouw rechten</h3>
+    <p>Je mag altijd vragen welke gegevens we van je hebben, ze laten verbeteren of wissen, of je toestemming intrekken. Stuur ons gewoon een bericht. Ben je niet tevreden over hoe we ermee omgaan, dan kan je klacht indienen bij de <a href="https://www.gegevensbeschermingsautoriteit.be" target="_blank" rel="noopener">Gegevensbeschermingsautoriteit</a>.</p>
+    <h3>Cookies en tracking</h3>
+    <p>Deze site gebruikt geen cookies, geen statistieken (analytics) en geen advertenties. Je browser onthoudt alleen of je de lichte of donkere stijl koos; dat blijft op je eigen toestel. De lettertypes staan op onze eigen site, dus ook daarvoor wordt niets naar Google gestuurd. De site draait op GitHub Pages, dat zoals elke webserver je IP-adres kort verwerkt om de pagina te kunnen tonen.</p>
+    <h3>Links en foto's</h3>
+    <p>Links naar Instagram, LZV Cup, Google Agenda of sponsors openen hun eigen site, met hun eigen privacyregels. Op de foto's staan spelers en supporters van de club. Sta je erop en wil je dat liever niet? Laat het weten en we halen de foto weg.</p>
+  </div>
+  <div id="lg-shopvoorwaarden" hidden>
+    <h2>Shopvoorwaarden</h2>
+    <p class="note">Laatst bijgewerkt: 5 december 2026</p>
+    <ul>
+      <li><b>Wie verkoopt?</b> ZVK Futzalm (feitelijke vereniging, Dilbeek) bestelt de clubshirts in groep bij Spized. We maken er geen winst op.</li>
+      <li><b>Groepsbestelling per 10:</b> we bestellen per ronde van 10 shirts. Een bestelling plaatsen is gratis en vrijblijvend tot de ronde vol is.</li>
+      <li><b>Prijs en betalen:</b> € 42,90 per shirt, btw inbegrepen. Als de ronde van 10 vol is, krijg je van ons een betaalverzoek. Pas na betaling gaat je shirt in productie. Op de site zelf betaal je niets.</li>
+      <li><b>Annuleren:</b> kan kosteloos zolang je ronde niet vol is. Stuur ons een bericht.</li>
+      <li><b>Geen herroepingsrecht na productie:</b> elk shirt wordt op maat gemaakt met jouw naam, nummer en maat. Volgens de wet (artikel VI.53, 3° Wetboek Economisch Recht) kan je zo'n gepersonaliseerd product daarna niet ruilen of terugsturen. Kijk dus je maat goed na.</li>
+      <li><b>Levering:</b> je haalt je shirt af bij een thuismatch in Odisee Campus Parnas, Dilbeek. De levertijd hangt af van Spized (meestal enkele weken).</li>
+      <li><b>Fout of defect?</b> Is je shirt beschadigd of anders dan besteld, laat het ons binnen 14 dagen weten met een foto. Dan zoeken we samen met Spized een oplossing. De wettelijke garantie van 2 jaar blijft gelden.</li>
+      <li><b>Prijzen en afbeeldingen:</b> de tekening van het shirt op de site is een voorbeeld; kleine verschillen in kleur of plaatsing zijn mogelijk.</li>
+      <li>Op deze voorwaarden is het Belgisch recht van toepassing.</li>
+    </ul>
+  </div>
+</div></div>
 <script>
 (()=>{
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1148,10 +1356,25 @@ if('IntersectionObserver' in window){ const links=$$('#menu a');
 /* join form and shop orders: posted to the club's Google Sheet web app (google/futzalm-formulieren.gs),
    which stores each entry, mails the club and returns the shirt counter. Empty = preview mode. */
 const SHEET_URL='https://script.google.com/macros/s/AKfycbz5X3e30OaqIj2KqyjlKPCLLlycAMq_TOuxP-9uCNcaoKa9gOO3VY18VxKay-mPfvlK/exec';
-const sheetPost=data=>fetch(SHEET_URL,{method:'POST',body:JSON.stringify(data)}).then(r=>r.json()).then(j=>{ if(!j||!j.ok) throw 0; return j; });
+/* anti-spam: a hidden honeypot field (bots fill it, people never see it) and the time spent on the page; the Sheet script checks both */
+const T_OPEN=Date.now(), isBot=f=>!!$(f).value || Date.now()-T_OPEN<3000;
+/* privacy and shop terms in one dialog, opened from the footer and the form checkboxes */
+{ const box=$('#legal'); let back=null;
+  const open=k=>{ back=document.activeElement; ['privacy','shopvoorwaarden'].forEach(x=>$('#lg-'+x).hidden=x!==k);
+    box.hidden=false; box.querySelector('.legal-box').scrollTop=0; $('#legalX').focus(); };
+  const close=()=>{ box.hidden=true; if(back) back.focus(); };
+  document.addEventListener('click',e=>{ const b=e.target.closest('[data-legal]'); if(b){ e.preventDefault(); open(b.dataset.legal); } });
+  $('#legalX').addEventListener('click',close);
+  box.addEventListener('click',e=>{ if(e.target===box) close(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!box.hidden) close(); });
+  if(/^#(privacy|shopvoorwaarden)$/.test(location.hash)) open(location.hash.slice(1));
+}
+const sheetPost=data=>fetch(SHEET_URL,{method:'POST',body:JSON.stringify({...data,t:Date.now()-T_OPEN})}).then(r=>r.json()).then(j=>{ if(!j||!j.ok) throw 0; return j; });
 $('#joinForm').addEventListener('submit',e=>{ e.preventDefault();
   const n=$('#fName').value.trim(), c=$('#fContact').value.trim(), out=$('#formOut');
   if(!n||!c){ out.className='note'; out.textContent='Vul je naam en je Instagram of gsm-nummer in, zodat we je kunnen bereiken.'; (n?$('#fContact'):$('#fName')).focus(); return }
+  if(!$('#fOk').checked){ out.className='note'; out.textContent='Vink aan dat we je gegevens mogen gebruiken om je te contacteren.'; $('#fOk').focus(); return }
+  if(isBot('#fHp')){ out.className='done'; out.textContent='Bedankt! We nemen snel contact met je op.'; return }
   if(!SHEET_URL){ out.className='note'; out.innerHTML=`<span class="ph">preview</span> Dit formulier wordt gekoppeld zodra de site online staat. Tot dan: stuur ons een bericht op <a href="https://www.instagram.com/zvk_futzalm/" target="_blank" rel="noopener">Instagram</a>.`; return }
   const btn=e.target.querySelector('button[type=submit]'); btn.disabled=true; out.className='note'; out.textContent='Bezig met versturen…';
   sheetPost({type:'join',naam:n,leeftijd:$('#fAge').value,positie:$('#fPos').value,contact:c,bericht:$('#fMsg').value.trim()})
@@ -1219,6 +1442,8 @@ $('#joinForm').addEventListener('submit',e=>{ e.preventDefault();
   })();
   $('#shopForm').addEventListener('submit',async e=>{ e.preventDefault(); const out=$('#shopOut'), who=$('#sWho').value.trim(), c=$('#sContact').value.trim();
     if(!who||!c){ out.className='note'; out.textContent='Vul je naam en je e-mail of gsm in, zodat we je bestelling kunnen bevestigen.'; (who?$('#sContact'):$('#sWho')).focus(); return }
+    if(!$('#sOk').checked){ out.className='note'; out.textContent='Vink aan dat je akkoord gaat met de shopvoorwaarden en de privacyverklaring.'; $('#sOk').focus(); return }
+    if(isBot('#sHp')){ out.className='done'; out.textContent='Bedankt! Je bestelling is ontvangen.'; return }
     const item={rugnaam:nm.value.trim().slice(0,12),nummer:nr.value===''?'':String(Math.max(0,Math.min(99,parseInt(nr.value)||0))),maat:$('#sSize').value,
       aantal:Math.max(1,Math.min(10,parseInt($('#sQty').value)||1)),at:Date.now()};
     const btn=e.target.querySelector('button[type=submit]'), first=who.split(' ')[0];
