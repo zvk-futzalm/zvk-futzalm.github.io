@@ -527,6 +527,16 @@ td:last-child{font-weight:700}
 .join{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .join>*{min-width:0}
 @media (max-width:860px){ .join{grid-template-columns:1fr} }
+.sup-block{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;background:linear-gradient(120deg,rgba(242,102,95,.18),rgba(31,79,214,.18)),var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.sup-block:hover{transform:translateY(-4px);border-color:var(--pop);box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.sup-block:hover .btn{transform:translateY(-2px)}
+.sup-img{min-height:260px}.sup-img img{width:100%;height:100%;object-fit:cover;object-position:50% 80%;display:block}
+.sup-body{padding:clamp(22px,4vw,40px)}
+.sup-body h2{margin:6px 0 12px;hyphens:manual}
+.sup-body p{margin:0 0 14px;max-width:46ch;font-size:1.08rem}
+.sup-body ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px}
+.sup-body li{display:flex;gap:10px;align-items:flex-start;font-weight:500}.sup-body li b{flex:none;width:1.4em;text-align:center}
+@media (max-width:760px){.sup-block{grid-template-columns:1fr}.sup-img{min-height:0;aspect-ratio:16/10}}
 .watch{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap;background:linear-gradient(120deg,rgba(242,102,95,.16),rgba(31,79,214,.16));border:1px solid var(--line);border-radius:18px;padding:18px 22px}
 .watch h3{font-family:var(--f-display);text-transform:uppercase;font-size:clamp(1.8rem,4vw,2.4rem);line-height:1;margin:4px 0 6px}
 .watch p{margin:0;max-width:52ch}
@@ -722,6 +732,7 @@ a.spons:hover::before{transform:scale(1.6)}
       <li><a href="#matches">Wedstrijden</a></li>
       <li><a href="#kalender">Kalender</a></li>
       <li><a href="#squad">Ploeg</a></li>
+      <li><a href="#supporters">Supporters</a></li>
       <li><a href="#zotm">ZOTM</a></li>
       <li><a href="#club">Club</a></li>
       <li><a href="#spaghetti">Feest</a></li>
@@ -809,6 +820,26 @@ a.spons:hover::before{transform:scale(1.6)}
     </div>
   </section>
 
+
+  <section id="supporters">
+    <div class="wrap">
+      <a class="sup-block" id="supBlock" href="https://zvk-futzalm.github.io/supporters/" target="_blank" rel="noopener">
+        <div class="sup-img"><img src="img/t/club.webp" alt="Spelers en supporters van ZVK Futzalm in de sporthal" loading="lazy" width="720" height="540"></div>
+        <div class="sup-body">
+          <div class="label">Voor supporters</div>
+          <h2>Supporters&shy;pagina</h2>
+          <p>Kom de zalmen aanmoedigen! Alles wat je als supporter moet weten staat op één pagina.</p>
+          <ul>
+            <li><b>📅</b>Alle matchen in je agenda, automatisch bijgewerkt</li>
+            <li><b>📍</b>Alle sporthallen met route en openbaar vervoer</li>
+            <li><b>🅿️</b>Gratis parkeren bij thuismatchen in Dilbeek</li>
+            <li><b>📣</b>Tips voor supporters</li>
+          </ul>
+          <span class="btn primary">Open de supporterspagina <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    </div>
+  </section>
 
   <section id="squad">
     <div class="wrap">
@@ -1278,7 +1309,7 @@ function showNext(next){
   $('#homeBadge').innerHTML=next.home?logo:oppBadge(next.h); $('#awayBadge').innerHTML=next.home?oppBadge(next.a):logo;
   $('#homeBadge').className='badge '+(next.home?'logo':'opp'); $('#awayBadge').className='badge '+(next.home?'opp':'logo');
   $('#routeBtn').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(next.v+', België');
-  if(PAGES_LIVE){ $('#supBtn').href='/supporters/'; $('#supBtn').textContent='Supporterspagina: alle info'; $('#watchTxt').textContent='Iedereen is welkom in de tribune om de zalmen aan te moedigen. Een match duurt 2 x 25 minuten. Op onze supporterspagina vind je alle info: de agenda, alle sporthallen, de route en waar je kunt parkeren.'; }
+  if(PAGES_LIVE){ const sb=$('#supBlock'); sb.href='/supporters/'; sb.removeAttribute('target'); $('#supBtn').href='/supporters/'; $('#supBtn').textContent='Supporterspagina: alle info'; $('#watchTxt').textContent='Iedereen is welkom in de tribune om de zalmen aan te moedigen. Een match duurt 2 x 25 minuten. Op onze supporterspagina vind je alle info: de agenda, alle sporthallen, de route en waar je kunt parkeren.'; }
   $('#nextMeta').textContent=`${fmt(next.d,{weekday:'long',day:'numeric',month:'long'})} · ${hhmm(next.d)} · ${next.v}`;
   const prev=results.find(m=>m.opp===next.opp);
   $('#h2h').innerHTML=prev?`<span class="label">Vorige ontmoeting</span><span class="r ${prev.r}">${prev.r}</span><span>${prev.h} <b>${prev.hs}-${prev.as}</b> ${prev.a} · ${fmt(prev.d,{day:'numeric',month:'short'})}</span>`
