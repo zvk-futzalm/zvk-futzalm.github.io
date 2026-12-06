@@ -12,67 +12,127 @@
 <meta property="og:url" content="https://zvk-futzalm.github.io/tegenstanders/les-pecheurs/"><meta property="og:title" content="Futzalm - Les Pêcheurs: uitslagen en matchen | ZVK Futzalm"><meta property="og:description" content="Alle matchen tussen ZVK Futzalm en Les Pêcheurs in de LZV Cup, 2e klasse Brussel: uitslagen, doelpuntenmakers, datum en sporthal.">
 <meta property="og:image" content="https://zvk-futzalm.github.io/og-image-3.jpg"><meta name="twitter:card" content="summary_large_image">
 <style>@font-face{font-family:BS;font-weight:900;font-display:swap;src:url(/fonts/big-shoulders-display-900-latin.woff2) format('woff2')}
+@font-face{font-family:BS;font-weight:800;font-display:swap;src:url(/fonts/big-shoulders-display-800-latin.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(/fonts/barlow-400-latin.woff2) format('woff2')}
 @font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(/fonts/barlow-500-latin.woff2) format('woff2')}
 @font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(/fonts/barlow-600-latin.woff2) format('woff2')}
+@font-face{font-family:BC;font-weight:600;font-display:swap;src:url(/fonts/barlow-condensed-600-latin.woff2) format('woff2')}
 @font-face{font-family:BC;font-weight:700;font-display:swap;src:url(/fonts/barlow-condensed-700-latin.woff2) format('woff2')}
-:root{--bg:#0a0c18;--surface:#141729;--fg:#eef0fa;--muted:#a0a5c2;--line:#272b45;--pop:#f2665f;--club:#1f4fd6;--link:#8fb0ff;color-scheme:dark}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:500 17px/1.6 Barlow,system-ui,sans-serif}
+:root{--bg:#0a0c18;--surface:#141729;--surface-2:#1a1e36;--fg:#eef0fa;--muted:#a0a5c2;--line:#272b45;--pop:#f2665f;--stripe:#f9b3ab;--club:#1f4fd6;--club-deep:#1b2550;--link:#8fb0ff;--ok:#1f9d55;--bad:#d63a3a;--draw:#8a8fa8;
+--f-display:BS,"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;--f-body:Barlow,system-ui,sans-serif;--f-label:BC,"Barlow Condensed","Arial Narrow",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--f-body)}
 a{color:var(--link)}a:hover{color:#fff}
-.wrap{max-width:900px;margin:0 auto;padding:0 16px}
-header{background:#1b2550;border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:BS;font-size:1.7rem;text-transform:uppercase}
-.brand img{width:34px;height:34px}
-nav{display:flex;gap:4px 16px;flex-wrap:wrap;font-family:BC;text-transform:uppercase;letter-spacing:.06em}
-nav a{color:#cfd6f5;text-decoration:none}nav a:hover,nav a[aria-current]{color:var(--pop)}
-.crumbs{font-size:.85rem;color:var(--muted);margin:22px 0 4px}.crumbs a{color:var(--muted)}
-h1,h2{font-family:BS;text-transform:uppercase;line-height:.95;margin:.2em 0 .4em}
-h1{font-size:clamp(2.4rem,7vw,3.8rem)}h1 span{color:var(--pop)}
-h2{font-size:clamp(1.6rem,4.5vw,2.3rem);margin-top:1.4em}
-h3{font-family:BC;text-transform:uppercase;letter-spacing:.05em;font-size:1.15rem;margin:1.2em 0 .3em}
-.lead{font-size:1.12rem;color:#d7dcf2;max-width:62ch}.sup-photo{margin:22px 0 8px}.sup-photo img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 85%;border-radius:16px;display:block;border:1px solid rgba(255,255,255,.1)}.sup-photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.nav{position:sticky;top:0;z-index:50;background:var(--club-deep);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.nav .wrap{display:flex;align-items:center;gap:16px;height:60px;position:relative}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--f-display);font-weight:900;font-size:1.5rem;letter-spacing:.03em;text-transform:uppercase;flex:none}
+.brand img{height:40px;width:auto;flex:none}
+.nav ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{display:block;color:#fff;font-family:var(--f-label);text-transform:uppercase;letter-spacing:.08em;font-weight:600;text-decoration:none;padding:8px 11px;border-radius:6px;opacity:.85;white-space:nowrap}
+.nav ul a:hover,.nav ul a[aria-current]{opacity:1;background:rgba(255,255,255,.12)}
+.nav ul a[aria-current]{box-shadow:inset 0 -2px 0 var(--pop)}
+.back{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--pop);color:var(--club-deep);font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:.92rem;white-space:nowrap}
+.back:hover{color:var(--club-deep);filter:brightness(1.08)}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-family:var(--f-label);text-transform:uppercase;letter-spacing:.1em;font-weight:700;font-size:1rem;padding:8px;cursor:pointer}
+@media (max-width:1020px){
+  .back{margin-left:auto}.back .lg{display:none}
+  .menu-btn{display:block}
+  .nav ul{position:absolute;top:60px;left:0;right:0;flex-direction:column;background:var(--club-deep);padding:8px 16px 16px;display:none;border-top:1px solid rgba(255,255,255,.08)}
+  .nav ul.open{display:flex}.nav ul a{padding:12px}
+}
+@media (min-width:1021px){.back .sm{display:none}}
+.crumbs{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.12em;font-weight:600;font-size:.82rem;color:var(--muted);margin:34px 0 8px}.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:#fff}
+h1,h2,h3{font-family:var(--f-display);text-transform:uppercase;line-height:.92;text-wrap:balance;letter-spacing:.01em}
+h1{font-size:clamp(2.8rem,8vw,4.6rem);font-weight:900;margin:.1em 0 .35em}h1 span,h2 span{color:var(--pop)}
+h2{font-size:clamp(2rem,5vw,3rem);font-weight:900;margin:1.6em 0 .5em}
+h3{font-size:1.5rem;font-weight:800;margin:0 0 .4em}
+.label{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.12em;font-weight:600;font-size:.82rem;color:var(--muted)}
+.lead{font-size:1.15rem;color:#d7dcf2;max-width:66ch}
+p,li,dd{max-width:75ch}
+.sup-photo{margin:22px 0 8px}.sup-photo img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 85%;border-radius:16px;display:block;border:1px solid rgba(255,255,255,.1)}.sup-photo figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}.cards .card{margin:0}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
-.stats div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
-.stats b{display:block;font-family:BS;font-size:2.2rem;line-height:1;color:var(--pop)}
-.stats small{font-family:BC;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.95rem}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-th{font-family:BC;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
-td.n,th.n{text-align:right}tr.us td{background:rgba(31,79,214,.22)}
-.res{display:inline-block;min-width:24px;text-align:center;border-radius:6px;font-weight:700;padding:0 6px}
-.res.W{background:#1f9d55}.res.V{background:#d63a3a}.res.D{background:#5b6078}
-.pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:0;list-style:none}
-.pl a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;text-decoration:none;color:var(--fg)}
-.pl a:hover{border-color:var(--pop)}.pl img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:10px;background:#1b2550}
-.pl b{display:block;font-family:BC;text-transform:uppercase;letter-spacing:.04em}.pl small{color:var(--muted)}
-.hero{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:start}
-.hero img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:16px;background:#1b2550}
-@media (max-width:620px){.hero{grid-template-columns:1fr}.hero img{max-width:260px}.stats{grid-template-columns:repeat(2,1fr)}}
-.cta{display:inline-block;background:var(--pop);color:#1b2550;font-family:BC;font-weight:700;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;padding:12px 22px;border-radius:999px;margin:8px 8px 0 0}
-.cta:hover{color:#1b2550;filter:brightness(1.08)}
-.vlinks{display:flex;flex-wrap:wrap;gap:8px;margin:0}.vlinks a{font-family:BC;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem;text-decoration:none;padding:7px 14px;border-radius:999px;border:1px solid var(--line);color:var(--fg)}.vlinks a:first-child{background:var(--pop);color:#1b2550;border-color:var(--pop)}
-.faq dt{font-weight:600;margin-top:14px}.faq dd{margin:4px 0 0;color:#d7dcf2}
-footer{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 40px;font-size:.9rem;color:var(--muted)}
-footer a{color:var(--muted)}footer nav{margin-bottom:10px}
+.stats div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center}
+.stats b{display:block;font-family:var(--f-display);font-weight:900;font-size:2.6rem;line-height:1;color:var(--pop)}
+.stats small{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.1em;font-weight:600;color:var(--muted)}
+.tw{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td .team{display:flex;align-items:center;gap:10px}
+tr.us td{background:rgba(31,79,214,.25);font-weight:600}
+tr.up td:first-child{box-shadow:inset 3px 0 0 var(--ok)}tr.down td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
+.ob{display:inline-grid;place-items:center;flex:none;width:28px;height:28px}
+.ob svg,.ob img{height:100%;width:auto;max-width:100%;display:block}.ob img{object-fit:contain}
+.oc-t{font-family:var(--f-display);font-weight:900}
+.ml{display:grid;gap:10px}
+.m{display:grid;grid-template-columns:84px 1fr auto;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.m .d{font-family:var(--f-label);text-transform:uppercase;font-weight:700;letter-spacing:.06em;line-height:1.15}
+.m .d small{display:block;color:var(--muted);font-weight:600}
+.m .t{min-width:0;font-weight:600}
+.m .tn{display:flex;align-items:center;gap:8px;line-height:1.2;margin:3px 0}
+.m .tn a{color:var(--fg);text-decoration:none}.m .tn a:hover{color:var(--pop)}
+.m .ob{width:22px;height:22px}
+.m .t small{display:block;color:var(--muted);font-weight:400;font-size:.88rem;margin-top:4px}
+.score{font-family:var(--f-display);font-weight:900;font-size:1.7rem;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:10px}
+.res{width:28px;height:28px;border-radius:6px;display:inline-grid;place-items:center;font-family:var(--f-label);font-weight:700;font-size:.85rem;color:#fff}
+.res.W{background:var(--ok)}.res.V{background:var(--bad)}.res.D{background:var(--draw)}
+.tag{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-size:.8rem;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tag.home{background:var(--pop);border-color:var(--pop);color:var(--club-deep)}
+@media (max-width:560px){.m{grid-template-columns:62px 1fr auto;gap:10px;padding:12px 14px}.score{font-size:1.35rem;gap:6px}.res{width:24px;height:24px}.m .d{font-size:.92rem}}
+.pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;padding:0;list-style:none}
+.pl a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px;text-decoration:none;color:var(--fg);transition:transform .15s,border-color .15s;height:100%}
+.pl a:hover{border-color:var(--pop);transform:translateY(-3px)}
+.pl img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:10px;background:var(--club-deep);display:block;margin-bottom:8px}
+.pl b{display:block;font-family:var(--f-display);font-weight:800;font-size:1.3rem;text-transform:uppercase;line-height:1.05}.pl b i{font-style:normal;color:var(--pop)}.pl small{color:var(--muted);font-size:.88rem}
+.ol a{display:flex;align-items:center;gap:14px;padding:14px 16px}.ol .ob{width:auto;height:56px;min-width:48px}.ol .ob img{height:56px}.ol b{font-size:1.35rem}.ol small{display:block;line-height:1.35;margin-top:4px}
+.hero{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:start}
+.hero>img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:16px;background:var(--club-deep);border:1px solid rgba(255,255,255,.1)}
+.ophead{display:flex;align-items:center;gap:20px}.ophead .ob{width:auto;height:96px;min-width:80px}.ophead .ob img{height:96px}.ophead h1{margin:0}
+.vs{display:flex;align-items:center;gap:12px;margin:0 0 14px}.vs h3{flex:1;min-width:0;font-size:1.35rem}.vs .ob{width:auto;height:40px;min-width:34px}.vs .ob img,.vs .ob svg{height:40px;width:auto}.vs i{font-family:var(--f-label);font-style:normal;color:var(--muted);letter-spacing:.1em}
+@media (max-width:620px){.hero{grid-template-columns:1fr}.hero>img{max-width:280px}.stats{grid-template-columns:repeat(2,1fr)}.ophead .ob,.ophead .ob img{height:72px}.ophead{gap:14px}}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--pop);color:var(--club-deep);font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;padding:13px 22px;border-radius:999px;margin:8px 8px 0 0;border:2px solid var(--pop);transition:transform .15s}
+.cta:hover{color:var(--club-deep);transform:translateY(-2px)}
+.cta+.cta{background:transparent;color:var(--fg);border-color:currentColor}.cta+.cta:hover{color:#fff}
+.vlinks{display:flex;flex-wrap:wrap;gap:8px;margin:0}.vlinks a{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem;text-decoration:none;padding:7px 14px;border-radius:999px;border:1px solid var(--line);color:var(--fg)}.vlinks a:first-child{background:var(--pop);color:var(--club-deep);border-color:var(--pop)}
+.faq dt{font-weight:600;margin-top:16px;font-size:1.05rem}.faq dd{margin:4px 0 0;color:#d7dcf2}
+code{background:var(--surface);padding:2px 6px;border-radius:6px;font-size:.85em;word-break:break-all}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:36px 0 48px;font-size:.92rem;color:var(--muted)}
+footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:16px 28px;align-items:start}
+footer .brand{font-size:1.3rem}footer .brand img{height:44px}
+footer a{color:var(--muted)}footer a:hover{color:#fff}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--f-label);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+footer nav a{text-decoration:none}footer p{margin:10px 0 0}
+@media (max-width:620px){footer .wrap{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zvk-futzalm.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Tegenstanders", "item": "https://zvk-futzalm.github.io/tegenstanders/"}, {"@type": "ListItem", "position": 3, "name": "Les Pêcheurs", "item": "https://zvk-futzalm.github.io/tegenstanders/les-pecheurs/"}]}, {"@type": "SportsEvent", "name": "Futzalm - Les Pêcheurs (LZV Cup)", "sport": "Futsal", "startDate": "2026-12-02T19:00:00+01:00", "endDate": "2026-12-02T20:00:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "location": {"@type": "Place", "name": "Odisee Campus Parnas Dilbeek", "address": {"@type": "PostalAddress", "addressLocality": "Dilbeek", "addressCountry": "BE"}}, "homeTeam": {"@type": "SportsTeam", "name": "Futzalm"}, "awayTeam": {"@type": "SportsTeam", "name": "Les Pêcheurs"}, "organizer": {"@type": "SportsOrganization", "name": "LZV Cup", "url": "https://www.lzvcup.be"}, "image": "https://zvk-futzalm.github.io/og-image-3.jpg", "description": "Uitslag: Futzalm 1-7 Les Pêcheurs."}, {"@type": "SportsEvent", "name": "Les Pêcheurs - Futzalm (LZV Cup)", "sport": "Futsal", "startDate": "2027-01-06T21:00:00+01:00", "endDate": "2027-01-06T22:00:00+01:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "location": {"@type": "Place", "name": "Forêts de Soignes H1 Oudergem", "address": {"@type": "PostalAddress", "addressLocality": "Oudergem", "addressCountry": "BE"}}, "homeTeam": {"@type": "SportsTeam", "name": "Les Pêcheurs"}, "awayTeam": {"@type": "SportsTeam", "name": "Futzalm"}, "organizer": {"@type": "SportsOrganization", "name": "LZV Cup", "url": "https://www.lzvcup.be"}, "image": "https://zvk-futzalm.github.io/og-image-3.jpg"}, {"@type": "SportsTeam", "@id": "https://zvk-futzalm.github.io/#team", "name": "ZVK Futzalm", "alternateName": "Futzalm", "sport": "Futsal", "url": "https://zvk-futzalm.github.io/", "logo": "https://zvk-futzalm.github.io/app/icon-512.png", "foundingDate": "2024", "email": "yoan.futzalm@outlook.com", "sameAs": ["https://www.instagram.com/zvk_futzalm/", "https://www.youtube.com/@FUTZALM", "https://www.lzvcup.be/teams/detail/2267"], "location": {"@type": "Place", "name": "Odisee Campus Parnas Dilbeek", "address": {"@type": "PostalAddress", "addressLocality": "Dilbeek", "addressCountry": "BE"}}, "memberOf": {"@type": "SportsOrganization", "name": "LZV Cup", "url": "https://www.lzvcup.be"}, "description": "Amateur-futsalclub uit Dilbeek in de LZV Cup, 2e klasse Brussel. Bekend van het zalmroze shirt."}]}</script>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="/"><img src="/img/t/logo-m.webp" alt="" width="34" height="34">Futzalm</a><nav aria-label="Hoofdmenu"><a href="/wedstrijden/">Wedstrijden</a><a href="/spelers/">Spelers</a><a href="/tegenstanders/" aria-current=page>Tegenstanders</a><a href="/supporters/">Supporters</a><a href="/futsal-dilbeek/">Futsal in Dilbeek</a><a href="/shop/">Shop</a></nav></div></header>
+<nav class="nav" aria-label="Hoofdmenu"><div class="wrap">
+<a class="brand" href="/"><img src="/img/t/logo-m.webp" alt="" width="24" height="40">Futzalm</a>
+<ul id="menu"><li><a href="/wedstrijden/">Wedstrijden</a></li><li><a href="/spelers/">Spelers</a></li><li><a href="/tegenstanders/" aria-current=page>Tegenstanders</a></li><li><a href="/supporters/">Supporters</a></li><li><a href="/futsal-dilbeek/">Futsal in Dilbeek</a></li><li><a href="/shop/">Shop</a></li></ul>
+<a class="back" href="/">← <span class="lg">Naar de site</span><span class="sm">Site</span></a>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+</div></nav>
 <main class="wrap">
 <div class="crumbs"><a href="/">Home</a> › <a href="/tegenstanders/">Tegenstanders</a> › <a href="/tegenstanders/les-pecheurs/">Les Pêcheurs</a></div>
-<h1>Futzalm tegen <span>Les Pêcheurs</span></h1>
+<div class="ophead"><span class="ob"><svg class="crest-opp" viewBox="0 0 64 76" aria-hidden="true"><defs><clipPath id="oc71"><path d="M32 11 A27 27 0 1 1 31.99 11Z"/></clipPath></defs><path d="M32 11 A27 27 0 1 1 31.99 11Z" fill="none" stroke="#1b2550" stroke-width="7" stroke-linejoin="round"/><path d="M32 11 A27 27 0 1 1 31.99 11Z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M32 11 A27 27 0 1 1 31.99 11Z" fill="#127c86"/><g clip-path="url(#oc71)"><path d="M0 54 Q8 49 16 54 T32 54 T48 54 T64 54 V76 H0Z" fill="#7fd3d0"/><path d="M0 61 Q8 56 16 61 T32 61 T48 61 T64 61 V76 H0Z" fill="#0d5e66"/>       <text class="oc-t" x="32" y="29" text-anchor="middle" font-size="13" fill="#fff">LP</text><circle cx="36" cy="33.5" r="2.2" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M36 35.7 V49 A6.5 6.5 0 0 1 23 49 V45.5 L26.5 48.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><h1>Futzalm tegen <span>Les Pêcheurs</span></h1></div>
 <p class="lead">Les Pêcheurs speelt net als ZVK Futzalm in de LZV Cup, 2e klasse Brussel, en staat 4e in het klassement met 12 punten. Futzalm speelde dit seizoen 1 keer tegen Les Pêcheurs: 0 gewonnen, 0 gelijk en 1 verloren. De volgende match is op woensdag 6 januari 2027 om 21u00 in Forêts de Soignes H1 Oudergem.</p>
-<div class="tw"><table><thead><tr><th>Datum</th><th>Thuis/uit</th><th>Uitslag of aftrap</th><th>Sporthal</th></tr></thead><tbody><tr><td>woensdag 2 december 2026</td><td>Thuis</td><td><span class="res V">V</span> 1-7</td><td>Odisee Campus Parnas Dilbeek</td></tr><tr><td>woensdag 6 januari 2027</td><td>Uit</td><td>21u00</td><td>Forêts de Soignes H1 Oudergem</td></tr></tbody></table></div>
-<h2>Doelpuntenmakers</h2><div class="card"><h3>Futzalm 1-7 Les Pêcheurs · 2 december 2026</h3>
+<h2>Alle matchen</h2>
+<div class="ml"><div class="m"><div class="d">wo 02/12<small>19u00</small></div><div class="t"><span class="tn"><span class="ob"><img src="/img/t/logo-m.webp" alt="" width="24" height="40"></span>Futzalm</span><span class="tn"><span class="ob"><svg class="crest-opp" viewBox="0 0 64 76" aria-hidden="true"><defs><clipPath id="oc72"><path d="M32 11 A27 27 0 1 1 31.99 11Z"/></clipPath></defs><path d="M32 11 A27 27 0 1 1 31.99 11Z" fill="none" stroke="#1b2550" stroke-width="7" stroke-linejoin="round"/><path d="M32 11 A27 27 0 1 1 31.99 11Z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M32 11 A27 27 0 1 1 31.99 11Z" fill="#127c86"/><g clip-path="url(#oc72)"><path d="M0 54 Q8 49 16 54 T32 54 T48 54 T64 54 V76 H0Z" fill="#7fd3d0"/><path d="M0 61 Q8 56 16 61 T32 61 T48 61 T64 61 V76 H0Z" fill="#0d5e66"/>       <text class="oc-t" x="32" y="29" text-anchor="middle" font-size="13" fill="#fff">LP</text><circle cx="36" cy="33.5" r="2.2" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M36 35.7 V49 A6.5 6.5 0 0 1 23 49 V45.5 L26.5 48.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>Les Pêcheurs</span><small>Odisee Campus Parnas Dilbeek</small></div><div class="score">1–7<span class="res V" title="verloren">V</span></div></div><div class="m"><div class="d">wo 06/01<small>21u00</small></div><div class="t"><span class="tn"><span class="ob"><svg class="crest-opp" viewBox="0 0 64 76" aria-hidden="true"><defs><clipPath id="oc73"><path d="M32 11 A27 27 0 1 1 31.99 11Z"/></clipPath></defs><path d="M32 11 A27 27 0 1 1 31.99 11Z" fill="none" stroke="#1b2550" stroke-width="7" stroke-linejoin="round"/><path d="M32 11 A27 27 0 1 1 31.99 11Z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M32 11 A27 27 0 1 1 31.99 11Z" fill="#127c86"/><g clip-path="url(#oc73)"><path d="M0 54 Q8 49 16 54 T32 54 T48 54 T64 54 V76 H0Z" fill="#7fd3d0"/><path d="M0 61 Q8 56 16 61 T32 61 T48 61 T64 61 V76 H0Z" fill="#0d5e66"/>       <text class="oc-t" x="32" y="29" text-anchor="middle" font-size="13" fill="#fff">LP</text><circle cx="36" cy="33.5" r="2.2" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M36 35.7 V49 A6.5 6.5 0 0 1 23 49 V45.5 L26.5 48.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>Les Pêcheurs</span><span class="tn"><span class="ob"><img src="/img/t/logo-m.webp" alt="" width="24" height="40"></span>Futzalm</span><small>Forêts de Soignes H1 Oudergem</small></div><span class="tag">Uit</span></div></div>
+<h2>Doelpuntenmakers</h2><div class="card"><div class="vs"><span class="ob"><img src="/img/t/logo-m.webp" alt="" width="24" height="40"></span><span class="ob"><svg class="crest-opp" viewBox="0 0 64 76" aria-hidden="true"><defs><clipPath id="oc70"><path d="M32 11 A27 27 0 1 1 31.99 11Z"/></clipPath></defs><path d="M32 11 A27 27 0 1 1 31.99 11Z" fill="none" stroke="#1b2550" stroke-width="7" stroke-linejoin="round"/><path d="M32 11 A27 27 0 1 1 31.99 11Z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M32 11 A27 27 0 1 1 31.99 11Z" fill="#127c86"/><g clip-path="url(#oc70)"><path d="M0 54 Q8 49 16 54 T32 54 T48 54 T64 54 V76 H0Z" fill="#7fd3d0"/><path d="M0 61 Q8 56 16 61 T32 61 T48 61 T64 61 V76 H0Z" fill="#0d5e66"/>       <text class="oc-t" x="32" y="29" text-anchor="middle" font-size="13" fill="#fff">LP</text><circle cx="36" cy="33.5" r="2.2" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M36 35.7 V49 A6.5 6.5 0 0 1 23 49 V45.5 L26.5 48.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><h3 style="margin:0">Futzalm 1-7 Les Pêcheurs</h3></div><p class="label" style="margin:-6px 0 6px">2 december 2026</p>
 <p><b>Futzalm:</b> <a href="/spelers/lennert-eskens/">Lennert Eskens</a> (1 goal)</p>
 </div>
 <p><a href="/tegenstanders/">Alle tegenstanders</a> · <a href="/wedstrijden/">Klassement en kalender</a></p>
 </main>
-<footer><div class="wrap"><nav aria-label="Voettekst"><a href="/wedstrijden/">Wedstrijden</a><a href="/spelers/">Spelers</a><a href="/tegenstanders/" aria-current=page>Tegenstanders</a><a href="/supporters/">Supporters</a><a href="/futsal-dilbeek/">Futsal in Dilbeek</a><a href="/shop/">Shop</a></nav>
-<p>ZVK Futzalm is een amateur-futsalclub uit Dilbeek (feitelijke vereniging), opgericht in 2024. We spelen in de <a href="https://www.lzvcup.be/teams/detail/2267">LZV Cup</a>, 2e klasse Brussel. Contact: <a href="mailto:yoan.futzalm@outlook.com">yoan.futzalm@outlook.com</a> · <a href="https://www.instagram.com/zvk_futzalm/">Instagram @zvk_futzalm</a> · <a href="https://www.youtube.com/@FUTZALM">YouTube @FUTZALM</a></p>
+<footer><div class="wrap"><a class="brand" href="/"><img src="/img/t/logo-m.webp" alt="" width="26" height="44">Futzalm</a>
+<div><nav aria-label="Voettekst"><a href="/">Home</a><a href="/wedstrijden/">Wedstrijden</a><a href="/spelers/">Spelers</a><a href="/tegenstanders/" aria-current=page>Tegenstanders</a><a href="/supporters/">Supporters</a><a href="/futsal-dilbeek/">Futsal in Dilbeek</a><a href="/shop/">Shop</a></nav>
+<p>ZVK Futzalm is een amateur-futsalclub uit Dilbeek (feitelijke vereniging), opgericht in 2024. We spelen in de <a href="https://www.lzvcup.be/teams/detail/2267">LZV Cup</a>, 2e klasse Brussel. Contact: <a href="mailto:yoan.futzalm@outlook.com">yoan.futzalm@outlook.com</a> · <a href="https://www.instagram.com/zvk_futzalm/">Instagram @zvk_futzalm</a> · <a href="https://www.youtube.com/@FUTZALM">YouTube @FUTZALM</a></p></div>
 </div></footer>
+<script>(()=>{const b=document.getElementById('menuBtn'),u=document.getElementById('menu');b.addEventListener('click',()=>{const o=u.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Sluit':'Menu';});})();</script>
 </body>
 </html>
