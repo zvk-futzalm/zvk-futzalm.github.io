@@ -47,7 +47,8 @@ a{color:var(--link)}a:hover{color:#fff}
 .lsw a{color:#fff;opacity:.75;text-decoration:none;font-family:var(--f-label);font-weight:700;letter-spacing:.08em;font-size:.82rem;padding:4px 9px;border-radius:999px}
 .lsw a:hover{opacity:1}.lsw a[aria-current],.nav ul .lsw a[aria-current]{background:#fff;color:var(--club-deep);opacity:1;box-shadow:none}
 li.lli{display:none}
-@media (max-width:1020px){.nav .wrap>.lsw{display:none}li.lli{display:block;border-top:1px solid rgba(255,255,255,.12);margin-top:8px;padding-top:12px}li.lli .lsw{display:inline-flex}.nav ul li.lli .lsw a{display:inline-block;padding:6px 14px}}
+@media (max-width:1020px){.nav .wrap>.lsw{margin-left:auto}.nav .wrap>.lsw~.back{margin-left:0}}
+@media (max-width:560px){.nav .wrap{gap:8px}.nav .wrap>.brand{font-size:0;gap:0}.lsw a{padding:4px 8px}}
 .crumbs{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.12em;font-weight:600;font-size:.82rem;color:var(--muted);margin:34px 0 8px}.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:#fff}
 h1,h2,h3{font-family:var(--f-display);text-transform:uppercase;line-height:.92;text-wrap:balance;letter-spacing:.01em}
 h1{font-size:clamp(2.8rem,8vw,4.6rem);font-weight:900;margin:.1em 0 .35em}h1 span,h2 span{color:var(--pop)}
@@ -143,7 +144,7 @@ footer nav a{text-decoration:none}footer p{margin:10px 0 0}
 <body>
 <nav class="nav" aria-label="Menu principal"><div class="wrap">
 <a class="brand" href="/?lang=fr"><img src="/img/t/logo-m.webp" alt="" width="24" height="40">Futzalm</a>
-<ul id="menu"><li><a href="/fr/wedstrijden/">Matchs</a></li><li><a href="/fr/spelers/" aria-current=page>Joueurs</a></li><li><a href="/fr/tegenstanders/">Adversaires</a></li><li><a href="/fr/supporters/">Supporters</a></li><li><a href="/fr/futsal-dilbeek/">Futsal à Dilbeek</a></li><li><a href="/fr/shop/">Boutique</a></li><li class="lli"><div class="lsw" role="group" aria-label="Langue"><a href="/spelers/kristof-kusmirczak/" hreflang="nl-BE" lang="nl-BE">NL</a><a href="/fr/spelers/kristof-kusmirczak/" hreflang="fr-BE" lang="fr-BE" aria-current=true>FR</a><a href="/en/spelers/kristof-kusmirczak/" hreflang="en" lang="en">EN</a></div></li></ul>
+<ul id="menu"><li><a href="/fr/wedstrijden/">Matchs</a></li><li><a href="/fr/spelers/" aria-current=page>Joueurs</a></li><li><a href="/fr/tegenstanders/">Adversaires</a></li><li><a href="/fr/supporters/">Supporters</a></li><li><a href="/fr/futsal-dilbeek/">Futsal à Dilbeek</a></li><li><a href="/fr/shop/">Boutique</a></li></ul>
 <div class="lsw" role="group" aria-label="Langue"><a href="/spelers/kristof-kusmirczak/" hreflang="nl-BE" lang="nl-BE">NL</a><a href="/fr/spelers/kristof-kusmirczak/" hreflang="fr-BE" lang="fr-BE" aria-current=true>FR</a><a href="/en/spelers/kristof-kusmirczak/" hreflang="en" lang="en">EN</a></div>
 <a class="back" href="/?lang=fr">← <span class="lg">Vers le site</span><span class="sm">Site</span></a>
 <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
