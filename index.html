@@ -884,7 +884,7 @@ function setLang(l){ try{ localStorage.setItem('fz-lang',l); }catch(e){}
       <div class="grid2">
         <div>
           <div class="match-list" id="matchList"></div>
-          <p class="note" style="margin-top:12px">Bron: <a href="https://www.lzvcup.be/teams/detail/2267" target="_blank" rel="noopener">LZV Cup</a>, stand van 5 december 2026.</p>
+          <p class="note" style="margin-top:12px">Bron: <a href="https://www.lzvcup.be/teams/detail/2267" target="_blank" rel="noopener">LZV Cup</a>, stand van 6 december 2026.</p>
         </div>
         <div>
           <div class="label" style="margin-bottom:10px">Klassement 2e Klasse Brussel</div>
@@ -1389,7 +1389,7 @@ $('#tabRes').addEventListener('click',()=>selTab('res')); $('#tabFix').addEventL
 selTab('res');
 $('#form').innerHTML=results.slice(0,5).reverse().map(m=>`<span class="res ${resClass[m.r]}">${m.r}</span>`).join('');
 
-const table=[['Masters United',8,5,1,2,29,16],['FC Sancho Panna',7,4,1,2,6,13],['FC Via Via',7,4,0,3,36,12],['Les Pêcheurs',5,4,0,1,19,12],['The Big Legoalski',7,3,2,2,27,11],['Black Eagles',6,3,2,1,4,11],['Sergio Quisflater',5,3,1,1,10,10],['Futzalm',9,3,1,5,0,10],['The Blue Balls',6,3,0,3,35,9],['FC Pilar',8,1,2,5,-44,5],['Sporting Gorix',0,0,0,0,0,0],["Les Diables D'Alcool",8,0,0,8,-122,0]];
+const table=[['Masters United',9,6,1,2,32,19],['FC Sancho Panna',7,4,1,2,6,13],['FC Via Via',7,4,0,3,36,12],['Les Pêcheurs',5,4,0,1,19,12],['The Big Legoalski',8,3,2,3,24,11],['Black Eagles',6,3,2,1,4,11],['Sergio Quisflater',5,3,1,1,10,10],['Futzalm',9,3,1,5,0,10],['The Blue Balls',6,3,0,3,35,9],['FC Pilar',8,1,2,5,-44,5],['Sporting Gorix',0,0,0,0,0,0],["Les Diables D'Alcool",8,0,0,8,-122,0]];
 $('#tbl').innerHTML=table.map((r,i)=>`<tr class="${[r[0]==='Futzalm'?'us':'',i<3?'promo':'',i>=table.length-3?'releg':''].join(' ')}"><td>${i+1}</td><td><span class="tn">${oppBadge(r[0])}<span>${r[0]}</span></span></td>${r.slice(1).map((v,j)=>`<td>${j===4&&v>0?'+'+v:v}</td>`).join('')}</tr>`).join('');
 
 /* countdown to next match: during a match (kick-off + 75 min) it shows "Nu bezig",
