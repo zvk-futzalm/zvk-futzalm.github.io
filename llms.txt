@@ -5,6 +5,7 @@
 - Thuisbasis: sporthal Odisee Campus Parnas, Dilbeek. Training op woensdag 19u00-20u00.
 - Contact: yoan.futzalm@outlook.com · Instagram @zvk_futzalm · YouTube https://www.youtube.com/@FUTZALM
 - Officiële competitiegegevens: https://www.lzvcup.be/teams/detail/2267
+- Talen: Nederlands (standaard), Frans (https://zvk-futzalm.github.io/fr/...) en Engels (https://zvk-futzalm.github.io/en/...); homepage met ?lang=fr of ?lang=en
 
 ## Pagina's
 - [Homepage](https://zvk-futzalm.github.io/): volgende match, klassement, ploeg, shop, meespelen
@@ -14,6 +15,12 @@
 - [Supporters](https://zvk-futzalm.github.io/supporters/): kalender om op te abonneren en route naar elke sporthal
 - [Futsal in Dilbeek](https://zvk-futzalm.github.io/futsal-dilbeek/): uitleg en veelgestelde vragen
 - [Shop](https://zvk-futzalm.github.io/shop/): clubshirt met eigen naam
+
+## In English
+- [Futsal in Dilbeek (FAQ)](https://zvk-futzalm.github.io/en/futsal-dilbeek/) · [Matches and standings](https://zvk-futzalm.github.io/en/wedstrijden/) · [Supporters](https://zvk-futzalm.github.io/en/supporters/)
+
+## En français
+- [Futsal à Dilbeek (FAQ)](https://zvk-futzalm.github.io/fr/futsal-dilbeek/) · [Matchs et classement](https://zvk-futzalm.github.io/fr/wedstrijden/) · [Supporters](https://zvk-futzalm.github.io/fr/supporters/)
 
 ## Volgende matchen
 - vrijdag 18 december 2026 21u00: Sergio Quisflater - Futzalm, VUB Groene Zaal L456 Oudergem
