@@ -96,6 +96,17 @@ td .res{height:26px}
   .m .v{grid-area:v;justify-content:center;border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px}
   .score{font-size:1.8rem}
 }
+.ga{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ga i{font-style:normal;font-family:var(--f-label);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem;background:rgba(242,102,95,.16);color:var(--stripe);padding:3px 9px;border-radius:999px}.ga i.z{background:var(--surface-2);color:var(--muted)}
+.m .v>span{min-width:0}
+table a{color:var(--fg);text-decoration:none}table a:hover{color:var(--pop)}
+td.pts{font-family:var(--f-display);font-weight:900;font-size:1.3rem;color:var(--pop)}
+th.n,td.n{width:64px}
+@media (max-width:620px){th,td{padding:9px 7px}th.n,td.n{width:auto}.hide-s{display:none}td .team{gap:7px}}
+.faq{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;align-items:start}.faq .card{margin:0;padding:0}
+.faq summary{cursor:pointer;list-style:none;padding:16px 48px 16px 20px;font-weight:600;font-size:1.05rem;position:relative}.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-family:var(--f-display);font-weight:900;font-size:1.6rem;color:var(--pop)}.faq details[open] summary::after{content:'–'}
+.faq details p{margin:0;padding:0 20px 18px;color:#d7dcf2}
+.steps .card{position:relative;padding-top:22px}.steps .card>b{font-family:var(--f-display);font-weight:900;font-size:3rem;line-height:1;color:var(--pop);display:block;margin-bottom:6px}.steps p{margin:0}
 .pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;padding:0;list-style:none}
 .pl a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px;text-decoration:none;color:var(--fg);transition:transform .15s,border-color .15s;height:100%}
 .pl a:hover{border-color:var(--pop);transform:translateY(-3px)}
@@ -121,7 +132,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--f-label);t
 footer nav a{text-decoration:none}footer p{margin:10px 0 0}
 @media (max-width:620px){footer .wrap{grid-template-columns:1fr}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zvk-futzalm.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Shop", "item": "https://zvk-futzalm.github.io/shop/"}]}, {"@type": "Product", "name": "ZVK Futzalm clubshirt met eigen naam", "brand": {"@type": "Brand", "name": "Spized"}, "image": "https://zvk-futzalm.github.io/img/club.jpg", "description": "Zalmroze futsalshirt van ZVK Futzalm met eigen naam en rugnummer.", "offers": {"@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": "42.90", "highPrice": "59.90", "availability": "https://schema.org/PreOrder", "url": "https://zvk-futzalm.github.io/shop/"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://zvk-futzalm.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Shop", "item": "https://zvk-futzalm.github.io/shop/"}]}, {"@type": "Product", "name": "ZVK Futzalm clubshirt met eigen naam", "brand": {"@type": "Brand", "name": "Spized"}, "image": "https://zvk-futzalm.github.io/img/t/shirt-voor.webp", "description": "Zalmroze futsalshirt van ZVK Futzalm met eigen naam en rugnummer.", "offers": {"@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": "42.90", "highPrice": "59.90", "availability": "https://schema.org/PreOrder", "url": "https://zvk-futzalm.github.io/shop/"}}]}</script>
 </head>
 <body>
 <nav class="nav" aria-label="Hoofdmenu"><div class="wrap">
@@ -132,14 +143,15 @@ footer nav a{text-decoration:none}footer p{margin:10px 0 0}
 </div></nav>
 <main class="wrap">
 <div class="crumbs"><a href="/">Home</a> › <a href="/shop/">Shop</a></div>
-<div class="hero"><img src="/img/t/club.webp" alt="Spelers van ZVK Futzalm in het zalmroze clubshirt" width="600" height="450" style="aspect-ratio:4/3">
+<div class="hero"><img src="/img/t/shirt-voor.webp" alt="Voorkant van het zalmroze ZVK Futzalm-shirt van Spized" width="600" height="680" style="aspect-ratio:600/680;object-position:center">
 <div><h1>Het zalmroze <span>Futzalm-shirt</span></h1>
-<p class="lead">Het officiële shirt van ZVK Futzalm is zalmroze met golvende strepen en een koningsblauwe kraag, gemaakt door Spized. Je bestelt het met je eigen naam (tot 15 tekens) en rugnummer op de rug.</p></div></div>
-<h2>Prijs en bestellen</h2>
-<ul><li>59,90 euro per shirt; 42,90 euro per shirt zodra er 10 bestellingen zijn (we bestellen per ronde van 10).</li>
-<li>Maten XS, S, M, L, XL, 2XL, 3XL, 4XL en 5XL.</li>
-<li>Bestellen is gratis; je betaalt pas als de ronde van 10 vol is. Afhalen op een thuismatch.</li></ul>
-<p><a class="cta" href="/#shop">Bestel je shirt</a></p>
+<p class="lead">Het officiële shirt van ZVK Futzalm is zalmroze met golvende strepen en een koningsblauwe kraag, gemaakt door Spized. Je bestelt het met je eigen naam (tot 15 tekens) en rugnummer op de rug.</p>
+<div class="stats"><div><b>€59,90</b><small>Per shirt</small></div><div><b>€42,90</b><small>Vanaf 10 bestellingen</small></div><div><b>XS–5XL</b><small>Maten</small></div><div><b>15</b><small>Tekens voor je naam</small></div></div>
+<p><a class="cta" href="/#shop">Bestel je shirt</a></p></div></div>
+<h2>Zo <span>bestel je</span></h2>
+<div class="cards steps"><div class="card"><b>1</b><h3>Kies maat en naam</h3><p>Kies je maat (XS tot 5XL), je naam (tot 15 tekens) en je rugnummer in de shop op de homepage.</p></div>
+<div class="card"><b>2</b><h3>Wacht op de ronde van 10</h3><p>Bestellen is gratis. We bestellen per ronde van 10 shirts; dan kost elk shirt 42,90 euro in plaats van 59,90 euro.</p></div>
+<div class="card"><b>3</b><h3>Betalen en afhalen</h3><p>Is de ronde vol, dan krijg je een betaalverzoek. Je haalt je shirt af op een thuismatch.</p></div></div>
 <p>Alle voorwaarden staan in de <a href="/#shopvoorwaarden">shopvoorwaarden</a>.</p>
 </main>
 <footer><div class="wrap"><a class="brand" href="/"><img src="/img/t/logo-m.webp" alt="" width="26" height="44">Futzalm</a>
