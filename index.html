@@ -74,6 +74,8 @@ html.xmas .xmas-hide{display:none!important}
 
 
 
+
+
 <script>(function(){var t=null;try{t=localStorage.getItem('fz-theme')}catch(e){}document.documentElement.dataset.theme=t||'dark'})()</script>
 <!-- app on the home screen (works once the site has its own address) -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -761,9 +763,11 @@ a.spons:hover::before{transform:scale(1.6)}
 #joinForm.collapsed>:not(.label):not(.more-btn){display:none} /* .more-btn, niet .form-btn: anders blijft de verzendknop zichtbaar terwijl de velden verborgen zijn */
 #shop .form-btn,#join .form-btn{display:flex}
 /* sponsors: compacte logostrip, geen grote kaarten */
-.sp-strip{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;justify-content:center;padding:8px 0}
-.sp-strip img{display:block;height:44px;width:auto;max-width:160px;object-fit:contain}
-.sp-strip .sp-txt{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:1rem;color:var(--fg);text-decoration:none}
+.sp-strip{display:flex;flex-wrap:nowrap;gap:20px 40px;align-items:center;justify-content:space-between;padding:12px 0}
+.sp-strip img{display:block;height:84px;width:auto;max-width:200px;object-fit:contain}
+.sp-strip .sp-txt{text-align:center;max-width:12ch}
+@media (max-width:900px){.sp-strip{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;gap:20px 12px}.sp-strip img{height:88px;max-width:100%}.sp-strip .sp-txt{font-size:1rem}.sp-strip-cta{grid-column:1/-1}}
+.sp-strip .sp-txt{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:1.15rem;color:var(--fg);text-decoration:none}
 .sp-strip-cta{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.9rem;color:var(--club);text-decoration:none}
 /* shop: kleine kaart met foto én live shirt-preview (naam/nummer op het shirt) */
 .shop-card{display:grid;grid-template-columns:300px 200px 1fr;gap:24px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
