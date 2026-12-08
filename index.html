@@ -883,7 +883,7 @@ function setLang(l){ try{ localStorage.setItem('fz-lang',l); }catch(e){}
     <div class="wrap">
       <div class="label" style="margin-bottom:10px" id="nextLabel">Volgende wedstrijd</div>
       <div class="next">
-        <div class="team"><div class="badge home" id="homeBadge">F</div><b id="homeName">Futzalm</b><span class="label">Thuis</span></div>
+        <div class="team"><div class="badge home" id="homeBadge">S</div><b id="homeName">Sergio Quisflater</b><span class="label">Thuis</span></div>
         <div class="vs">
           <div class="count" id="countdown" aria-live="off">
             <div><b data-u="d">0</b><small>dagen</small></div>
@@ -891,11 +891,11 @@ function setLang(l){ try{ localStorage.setItem('fz-lang',l); }catch(e){}
             <div><b data-u="m">0</b><small>min</small></div>
             <div><b data-u="s">0</b><small>sec</small></div>
           </div>
-          <div class="meta" id="nextMeta"></div>
+          <div class="meta" id="nextMeta">vrijdag 18 december 2026 · 21u00 · VUB Groene Zaal L456 Oudergem</div>
           <div class="h2h" id="h2h"></div>
           <div class="cal-add"><span class="label">Zet in je agenda</span><a id="gcal" target="_blank" rel="noopener">Google Agenda</a><a id="icsDl">iPhone / Outlook</a><a href="/supporters/#kalender">Alle matchen</a></div>
         </div>
-        <div class="team"><div class="badge away" id="awayBadge">?</div><b id="awayName">Tegenstander</b><span class="label">Uit</span></div>
+        <div class="team"><div class="badge away" id="awayBadge">F</div><b id="awayName">Futzalm</b><span class="label">Uit</span></div>
       </div>
       <div class="watch">
         <div><div class="label">Supporters welkom</div><h3>Kom kijken!</h3><p id="watchTxt">Iedereen is welkom in de tribune om de zalmen aan te moedigen. Een match duurt 2 x 25 minuten.</p></div>
@@ -1536,7 +1536,7 @@ const sponsors=[
   {name:'Spized',role:'Kledingpartner',url:'https://www.spized.com',logo:'img/t/sp-spized.webp'},
 ];
 $('#sponsGrid').innerHTML=sponsors.map(sp=>{const inner=`${sp.logo?`<img class="sp-logo" src="${sp.logo}" alt="Logo ${sp.name}" loading="lazy">`:''}<span class="role">${sp.role}</span><span class="mark">${sp.name}</span>${sp.url?`<span class="go">${sp.ig?'Naar hun Instagram':'Naar hun website'} ↗</span>`:sp.fam?'<span class="go" style="color:var(--muted)">Met dank, oma en opa ♥</span>':''}`;
-  return sp.url?`<a class="spons" href="${sp.url}" target="_blank" rel="noopener">${inner}</a>`:`<div class="spons">${inner}</div>`}).join('')
+  return sp.url?`<a class="spons" href="${sp.url}" target="_blank" rel="sponsored noopener">${inner}</a>`:`<div class="spons">${inner}</div>`}).join('')
  + `<a class="spons cta" href="https://www.instagram.com/zvk_futzalm/" target="_blank" rel="noopener"><span class="role">Jouw naam hier?</span><span class="mark">Word sponsor</span><span class="go">Stuur ons een bericht ↗</span></a>`;
 
 /* calendar: matches from M, trainings to be added as ['YYYY-MM-DDTHH:MM','Locatie'] */
