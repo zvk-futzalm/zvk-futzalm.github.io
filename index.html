@@ -65,6 +65,7 @@ html.xmas .xmas-hide{display:none!important}
 
 
 
+
 <script>(function(){var t=null;try{t=localStorage.getItem('fz-theme')}catch(e){}document.documentElement.dataset.theme=t||'dark'})()</script>
 <!-- app on the home screen (works once the site has its own address) -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -735,7 +736,6 @@ a.spons:hover::before{transform:scale(1.6)}
   #shopForm.collapsed>.sh-edit,#shopForm.collapsed>.sh-edit~*{display:none}
   #joinForm.collapsed>:not(.label):not(.form-btn){display:none}
   .form-btn{display:flex}
-  #club:has(#clubStory.collapsed) .history{display:none}
   .story.collapsed{max-height:300px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
   .story-btn{display:flex}
 }
@@ -871,7 +871,7 @@ function setLang(l){ try{ localStorage.setItem('fz-lang',l); }catch(e){}
       <li><a href="#squad">Ploeg</a></li>
       <li><a href="#supporters">Supporters</a></li>
       <li><a href="#zotm">ZOTM</a></li>
-      <li><a href="#club">Club</a></li>
+      <li><a href="https://zvk-futzalm.github.io/club/" id="navClub">Club</a></li>
                   <li><a href="#shop">Shop</a><a href="#join">Meespelen</a></li>
       <li class="lang-li"><div class="lang-sw in-menu" role="group" aria-label="Taal" data-noi18n><button type="button" data-lang="nl" lang="nl" aria-label="Nederlands">NL</button><button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div></li>
     </ul>
@@ -1031,34 +1031,6 @@ function setLang(l){ try{ localStorage.setItem('fz-lang',l); }catch(e){}
       </div>
     </div>
   </section>
-  <section class="band" id="club">
-    <div class="wrap">
-      <div class="label" style="color:inherit;opacity:.8;margin-bottom:12px">De club</div>
-      <div class="club-grid">
-        <div>
-          <h2>Tegen de<br>stroom in.</h2>
-          <div class="story collapsed" id="clubStory">
-            <p>Futzalm werd in 2024 opgericht door twee vrienden, Dries en Ingmar. Het idee was simpel: een zaalvoetbalclub waar de vriendengroep elke week samen kan sporten en elkaar ziet.</p>
-            <p>De naam is een speelse mix van <b>futsal</b> en <b>zalm</b>. Die zalm staat voor “zoentjes aan lieve mama’s”, een knipoog binnen de vriendengroep.</p>
-            <p>In ons eerste seizoen eindigden we meteen op een knappe vierde plaats. We spelen in de 2e Klasse Brussel van de LZV Cup, een competitie voor liefhebbers van zaalvoetbal met gemiddeld een vijftiental ploegen per seizoen. Thuis spelen we meestal in de sporthal van Odisee Campus Parnas in Dilbeek.</p>
-            <p>Om het betaalbaar te houden voor de spelers ging Dries op zoek naar sponsors. De grootste steun komt uit de familie: zijn ouders van Apotheek De Maeyer en zijn grootouders, Oma &amp; Opa Dilbeek. Ook Vivium en Bee Bros steunen de club, en in ruil staan ze op onze shirts.</p>
-          </div><button type="button" class="more-btn story-btn" data-more="clubStory" aria-expanded="false" aria-controls="clubStory">Lees meer</button>
-        </div>
-        <figure class="teamfoto"><img src="img/t/club.webp" data-full="img/club.jpg" decoding="async" alt="De spelers van ZVK Futzalm in het zalmroze shirt met hun supporters in de sporthal" width="1400" height="1050" loading="lazy" class="lb"><figcaption>De ploeg, seizoen 2026-2027</figcaption></figure>
-      </div>
-      <div class="facts">
-        <div><b data-to="20">0</b><span>Spelers in de kern</span></div>
-        <div><b data-to="49" id="factGoals">0</b><span>Goals dit seizoen</span></div>
-        <div><b data-to="12">0</b><span>Goals in onze grootste zege</span></div>
-        <div><b data-to="2024">0</b><span>Opgericht door Dries en Ingmar</span></div>
-      </div>
-      <div class="history">
-        <div><span class="s">2024-2025</span><b>4e</b><div class="r">12 W · 1 D · 9 V<br>145 voor · 107 tegen</div></div>
-        <div><span class="s">2025-2026</span><b>10e</b><div class="r">11 W · 1 D · 12 V<br>111 voor · 142 tegen</div></div>
-        <div><span class="s">2026-2027 · nu</span><b id="nowPos">8e</b><div class="r" id="nowRec">3 W · 1 D · 5 V<br>50 voor · 50 tegen</div></div>
-      </div>
-    </div>
-  </section>
 
   <section id="faq" style="padding-top:0">
     <div class="wrap">
@@ -1132,7 +1104,6 @@ function setLang(l){ try{ localStorage.setItem('fz-lang',l); }catch(e){}
           </svg>
           </div>
         </div>
-        <img src="img/t/shirt-gras.webp" alt="Het zalmroze Futzalm-shirt" width="600" height="800" loading="lazy">
 <form id="shopForm" class="collapsed" novalidate>
           <div class="shop-price"><span class="label" style="color:var(--fg)">Clubshirt 2026-2027</span><b>€ 42,90</b><s class="note" style="margin:0">€ 59,90</s><span class="note" style="margin:0">groepsprijs: we bestellen per 10 shirts</span></div>
           <div class="shop-count">
@@ -1428,6 +1399,7 @@ function showNext(next){
   $('#homeBadge').innerHTML=next.home?logo:oppBadge(next.h); $('#awayBadge').innerHTML=next.home?oppBadge(next.a):logo;
   $('#homeBadge').className='badge '+(next.home?'logo':'opp'); $('#awayBadge').className='badge '+(next.home?'opp':'logo');
   $('#routeBtn').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(next.v+', België');
+  if(PAGES_LIVE){ const nc=$('#navClub'); if(nc) nc.href='/club/'; }
   if(PAGES_LIVE){ const sb=$('#supBlock'); sb.href='/supporters/'; sb.removeAttribute('target'); $('#supBtn').href='/supporters/'; $('#supBtn').textContent='Supporterspagina: alle info'; $('#watchTxt').textContent='Iedereen is welkom in de tribune om de zalmen aan te moedigen. Een match duurt 2 x 25 minuten. Op onze supporterspagina vind je alle info: de agenda, alle sporthallen, de route en waar je kunt parkeren.'; }
   $('#nextMeta').textContent=`${fmt(next.d,{weekday:'long',day:'numeric',month:'long'})} · ${hhmm(next.d)} · ${next.v}`;
   { const fq=document.getElementById('faqNextTxt'); if(fq) fq.textContent=`${next.h} - ${next.a}, ${fmt(next.d,{weekday:'long',day:'numeric',month:'long',year:'numeric'})} · ${hhmm(next.d)} · ${next.v}.`; }
@@ -1511,7 +1483,7 @@ ${KPOP('ASSIST!',246,50,.6)}</svg>`;
   $('#kings').innerHTML=kc('Topschutter','⚽',g,g.g,'goals',KSC)+kc('Assistkoning','🎯',a,a.a,'assists',KAS); }
 
 /* club numbers from the match data */
-{ const gf=results.reduce((t,m)=>t+(m.home?m.hs:m.as),0), ga=results.reduce((t,m)=>t+(m.home?m.as:m.hs),0);
+if($('#factGoals')){ const gf=results.reduce((t,m)=>t+(m.home?m.hs:m.as),0), ga=results.reduce((t,m)=>t+(m.home?m.as:m.hs),0);
   const W=results.filter(m=>m.r==='W').length, D=results.filter(m=>m.r==='D').length, L=results.filter(m=>m.r==='V').length;
   $('#factGoals').dataset.to=gf; $('#nowPos').textContent=(table.findIndex(r=>r[0]==='Futzalm')+1)+'e';
   $('#nowRec').innerHTML=`${W} W · ${D} D · ${L} V<br>${gf} voor · ${ga} tegen`; }
