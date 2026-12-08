@@ -64,6 +64,7 @@ html.xmas .xmas-hide{display:none!important}
 
 
 
+
 <script>(function(){var t=null;try{t=localStorage.getItem('fz-theme')}catch(e){}document.documentElement.dataset.theme=t||'dark'})()</script>
 <!-- app on the home screen (works once the site has its own address) -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -866,7 +867,7 @@ function setLang(l){ try{ localStorage.setItem('fz-lang',l); }catch(e){}
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
     <ul id="menu">
       <li><a href="#matches">Wedstrijden</a></li>
-      <li><a href="#kalender">Kalender</a></li>
+      <li><a href="#matches" data-open-tab="tabFix">Kalender</a></li>
       <li><a href="#squad">Ploeg</a></li>
       <li><a href="#supporters">Supporters</a></li>
       <li><a href="#zotm">ZOTM</a></li>
@@ -913,7 +914,7 @@ function setLang(l){ try{ localStorage.setItem('fz-lang',l); }catch(e){}
       </div>
       <div class="watch">
         <div><div class="label">Supporters welkom</div><h3>Kom kijken!</h3><p id="watchTxt">Iedereen is welkom in de tribune om de zalmen aan te moedigen. Een match duurt 2 x 25 minuten.</p></div>
-        <div class="watch-btns"><a class="btn primary" id="routeBtn" target="_blank" rel="noopener">Route naar de sporthal</a><a class="btn ghost" id="supBtn" href="#kalender">Alle matchen</a></div>
+        <div class="watch-btns"><a class="btn primary" id="routeBtn" target="_blank" rel="noopener">Route naar de sporthal</a><a class="btn ghost" id="supBtn" href="#matches" data-open-tab="tabFix">Alle matchen</a></div>
       </div>
 
       <div class="sec-head" style="margin-top:64px">
@@ -944,13 +945,6 @@ function setLang(l){ try{ localStorage.setItem('fz-lang',l); }catch(e){}
     </div>
   </section>
 
-  <section id="kalender" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head"><h2>Komende matchen</h2></div>
-      <div class="match-list" id="next3"></div>
-      <p class="note" style="margin-top:12px"><a href="/wedstrijden/">Toon alle matchen</a> · <a href="/supporters/#kalender">Alle matchen in je agenda</a></p>
-    </div>
-  </section>
   <section id="supporters">
     <div class="wrap">
       <a class="sup-block" id="supBlock" href="https://zvk-futzalm.github.io/supporters/" target="_blank" rel="noopener">
@@ -1547,6 +1541,7 @@ $('#sponsStrip').innerHTML=sponsors.map(sp=>sp.url
  + `<a class="sp-strip-cta" data-spons="Word sponsor" href="https://www.instagram.com/zvk_futzalm/" target="_blank" rel="noopener">Word sponsor <span aria-hidden="true">↗</span></a>`;
 
 /* komende matchen: alleen de volgende 3 op de homepage, de rest op /wedstrijden/ */
+document.querySelectorAll('[data-open-tab]').forEach(a=>a.addEventListener('click',()=>{ const t=document.getElementById(a.dataset.openTab); if(t&&t.getAttribute('aria-selected')!=='true') t.click(); }));
 { const el=$('#next3'); if(el) el.innerHTML=fixtures.slice(0,3).map(m=>{
   const right=sameDay(dt(m.d),new Date())?'<span class="live">Vandaag</span>':`<span class="label">${m.home?'Thuis':'Uit'}</span>`;
   return `<div class="m"><div class="d">${fmt(m.d,{day:'numeric',month:'short'})}<small>${fmt(m.d,{weekday:'short'})} · ${hhmm(m.d)}</small></div><div class="t"><span class="tn">${oppBadge(m.h)}<span>${m.h}</span></span><span class="tn">${oppBadge(m.a)}<span>${m.a}</span></span><small>${m.v}</small></div>${right}</div>`; }).join(''); }
@@ -1585,7 +1580,7 @@ gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();b
 /* nav highlight */
 if('IntersectionObserver' in window){ const links=$$('#menu a');
   const so=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)) }),{rootMargin:'-45% 0px -50% 0px'});
-  ['matches','kalender','squad','zotm','club','sponsors','shop','join'].forEach(id=>so.observe(document.getElementById(id))); }
+  ['matches','squad','zotm','club','sponsors','shop','join'].map(id=>document.getElementById(id)).filter(Boolean).forEach(el=>so.observe(el)); }
 
 /* join form and shop orders: posted to the club's Google Sheet web app (google/futzalm-formulieren.gs),
    which stores each entry, mails the club and returns the shirt counter. Empty = preview mode. */
