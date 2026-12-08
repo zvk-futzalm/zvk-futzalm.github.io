@@ -36,18 +36,18 @@ a{color:var(--link)}a:hover{color:#fff}
 .back{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--pop);color:var(--club-deep);font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:.92rem;white-space:nowrap}
 .back:hover{color:var(--club-deep);filter:brightness(1.08)}
 .menu-btn{display:none;background:none;border:0;color:#fff;font-family:var(--f-label);text-transform:uppercase;letter-spacing:.1em;font-weight:700;font-size:1rem;padding:8px;cursor:pointer}
-@media (max-width:1020px){
+@media (max-width:1180px){
   .back{margin-left:auto}.back .lg{display:none}
   .menu-btn{display:block}
   .nav ul{position:absolute;top:60px;left:0;right:0;flex-direction:column;background:var(--club-deep);padding:8px 16px 16px;display:none;border-top:1px solid rgba(255,255,255,.08)}
   .nav ul.open{display:flex}.nav ul a{padding:12px}
 }
-@media (min-width:1021px){.back .sm{display:none}}
+@media (min-width:1181px){.back .sm{display:none}.back{display:none}.nav ul{gap:0}.nav ul a{padding:8px 8px;letter-spacing:.05em;font-size:.95rem}}
 .lsw{display:flex;gap:2px;flex:none;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
 .lsw a{color:#fff;opacity:.75;text-decoration:none;font-family:var(--f-label);font-weight:700;letter-spacing:.08em;font-size:.82rem;padding:4px 9px;border-radius:999px}
 .lsw a:hover{opacity:1}.lsw a[aria-current],.nav ul .lsw a[aria-current]{background:#fff;color:var(--club-deep);opacity:1;box-shadow:none}
 li.lli{display:none}
-@media (max-width:1020px){.nav .wrap>.lsw{margin-left:auto}.nav .wrap>.lsw~.back{margin-left:0}}
+@media (max-width:1180px){.nav .wrap>.lsw{margin-left:auto}.nav .wrap>.lsw~.back{margin-left:0}}
 @media (max-width:560px){.nav .wrap{gap:8px}.nav .wrap>.brand{font-size:0;gap:0}.lsw a{padding:4px 8px}}
 .crumbs{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.12em;font-weight:600;font-size:.82rem;color:var(--muted);margin:34px 0 8px}.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:#fff}
 h1,h2,h3{font-family:var(--f-display);text-transform:uppercase;line-height:.92;text-wrap:balance;letter-spacing:.01em}
@@ -148,7 +148,7 @@ footer nav a{text-decoration:none}footer p{margin:10px 0 0}
 <body>
 <nav class="nav" aria-label="Hoofdmenu"><div class="wrap">
 <a class="brand" href="/"><img src="/img/t/logo-m.webp" alt="" width="24" height="40">Futzalm</a>
-<ul id="menu"><li><a href="/wedstrijden/">Wedstrijden</a></li><li><a href="/spelers/" aria-current=page>Spelers</a></li><li><a href="/tegenstanders/">Tegenstanders</a></li><li><a href="/supporters/">Supporters</a></li><li><a href="/club/">Club</a></li><li><a href="/meespelen/">Meespelen</a></li><li><a href="/futsal-dilbeek/">Futsal in Dilbeek</a></li><li><a href="/shop/">Shop</a></li></ul>
+<ul id="menu"><li><a href="/">Home</a></li><li><a href="/wedstrijden/">Wedstrijden</a></li><li><a href="/spelers/" aria-current=page>Spelers</a></li><li><a href="/tegenstanders/">Tegenstanders</a></li><li><a href="/supporters/">Supporters</a></li><li><a href="/club/">Club</a></li><li><a href="/meespelen/">Meespelen</a></li><li><a href="/futsal-dilbeek/">Futsal in Dilbeek</a></li><li><a href="/shop/">Shop</a></li></ul>
 <div class="lsw" role="group" aria-label="Taal"><a href="/spelers/kristof-kusmirczak/" hreflang="nl-BE" lang="nl-BE" aria-current=true>NL</a><a href="/fr/spelers/kristof-kusmirczak/" hreflang="fr-BE" lang="fr-BE">FR</a><a href="/en/spelers/kristof-kusmirczak/" hreflang="en" lang="en">EN</a></div>
 <a class="back" href="/">← <span class="lg">Naar de site</span><span class="sm">Site</span></a>
 <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -164,7 +164,7 @@ footer nav a{text-decoration:none}footer p{margin:10px 0 0}
 <p style="font-size:.85rem;color:var(--muted)">Statistieken van de <a href="https://www.lzvcup.be/teams/detail/2267">LZV Cup</a>, bijgewerkt op 6 december 2026.</p>
 </main>
 <footer><div class="wrap"><a class="brand" href="/"><img src="/img/t/logo-m.webp" alt="" width="26" height="44">Futzalm</a>
-<div><nav aria-label="Voettekst"><a href="/">Home</a><a href="/wedstrijden/">Wedstrijden</a><a href="/spelers/" aria-current=page>Spelers</a><a href="/tegenstanders/">Tegenstanders</a><a href="/supporters/">Supporters</a><a href="/club/">Club</a><a href="/meespelen/">Meespelen</a><a href="/futsal-dilbeek/">Futsal in Dilbeek</a><a href="/shop/">Shop</a></nav>
+<div><nav aria-label="Voettekst"><a href="/">Home</a><a href="/">Home</a><a href="/wedstrijden/">Wedstrijden</a><a href="/spelers/" aria-current=page>Spelers</a><a href="/tegenstanders/">Tegenstanders</a><a href="/supporters/">Supporters</a><a href="/club/">Club</a><a href="/meespelen/">Meespelen</a><a href="/futsal-dilbeek/">Futsal in Dilbeek</a><a href="/shop/">Shop</a></nav>
 <p>ZVK Futzalm is een amateur-futsalclub uit Dilbeek (feitelijke vereniging), opgericht in 2024. We spelen in de <a href="https://www.lzvcup.be/teams/detail/2267">LZV Cup</a>, 2e klasse Brussel. Contact: <a href="mailto:futzalm@outlook.com">futzalm@outlook.com</a> · <a href="https://www.instagram.com/zvk_futzalm/">Instagram @zvk_futzalm</a> · <a href="https://www.youtube.com/@FUTZALM">YouTube @FUTZALM</a></p></div>
 </div></footer>
 <script>(()=>{const b=document.getElementById('menuBtn'),u=document.getElementById('menu');b.addEventListener('click',()=>{const o=u.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Sluit':'Menu';});try{localStorage.setItem('fz-lang','nl')}catch(e){}})();</script>
