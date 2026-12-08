@@ -29,3 +29,5 @@
 - donderdag 4 februari 2027 21u30: The Blue Balls - Futzalm, St-Michel Sint-Jans-Molenbeek
 - woensdag 10 februari 2027 19u00: Futzalm - Masters United, Odisee Campus Parnas Dilbeek
 - donderdag 18 februari 2027 21u00: Sporting Gorix - Futzalm, B.Sports St-Agatha-Berchem
+
+Volledige versie met alle uitslagen, spelers en FAQ: https://zvk-futzalm.github.io/llms-full.txt
