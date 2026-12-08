@@ -63,6 +63,7 @@ html.xmas .xmas-hide{display:none!important}
 
 
 
+
 <script>(function(){var t=null;try{t=localStorage.getItem('fz-theme')}catch(e){}document.documentElement.dataset.theme=t||'dark'})()</script>
 <!-- app on the home screen (works once the site has its own address) -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -724,6 +725,8 @@ a.spons:hover::before{transform:scale(1.6)}
 .more-btn:hover{border-color:var(--salmon,#f2665f)}
 .more-btn::after{content:"";width:8px;height:8px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg) translateY(-2px)}
 .more-btn[aria-expanded=true]::after{transform:rotate(-135deg) translateY(-2px)}
+#squadGrid.collapsed>:nth-child(n+11){display:none}
+@media (max-width:760px){#squadGrid.collapsed>:nth-child(n+7){display:none}}
 #matchList.collapsed>:nth-child(n+7){display:none}
 .story-btn{display:none}
 .form-btn{display:none}
@@ -973,9 +976,16 @@ function setLang(l){ try{ localStorage.setItem('fz-lang',l); }catch(e){}
     <div class="wrap">
       <div class="sec-head">
         <h2>De ploeg</h2>
-        <a class="btn ghost" href="/spelers/">Alle spelers <span aria-hidden="true">→</span></a>
+        <div class="sortbar" id="filters">
+          <span class="label">Sorteer op</span>
+          <button class="chip" aria-pressed="true" data-k="g">Goals</button>
+          <button class="chip" aria-pressed="false" data-k="a">Assists</button>
+          <button class="chip" aria-pressed="false" data-k="m">Matchen</button>
+          <button class="chip" aria-pressed="false" data-k="n">Rugnummer</button>
+        </div>
       </div>
       <div class="kings" id="kings"></div>
+      <div class="squad collapsed" id="squadGrid"></div><button type="button" class="more-btn" data-more="squadGrid" aria-expanded="false" aria-controls="squadGrid">Toon de hele ploeg</button>
     </div>
   </section>
 
@@ -1454,6 +1464,21 @@ const squad=[[33,'Dries De Luyck',9,7,11,1],[55,'Stefaan Decubber',9,5,3,2],[3,'
   .map(([n,name,m,g,a,fp])=>({n,name,m,g,a,fp,photo:[33,12,55,3,13,17,4,16,69,8,23,6,7,21,22,15,5].includes(n)?`img/t/speler-${n}.webp`:''}));
 const KEEPERS=[5];   /* rugnummers van onze keepers */
 const sil='<svg class="sil" viewBox="0 0 60 80" aria-hidden="true"><circle cx="30" cy="18" r="13" fill="currentColor"/><path d="M4 80c0-20 12-34 26-34s26 14 26 34z" fill="currentColor"/></svg>';
+const label={g:'goals',a:'assists',m:'matchen',n:''};
+function renderSquad(k){
+  const list=squad.slice().sort((x,y)=>k==='n'?x.n-y.n:(y[k]-x[k])||(y.m-x.m)||(x.n-y.n));
+  $('#squadGrid').innerHTML=list.map(p=>{const [first,...rest]=p.name.split(' ');
+    return `<button class="card" data-n="${p.n}" aria-label="${p.name}, nummer ${p.n}. Open spelersprofiel"><span class="more" aria-hidden="true">＋</span>
+    <div class="in"><div class="face front${p.photo?' has-photo':''}">${p.photo?`<img class="ph-img" src="${p.photo}" alt="" loading="lazy">`:''}${(KEEPERS.includes(p.n)||p.fp===1)?`<span class="fp">${[KEEPERS.includes(p.n)?'Keeper':'',p.fp===1?'Fairplay #1':''].filter(Boolean).join(' · ')}</span>`:''}<span class="num">${p.n}</span>${p.photo?'':sil}
+      ${k!=='n'?`<span class="big">${p[k]}<small>${label[k]}</small></span>`:''}
+      <span class="pos">${first}</span><b>${rest.join(' ')}</b></div>
+    <div class="face back"><div><div class="label">#${p.n}</div><b style="font-family:var(--f-display);font-size:1.4rem;text-transform:uppercase;line-height:1">${p.name}</b></div>
+      <div class="stats"><div><b>${p.m}</b><small>Matchen</small></div><div><b>${p.g}</b><small>Goals</small></div><div><b>${p.a}</b><small>Assists</small></div><div><b>${p.fp?p.fp+'e':'–'}</b><small>Fairplay</small></div></div>
+      <span class="note" style="font-size:.75rem">Seizoen 2026-2027</span></div></div></button>`}).join('');
+  $$('.card').forEach(c=>c.addEventListener('click',()=>openPlayer(+c.dataset.n)));
+}
+$$('#filters .chip').forEach(ch=>ch.addEventListener('click',()=>{ $$('#filters .chip').forEach(x=>x.setAttribute('aria-pressed',x===ch)); renderSquad(ch.dataset.k) }));
+renderSquad('g');
 
 const KW=`<g><path d="M-400 108 Q-375 100 -350 108 T-300 108 T-250 108 T-200 108 T-150 108 T-100 108 T-50 108 T0 108 T50 108 T100 108 T150 108 T200 108 T250 108 T300 108 T350 108 T400 108 T450 108 T500 108 T550 108 T600 108 T650 108 T700 108 T750 108 T800 108 V120 H-400Z" fill="rgba(255,255,255,.16)"/>
 <animateTransform attributeName="transform" type="translate" from="0 0" to="-100 0" dur="4s" repeatCount="indefinite"/></g>
