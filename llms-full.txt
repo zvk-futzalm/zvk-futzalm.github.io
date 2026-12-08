@@ -1,12 +1,11 @@
-# ZVK Futzalm — full details for AI assistants and search engines
+# ZVK Futzalm: alle details voor AI-assistenten en zoekmachines
 
-> ZVK Futzalm is een amateur-futsalclub (zaalvoetbal) uit Dilbeek, België, opgericht in 2024 door Dries en Ingmar. De ploeg speelt in de LZV Cup, 2e klasse Brussel, in een zalmroze shirt. De naam combineert futsal met zalm, vandaar de bijnaam "de zalmen".
+> ZVK Futzalm (ook gewoon "Futzalm") is een amateur-futsalclub (zaalvoetbal) uit Dilbeek, België, opgericht in 2024 door Dries en Ingmar. De ploeg speelt in de LZV Cup, 2e klasse Brussel, in een zalmroze shirt. De naam combineert futsal met zalm.
 
-- Thuisbasis: sporthal Odisee Campus Parnas, Dilbeek. Training op woensdag 19u00-20u00.
+- Thuisbasis: sporthal Odisee Campus Parnas, Dilbeek. Gratis parking vooraan op de campus. Training op woensdag 19u00-20u00.
 - Contact: futzalm@outlook.com · Instagram @zvk_futzalm · YouTube https://www.youtube.com/@FUTZALM
 - Officiële competitiegegevens: https://www.lzvcup.be/teams/detail/2267
-- Talen: Nederlands (standaard), Frans (https://zvk-futzalm.github.io/fr/...) en Engels (https://zvk-futzalm.github.io/en/...); homepage met ?lang=fr of ?lang=en
-- Stand op 2026-12-06: 8e van 12 ploegen met 10 punten na 9 matchen (3 zeges, 1 gelijk, 5 nederlagen, 50 doelpunten voor, 50 tegen).
+- Stand op 2026-12-06: 8e van 12 ploegen met 10 punten na 9 matchen.
 
 ## Pagina's
 
@@ -18,7 +17,7 @@
 - [Futsal in Dilbeek](https://zvk-futzalm.github.io/futsal-dilbeek/): uitleg en veelgestelde vragen
 - [Shop](https://zvk-futzalm.github.io/shop/): clubshirt met eigen naam
 
-## Uitslagen 2026-2027 (tot 6 december 2026)
+## Uitslagen 2026-2027
 
 - woensdag 2 september 2026: Les Diables D'Alcool - Futzalm 0-12, Odisee Campus Parnas Dilbeek
 - dinsdag 15 september 2026: Black Eagles - Futzalm 4-3, B.Sports St-Agatha-Berchem
@@ -46,38 +45,31 @@
 - woensdag 21 april 2027 19u00: Futzalm - Sporting Gorix, Odisee Campus Parnas Dilbeek
 - woensdag 5 mei 2027 19u00: Futzalm - FC Sancho Panna, Odisee Campus Parnas Dilbeek
 
-Supporters zijn altijd welkom in de tribune. De toegang is gratis. Een match duurt 2 x 25 minuten.
+Supporters zijn welkom, de toegang is gratis. Een match duurt 2 x 25 minuten.
 
 ## Ploeg 2026-2027 (20 spelers)
 
-Dries De Luyck (33), Stefaan Decubber (55), Lennert Eskens (3), Kristof Kusmirczak (8), David De Vos (12), Nathan Paquay (69), Maxime Devoogeleer (5), Ingmar De Temmerman (7), Cas De Luyck (13), Yoan Decubber (16), Wouter Magnus (4), Douglas Mumenye (6), Jovi Verstuyf (15), Hendrik De Vos (17), Thomas Matthijs (21), Kenzo Deheegher (22), Christian Cyubaniro-Ndemeye (23), Lander De Temmerman (70), Loïc Hemelaer (98), Alexander Kerkhofs (99).
+Lennert Eskens (#3), Wouter Magnus (#4), Maxime Devoogeleer (#5), Douglas Mumenye (#6), Ingmar De Temmerman (#7), Kristof Kusmirczak (#8), David De Vos (#12), Cas De Luyck (#13), Jovi Verstuyf (#15), Yoan Decubber (#16), Hendrik De Vos (#17), Thomas Matthijs (#21), Kenzo Deheegher (#22), Christian Cyubaniro-Ndemeye (#23), Dries De Luyck (#33), Stefaan Decubber (#55), Nathan Paquay (#69), Lander De Temmerman (#70), Loïc Hemelaer (#98), Alexander Kerkhofs (#99).
 
-Na elke match kiest de ploeg de Zalm of the Match (ZOTM), die de gouden zalm mee naar huis mag nemen tot de volgende match.
+Na elke match kiest de ploeg de Zalm of the Match (ZOTM).
 
 ## Club
 
-Futzalm werd in 2024 opgericht door twee vrienden, Dries en Ingmar. In het eerste seizoen (2024-2025) eindigde de ploeg meteen 4e. Thuis wordt meestal gespeeld in de sporthal van Odisee Campus Parnas in Dilbeek. Sponsors: Apotheek De Maeyer, Vivium, ping+, Bee Bros, Oma & Opa Dilbeek. Kledingpartner: Spized. Teamverantwoordelijke: Dries De Luyck.
+Futzalm werd in 2024 opgericht door twee vrienden, Dries en Ingmar. In het eerste seizoen (2024-2025) eindigde de ploeg 4e. Sponsors: Apotheek De Maeyer, Vivium, ping+, Bee Bros, Oma & Opa Dilbeek. Kledingpartner: Spized.
 
 ## Shop: het Futzalm-shirt
 
-Het zalmroze clubshirt van Spized, met je eigen naam (max. 15 tekens) en rugnummer op de rug. Maten: XS tot en met 5XL. Prijs: 59,90 euro per shirt, of 42,90 euro per shirt zodra er 10 bestellingen zijn. Bestellen via de shop op de website.
+Het zalmroze clubshirt van Spized, met je eigen naam en rugnummer. Maten XS tot en met 5XL. 59,90 euro per shirt, of 42,90 euro per shirt zodra een ronde van 10 bestellingen vol is. Bestellen via https://zvk-futzalm.github.io/shop/.
 
 ## Veelgestelde vragen
 
-- Wat is ZVK Futzalm? Een amateur-futsalclub (zaalvoetbal) uit Dilbeek, opgericht in 2024 door Dries en Ingmar. De naam is een mengeling van futsal en zalm, en de ploeg speelt in een zalmroze shirt.
-- In welke competitie speelt Futzalm? In de LZV Cup, een competitie voor recreatief zaalvoetbal, in de 2e klasse Brussel. In het eerste seizoen eindigde de ploeg 4e. Nu staat Futzalm 8e van 12 ploegen met 10 punten na 9 matchen.
-- Waar speelt Futzalm zijn thuismatchen? In de sporthal van Odisee Campus Parnas in Dilbeek. Uitmatchen zijn in sporthallen in Brussel, zoals in Anderlecht, Etterbeek, Oudergem, Schaarbeek en Sint-Agatha-Berchem.
-- Wanneer traint Futzalm? Op woensdag van 19u00 tot 20u00 op Odisee Campus Parnas in Dilbeek, volgens de trainingskalender op de homepage.
-- Hoe lang duurt een futsalmatch in de LZV Cup? Twee keer 25 minuten.
-- Kan ik meespelen bij Futzalm? Ja. Zowel keepers als veldspelers kunnen zich aanmelden via het formulier "Kom kijken of meespelen" op de homepage, of via Instagram @zvk_futzalm.
-- Mag ik als supporter komen kijken? Ja, supporters zijn altijd welkom in de tribune. De datum, het uur en de sporthal van elke match staan op de pagina Wedstrijden.
-- Hoe bestel ik een Futzalm-shirt? Via de shop op de homepage bestel je het zalmroze clubshirt met je eigen naam (max. 15 tekens) en rugnummer. Het kost 59,90 euro, of 42,90 euro per shirt zodra er 10 bestellingen zijn.
-- Wie sponsort Futzalm? Apotheek De Maeyer, Vivium, ping+, Bee Bros, Oma & Opa Dilbeek en kledingpartner Spized.
+- Wat is ZVK Futzalm? Een amateur-futsalclub uit Dilbeek, opgericht in 2024 door Dries en Ingmar, in de LZV Cup 2e klasse Brussel.
+- Waar speelt Futzalm zijn thuismatchen? In de sporthal van Odisee Campus Parnas in Dilbeek. Parkeren kan gratis vooraan op de campus.
+- Wanneer traint Futzalm? Op woensdag van 19u00 tot 20u00 op Odisee Campus Parnas, volgens de trainingskalender op de homepage.
+- Kan ik meespelen? Ja, keepers en veldspelers kunnen zich aanmelden via het formulier op de homepage of via Instagram @zvk_futzalm.
+- Mag ik komen kijken? Ja, supporters zijn welkom en de toegang is gratis. Data en sporthallen staan op https://zvk-futzalm.github.io/supporters/.
+- Hoe bestel ik een shirt? Via https://zvk-futzalm.github.io/shop/.
 
-## In English
+## In English / En français
 
-- [Futsal in Dilbeek (FAQ)](https://zvk-futzalm.github.io/en/futsal-dilbeek/) · [Matches and standings](https://zvk-futzalm.github.io/en/wedstrijden/) · [Supporters](https://zvk-futzalm.github.io/en/supporters/)
-
-## En français
-
-- [Futsal à Dilbeek (FAQ)](https://zvk-futzalm.github.io/fr/futsal-dilbeek/) · [Matchs et classement](https://zvk-futzalm.github.io/fr/wedstrijden/) · [Supporters](https://zvk-futzalm.github.io/fr/supporters/)
+- https://zvk-futzalm.github.io/en/futsal-dilbeek/ · https://zvk-futzalm.github.io/fr/futsal-dilbeek/
