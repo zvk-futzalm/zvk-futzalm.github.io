@@ -76,6 +76,7 @@ html.xmas .xmas-hide{display:none!important}
 
 
 
+
 <script>(function(){var t=null;try{t=localStorage.getItem('fz-theme')}catch(e){}document.documentElement.dataset.theme=t||'dark'})()</script>
 <!-- app on the home screen (works once the site has its own address) -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -1546,6 +1547,9 @@ let openPlayer=()=>{};
 /* Analytics: clicks on links that leave the site */
 document.addEventListener('click',e=>{ const a=e.target.closest('a[href]'); if(!a) return; const h=a.getAttribute('href')||'';
   const plek=a.closest('footer')?'footer':(a.closest('section')||{}).id||'pagina';
+  if(a.closest('#menu')&&a.dataset.page) return fzTrack('menu_klik',{naar:a.dataset.page,van:'/'});
+  { const m=(a.href||'').match(/^https:\/\/zvk-futzalm\.github\.io(\/(?:fr\/|en\/)?(?:wedstrijden|spelers|tegenstanders|supporters|club|meespelen|futsal-dilbeek|shop)\/[^#?]*)/)||(a.dataset.page&&[0,a.dataset.page]);
+    if(m) return fzTrack('cluster_klik',{naar:m[1],plek}); }
   if(a.id==='routeBtn') return fzTrack('route_klik',{sporthal:a.href.split('destination=')[1]?decodeURIComponent(a.href.split('destination=')[1]).replace(', België',''):''});
   if(a.id==='gcal') return fzTrack('agenda_toevoegen',{soort:'google'});
   if(a.id==='icsDl') return fzTrack('agenda_toevoegen',{soort:'iphone_outlook'});
