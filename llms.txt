@@ -18,6 +18,7 @@
 - [Futsalregels](https://zvk-futzalm.github.io/futsalregels/): de belangrijkste regels van futsal
 - [Futsal, zaalvoetbal of minivoetbal?](https://zvk-futzalm.github.io/futsal-zaalvoetbal-minivoetbal/): het verschil uitgelegd
 - [De LZV Cup uitgelegd](https://zvk-futzalm.github.io/lzv-cup/): de competitie van ZVK Futzalm
+- [Spaghetti Eetfestijn](https://zvk-futzalm.github.io/spaghettifestijn/): ons clubfeest, 2e editie voorjaar 2027
 - [Shop](https://zvk-futzalm.github.io/shop/): clubshirt met eigen naam
 
 ## In English
