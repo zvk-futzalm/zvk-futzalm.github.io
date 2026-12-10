@@ -83,6 +83,7 @@ html.xmas .xmas-hide{display:none!important}
 
 
 
+
 <script>(function(){var t=null;try{t=localStorage.getItem('fz-theme')}catch(e){}document.documentElement.dataset.theme=t||'dark'})()</script>
 <!-- app on the home screen (works once the site has its own address) -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -740,6 +741,50 @@ a.spons:hover::before{transform:scale(1.6)}
 .spons .go{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.85rem;color:var(--club);position:relative}
 .spons.cta{background:var(--club-deep);color:#fff;border-color:var(--club-deep)}
 .spons.cta .role{color:var(--stripe)}.spons.cta .go{color:var(--pop)}
+/* Calendar */
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:nowrap}
+.cal-head>div:first-child{min-width:0}
+.cal-head .gal-ctrl{flex:none}
+.cal-title{font-family:var(--f-display);font-size:clamp(1.8rem,4vw,2.6rem);text-transform:uppercase;line-height:1;white-space:nowrap}
+@media (max-width:520px){.cal-title{font-size:1.55rem}.cal-head .round{width:40px;height:40px}#calToday{padding:0 10px!important}}
+.months{display:flex;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;border-radius:18px}
+.months::-webkit-scrollbar{display:none}
+.month{flex:0 0 100%;scroll-snap-align:start;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(12px,2.5vw,22px)}
+.dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow span{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.1em;font-size:.75rem;color:var(--muted);text-align:center;padding-bottom:6px}
+.day{aspect-ratio:1/1;max-width:100%;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:6px;cursor:default;min-width:0;position:relative}
+.day.empty{border:0;background:none}
+.day .n{font-weight:600;font-size:.95rem;line-height:1}
+.day.has{cursor:pointer}
+.day.home{background:var(--pop);border-color:var(--pop);color:#1b2550}
+.day.away{background:var(--club);border-color:var(--club);color:#fff}
+.day.train{box-shadow:inset 0 -4px 0 var(--ok)}
+.day.train:not(.home):not(.away){background:#167a45;border-color:#167a45;color:#fff;box-shadow:none}
+.day.train .vn,.day.home .vn{opacity:1}
+.day.today{outline:2.5px solid var(--fg);outline-offset:1px}
+.day .tg{font-family:var(--f-label);font-weight:700;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;line-height:1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.day[aria-pressed="true"]{transform:scale(1.06);box-shadow:0 8px 18px rgba(27,37,80,.3);z-index:1}
+.day.has:hover{transform:scale(1.04)}
+.months{align-items:flex-start}
+@media (min-width:700px){ .day{aspect-ratio:auto;min-height:104px;justify-content:flex-start;gap:4px} }
+.day .op,.day .vn{font-size:.78rem;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.day .op{font-weight:700}.day .vn{opacity:.85}
+@media (max-width:699px){ .day .op,.day .vn{display:none} }
+.mlist{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.mlist li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg);cursor:pointer}
+.mlist li>*{min-width:0}
+.mlist .dd{font-family:var(--f-display);font-size:1.7rem;line-height:1;text-align:center;min-width:2.2ch}
+.mlist .dd small{display:block;font-family:var(--f-label);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.mlist .who{font-weight:600}.mlist .where{font-size:.88rem;color:var(--muted)}
+.mlist .chip2{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.78rem;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.mlist .chip2.train{background:#167a45;color:#fff}
+.mlist .chip2.home{background:var(--pop);color:#1b2550}.mlist .chip2.away{background:var(--club);color:#fff}
+.mlist li.sel{outline:2.5px solid var(--pop);outline-offset:-1px}
+.months{transition:height .3s ease}
+.mlist .none{color:var(--muted);font-size:.92rem;background:none;cursor:default;display:block;padding:0}
+@media (max-width:520px){ .dow,.days{gap:3px} .day{padding:4px;border-radius:7px} .day .tg{font-size:.58rem} .day .n{font-size:.82rem} }
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:.88rem;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shot span{text-shadow:0 2px 10px rgba(0,0,0,.6)}
 .history{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
@@ -972,6 +1017,18 @@ function setLang(l){ try{ localStorage.setItem('fz-lang',l); }catch(e){}
       </div>
     </div>
   </section>
+
+  <section id="kalender" style="padding-top:0">
+    <div class="wrap">
+      <div class="cal-head">
+        <div><div class="label">Kalender</div><div class="cal-title" id="calTitle">December 2026</div></div>
+        <div class="gal-ctrl"><button class="round" id="calPrev" aria-label="Vorige maand"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="round" id="calToday" style="width:auto;padding:0 14px;border-radius:999px;font-family:var(--f-label);text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-size:.85rem">Vandaag</button><button class="round" id="calNext" aria-label="Volgende maand"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+      <div class="months" id="months" tabindex="0" aria-label="Kalender per maand, swipe voor andere maanden"></div>
+      <div class="legend"><span><i style="background:var(--pop)"></i>Thuismatch</span><span><i style="background:var(--club)"></i>Uitmatch</span><span><i style="background:var(--ok)"></i>Training</span></div>
+    </div>
+  </section>
+
 
   <section id="supporters">
     <div class="wrap">
@@ -1439,6 +1496,46 @@ document.querySelectorAll('[data-open-tab]').forEach(a=>a.addEventListener('clic
 { const el=$('#next3'); if(el) el.innerHTML=fixtures.slice(0,3).map(m=>{
   const right=sameDay(dt(m.d),new Date())?'<span class="live">Vandaag</span>':`<span class="label">${m.home?'Thuis':'Uit'}</span>`;
   return `<div class="m"><div class="d">${fmt(m.d,{day:'numeric',month:'short'})}<small>${fmt(m.d,{weekday:'short'})} · ${hhmm(m.d)}</small></div><div class="t"><span class="tn">${oppBadge(m.h)}<span>${m.h}</span></span><span class="tn">${oppBadge(m.a)}<span>${m.a}</span></span><small>${m.v}</small></div>${right}</div>`; }).join(''); }
+
+/* calendar: matches from M, trainings to be added as ['YYYY-MM-DDTHH:MM','Locatie'] */
+const TRAININGS=[['2026-10-21T19:00','Odisee Campus Parnas Dilbeek'],['2026-11-04T19:00','Odisee Campus Parnas Dilbeek'],['2026-12-16T19:00','Odisee Campus Parnas Dilbeek'],['2026-12-30T19:00','Odisee Campus Parnas Dilbeek'],['2027-01-13T19:00','Odisee Campus Parnas Dilbeek'],['2027-01-20T19:00','Odisee Campus Parnas Dilbeek'],['2027-05-19T19:00','Odisee Campus Parnas Dilbeek'],['2027-06-02T19:00','Odisee Campus Parnas Dilbeek']];
+const ev={}; const key=d=>d.slice(0,10);
+M.forEach(m=>(ev[key(m.d)]=ev[key(m.d)]||[]).push({t:'match',m}));
+TRAININGS.forEach(([d,loc])=>(ev[key(d)]=ev[key(d)]||[]).push({t:'train',d,loc}));
+const monthsEl=$('#months'); const mNames={nl:['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'],fr:['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],en:['January','February','March','April','May','June','July','August','September','October','November','December']}[LANG];
+const span=[]; for(let y=2026,mo=8;y<2027||mo<=5;){span.push([y,mo]); mo++; if(mo>11){mo=0;y++}}
+const todayKey=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Brussels'});
+monthsEl.innerHTML=span.map(([y,mo])=>{
+  const first=new Date(Date.UTC(y,mo,1)), len=new Date(Date.UTC(y,mo+1,0)).getUTCDate(), off=(first.getUTCDay()+6)%7;
+  let cells='<div class="day empty"></div>'.repeat(off);
+  for(let d=1;d<=len;d++){const k=`${y}-${String(mo+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`; const e=ev[k]||[];
+    const mm=e.find(x=>x.t==='match'), tr=e.some(x=>x.t==='train');
+    const cls=['day',mm?(mm.m.home?'home':'away'):'',tr?'train':'',e.length?'has':'',k===todayKey?'today':''].join(' ');
+    const tag=mm?(mm.m.played?`${mm.m.hs}-${mm.m.as}`:hhmm(mm.m.d)):(tr?hhmm(e.find(x=>x.t==='train').d):'');
+    const extra=mm?`<span class="op">${mm.m.home?'vs ':'@ '}${mm.m.opp}</span><span class="vn">${mm.m.v.split(' ')[0]}</span>`:(tr?`<span class="op">Training</span><span class="vn">${e.find(x=>x.t==='train').loc.split(' ')[0]}</span>`:'');
+    cells+=e.length?`<button class="${cls}" data-k="${k}" aria-pressed="false" aria-label="${d} ${mNames[mo]}: ${mm?mm.m.h+' tegen '+mm.m.a+', '+hhmm(mm.m.d)+', '+mm.m.v:'training, '+hhmm(e.find(x=>x.t==='train').d)+', '+e.find(x=>x.t==='train').loc}"><span class="n">${d}</span><span class="tg">${tag}</span>${extra}</button>`:`<div class="${cls}"><span class="n">${d}</span></div>`}
+  const ym=`${y}-${String(mo+1).padStart(2,'0')}`;
+  const inMonth=[...M.filter(m=>m.d.startsWith(ym)).map(m=>({...m,tr:false})),...TRAININGS.filter(([d])=>d.startsWith(ym)).map(([d,v])=>({d,v,tr:true}))].sort((a,b)=>a.d<b.d?-1:1);
+  const list=inMonth.length?inMonth.map(m=>m.tr?`<li data-k="${key(m.d)}"><span class="dd">${+m.d.slice(8,10)}<small>${fmt(m.d,{weekday:'short'})}</small></span><span><span class="who">Training</span><br><span class="where">${hhmm(m.d)} · ${m.v}</span></span><span class="chip2 train">Training</span></li>`:`<li data-k="${key(m.d)}"><span class="dd">${+m.d.slice(8,10)}<small>${fmt(m.d,{weekday:'short'})}</small></span><span><span class="who">${m.home?'Futzalm vs '+m.opp:m.opp+' vs Futzalm'}${m.played?` · <strong>${m.hs}–${m.as}</strong>`:''}</span><br><span class="where">${hhmm(m.d)} · ${m.v}</span></span><span class="chip2 ${m.home?'home':'away'}">${m.home?'Thuis':'Uit'}</span></li>`).join(''):'<li class="none">Geen wedstrijden of trainingen deze maand.</li>';
+  return `<div class="month" data-title="${mNames[mo]} ${y}"><div class="dow">${({nl:['ma','di','wo','do','vr','za','zo'],fr:['lu','ma','me','je','ve','sa','di'],en:['Mo','Tu','We','Th','Fr','Sa','Su']}[LANG]).map(x=>`<span>${x}</span>`).join('')}</div><div class="days">${cells}</div><ul class="mlist">${list}</ul></div>`}).join('');
+const months=$$('.month');
+function showDay(k){ $$('.day[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k)); $$('.mlist li[data-k]').forEach(l=>l.classList.toggle('sel',l.dataset.k===k)); return;
+  $('#calDetail').innerHTML=(ev[k]||[]).map(x=>x.t==='match'
+    ?`<b>${fmt(x.m.d,{weekday:'long',day:'numeric',month:'long'})} · ${hhmm(x.m.d)}</b><br>${x.m.h} – ${x.m.a}${x.m.played?` <strong>${x.m.hs}–${x.m.as}</strong>`:''}<br><span class="note">${x.m.v} · ${x.m.home?'Thuismatch':'Uitmatch'}</span>`
+    :`<b>Training · ${hhmm(x.d)}</b><br>${x.loc}`).join('<hr style="border:0;border-top:1px solid var(--line)">') }
+monthsEl.addEventListener('click',e=>{const b=e.target.closest('.day[data-k],.mlist li[data-k]'); if(b) showDay(b.dataset.k)});
+const curIdx=()=>Math.round(monthsEl.scrollLeft/monthsEl.clientWidth);
+const goMonth=(i,smooth=true)=>{i=Math.max(0,Math.min(months.length-1,i)); monthsEl.scrollTo({left:i*(monthsEl.clientWidth+16),behavior:smooth&&!reduce?'smooth':'auto'})};
+const setTitle=()=>{const mEl=months[Math.min(months.length-1,Math.round(monthsEl.scrollLeft/(monthsEl.clientWidth+16)))]; $('#calTitle').textContent=mEl.dataset.title; monthsEl.style.height=mEl.offsetHeight+'px'};
+monthsEl.addEventListener('scroll',()=>requestAnimationFrame(setTitle));
+const idxNow=()=>{const n=new Date(); const i=span.findIndex(([y,mo])=>y===n.getFullYear()&&mo===n.getMonth()); return i<0?(n<new Date(2026,8,1)?0:span.length-1):i};
+$('#calPrev').addEventListener('click',()=>goMonth(Math.round(monthsEl.scrollLeft/(monthsEl.clientWidth+16))-1));
+$('#calNext').addEventListener('click',()=>goMonth(Math.round(monthsEl.scrollLeft/(monthsEl.clientWidth+16))+1));
+$('#calToday').addEventListener('click',()=>goMonth(idxNow()));
+monthsEl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('#calNext').click()} if(e.key==='ArrowLeft'){e.preventDefault();$('#calPrev').click()}});
+requestAnimationFrame(()=>{goMonth(idxNow(),false); setTitle()});
+if(shown) showDay(key(shown.d));
+let lastIdx=0; monthsEl.addEventListener('scroll',()=>{lastIdx=Math.round(monthsEl.scrollLeft/(monthsEl.clientWidth+16))}); addEventListener('resize',()=>goMonth(lastIdx,false));
 
 /* ZOTM winners: fill in name + match per photo */
 const ZOTM=['Maxime','Yoan','Stefaan','Cas','Lennert','Cas','Dries','Cas','Thomas','Yoan','David','Hendrik','Dries'].map((name,i)=>({img:`img/t/zotm-${i+1}.webp`,full:`img/zotm-${i+1}.jpg`,name,match:''}));
