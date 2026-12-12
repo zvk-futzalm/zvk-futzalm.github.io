@@ -1,14 +1,70 @@
 [
-  {"id": "matchverslagen-2026-12", "date": "2026-12-13", "url": "/wedstrijden/",
-   "nl": ["Elke match nu met een eigen verslag", "Elke gespeelde match heeft nu een eigen pagina met de uitslag, de doelpuntenmakers, de Zalm of the Match en de opstelling. Klik op een uitslag om het verslag te openen."],
-   "fr": ["Chaque match a maintenant son rapport", "Chaque match joué a désormais sa propre page avec le résultat, les buteurs, le Zalm of the Match et la composition. Clique sur un résultat pour ouvrir le rapport."],
-   "en": ["Every match now has its own report", "Every match played now has its own page with the result, the scorers, the Zalm of the Match and the line-up. Click a result to open the report."]},
-  {"id": "spaghetti-2027", "date": "2026-12-10", "url": "/spaghettifestijn/",
-   "nl": ["Spaghettifestijn: tweede editie in het voorjaar van 2027", "Na de eerste editie komt er in het voorjaar van 2027 een tweede spaghettifestijn van ZVK Futzalm. De datum maken we bekend op de site en op Instagram @zvk_futzalm."],
-   "fr": ["Festival de spaghetti : deuxième édition au printemps 2027", "Après la première édition, ZVK Futzalm organise un deuxième festival de spaghetti au printemps 2027. Nous annoncerons la date sur le site et sur Instagram @zvk_futzalm."],
-   "en": ["Spaghetti festival: second edition in spring 2027", "After the first edition, ZVK Futzalm is holding a second spaghetti festival in spring 2027. We will announce the date on the site and on Instagram @zvk_futzalm."]},
-  {"id": "shop-clubshirt", "date": "2026-12-08", "url": "/shop/",
-   "nl": ["Bestel je eigen zalmroze clubshirt", "Het clubshirt met je eigen naam en rugnummer kost 59,90 euro. Zodra er 10 bestellingen zijn, betaalt iedereen 42,90 euro per shirt."],
-   "fr": ["Commande ton maillot rose saumon", "Le maillot du club avec ton nom et ton numéro coûte 59,90 euros. Dès 10 commandes, chacun paie 42,90 euros par maillot."],
-   "en": ["Order your own salmon-pink club shirt", "The club shirt with your own name and number costs €59.90. Once there are 10 orders, everyone pays €42.90 per shirt."]}
+ {
+  "id": "meldingen-2026-12",
+  "date": "2026-12-13",
+  "url": "/nieuws/",
+  "nl": [
+   "🔔 Meldingen van ZVK Futzalm staan aan",
+   "Je krijgt nu een melding bij een nieuw klassement, onze uitslag, de avond voor een match, vlak voor de aftrap en bij clubnieuws. Zet ze aan via 🔔 Meldingen in het menu."
+  ],
+  "fr": [
+   "🔔 Les notifications de ZVK Futzalm sont actives",
+   "Tu reçois maintenant une notification pour le nouveau classement, notre résultat, la veille d’un match, juste avant le coup d’envoi et pour les nouvelles du club. Active-les via 🔔 Notifications dans le menu."
+  ],
+  "en": [
+   "🔔 ZVK Futzalm notifications are live",
+   "You now get a notification for new standings, our result, the evening before a match, just before kick-off and for club news. Turn them on via 🔔 Notifications in the menu."
+  ]
+ },
+ {
+  "id": "matchverslagen-2026-12",
+  "date": "2026-12-13",
+  "url": "/wedstrijden/",
+  "nl": [
+   "Elke match nu met een eigen verslag",
+   "Elke gespeelde match heeft nu een eigen pagina met de uitslag, de doelpuntenmakers, de Zalm of the Match en de opstelling. Klik op een uitslag om het verslag te openen."
+  ],
+  "fr": [
+   "Chaque match a maintenant son rapport",
+   "Chaque match joué a désormais sa propre page avec le résultat, les buteurs, le Zalm of the Match et la composition. Clique sur un résultat pour ouvrir le rapport."
+  ],
+  "en": [
+   "Every match now has its own report",
+   "Every match played now has its own page with the result, the scorers, the Zalm of the Match and the line-up. Click a result to open the report."
+  ]
+ },
+ {
+  "id": "spaghetti-2027",
+  "date": "2026-12-10",
+  "url": "/spaghettifestijn/",
+  "nl": [
+   "Spaghettifestijn: tweede editie in het voorjaar van 2027",
+   "Na de eerste editie komt er in het voorjaar van 2027 een tweede spaghettifestijn van ZVK Futzalm. De datum maken we bekend op de site en op Instagram @zvk_futzalm."
+  ],
+  "fr": [
+   "Festival de spaghetti : deuxième édition au printemps 2027",
+   "Après la première édition, ZVK Futzalm organise un deuxième festival de spaghetti au printemps 2027. Nous annoncerons la date sur le site et sur Instagram @zvk_futzalm."
+  ],
+  "en": [
+   "Spaghetti festival: second edition in spring 2027",
+   "After the first edition, ZVK Futzalm is holding a second spaghetti festival in spring 2027. We will announce the date on the site and on Instagram @zvk_futzalm."
+  ]
+ },
+ {
+  "id": "shop-clubshirt",
+  "date": "2026-12-08",
+  "url": "/shop/",
+  "nl": [
+   "Bestel je eigen zalmroze clubshirt",
+   "Het clubshirt met je eigen naam en rugnummer kost 59,90 euro. Zodra er 10 bestellingen zijn, betaalt iedereen 42,90 euro per shirt."
+  ],
+  "fr": [
+   "Commande ton maillot rose saumon",
+   "Le maillot du club avec ton nom et ton numéro coûte 59,90 euros. Dès 10 commandes, chacun paie 42,90 euros par maillot."
+  ],
+  "en": [
+   "Order your own salmon-pink club shirt",
+   "The club shirt with your own name and number costs €59.90. Once there are 10 orders, everyone pays €42.90 per shirt."
+  ]
+ }
 ]
