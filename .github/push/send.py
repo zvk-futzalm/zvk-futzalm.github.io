@@ -23,6 +23,13 @@ r.raise_for_status()
 remote = r.json()
 subs, state = remote.get('subs', []), remote.get('state') or {}
 
+if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dryrun')):  # controle zonder te versturen
+    print('Controle:', 'script v4 antwoordt' if 'subs' in remote else 'GEEN v4-antwoord (sleutels: ' + ','.join(sorted(remote)) + ')',
+          '|', len(subs), 'abonnee(s) | talen:', ','.join(sorted({x.get('lang', '?') for x in subs})),
+          '| onderwerpen:', ','.join(sorted({t for x in subs for t in x.get('topics', [])})),
+          '| geheugen:', 'ja' if state else 'nog leeg')
+    sys.exit(0)
+
 
 def save(st, dead):
     requests.post(API, data=json.dumps({'type': 'push-save', 'key': KEY, 'state': st, 'dead': sorted(dead)}), timeout=60).raise_for_status()
