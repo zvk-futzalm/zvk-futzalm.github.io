@@ -49,6 +49,11 @@
   const u8 = s => { const p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
   const post = d => fetch(API, { method: 'POST', body: JSON.stringify({ ...d, t: 99999 }) }).then(r => r.json()).then(j => { if (!j || !j.ok) throw 0; return j; });
 
+  // save the subscription in the background; retry on a later visit if the network or the Sheet was slow
+  const saveBg = d => { try { localStorage.setItem('fz-push-pending', JSON.stringify(d)) } catch (e) {}
+    post(d).then(() => { try { localStorage.removeItem('fz-push-pending') } catch (e) {} }).catch(() => {}); };
+  try { const pd = JSON.parse(localStorage.getItem('fz-push-pending') || 'null'); if (pd) setTimeout(() => saveBg(pd), 3000); } catch (e) {}
+
   function build() {
     ov = document.createElement('div'); ov.className = 'fzp-ov'; ov.hidden = true;
     ov.innerHTML = '<div class="fzp" role="dialog" aria-modal="true" aria-labelledby="fzpT" data-noi18n><button class="x" type="button"></button><h2 id="fzpT"></h2><p class="lead"></p><details class="tpd"><summary></summary><div class="tp"></div></details><p class="st" role="status"></p><div class="fzp-b"></div></div>';
@@ -99,16 +104,15 @@
     mk(sub ? T('Opslaan', 'Enregistrer', 'Save') : T('Alle meldingen aanzetten', 'Activer toutes les notifications', 'Turn on all notifications'), 'y', async () => {
       const topics = [...tp.querySelectorAll('input:checked')].map(i => i.value);
       if (!topics.length) { st.textContent = T('Vink minstens 1 ding aan.', 'Coche au moins 1 option.', 'Tick at least 1 option.'); return; }
-      st.textContent = '…';
+      st.textContent = T('Even geduld…', 'Un instant…', 'One moment…');
       try {
         const perm = await Notification.requestPermission();
         if (perm !== 'granted') { st.textContent = T('Je gaf geen toestemming voor meldingen.', 'Tu n’as pas autorisé les notifications.', 'You did not allow notifications.'); return; }
         reg = reg || await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready;
         sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(VAPID) });
-        await post({ type: 'push', sub: sub.toJSON(), topics, lang: LANG });
-        store.set(topics); track('push_aan', { onderwerpen: topics.join(',') });
+        store.set(topics); saveBg({ type: 'push', sub: sub.toJSON(), topics, lang: LANG }); track('push_aan', { onderwerpen: topics.join(',') });
         st.textContent = T('Klaar! Je krijgt nu meldingen van Futzalm.', 'C’est fait ! Tu recevras les notifications de Futzalm.', 'Done! You will now get Futzalm notifications.');
-        setTimeout(close, 1600);
+        setTimeout(close, 1200);
       } catch (e) { st.textContent = T('Dat lukte niet, probeer later opnieuw.', 'Ça n’a pas marché, réessaie plus tard.', 'That did not work, please try again later.'); }
     });
   }
