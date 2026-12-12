@@ -91,6 +91,7 @@ html.xmas .xmas-hide{display:none!important}
 
 
 
+
 <script>(function(){var t=null;try{t=localStorage.getItem('fz-theme')}catch(e){}document.documentElement.dataset.theme=t||'dark'})()</script>
 <!-- app on the home screen (works once the site has its own address) -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -1903,4 +1904,5 @@ const FACTS=[
 const rs=()=>{W=c.width=innerWidth*d;H=c.height=innerHeight*d;const n=Math.round(innerWidth/24);F=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*2.2+.8)*d,s:Math.random()*.6+.35,w:Math.random()*6.28}))};rs();addEventListener('resize',rs);
 (function f(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.7)';for(const p of F){p.y+=p.s*d;p.w+=.012;p.x+=Math.sin(p.w)*.4*d;if(p.y>H){p.y=-5;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fill()}requestAnimationFrame(f)})();})();</script><!--/kerst-->
 
+<script src="/push.js" defer></script>
 </html>

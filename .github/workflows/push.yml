@@ -1,0 +1,33 @@
+name: Pushmeldingen
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 'Stuur een testmelding naar iedereen die meldingen aanzette'
+        type: boolean
+        default: false
+concurrency:
+  group: push
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q "pywebpush>=2,<3" requests
+      - run: python .github/push/send.py
+        env:
+          PUSH_API: 'https://script.google.com/macros/s/AKfycbz5X3e30OaqIj2KqyjlKPCLLlycAMq_TOuxP-9uCNcaoKa9gOO3VY18VxKay-mPfvlK/exec'
+          PUSH_KEY: ${{ secrets.PUSH_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_TEST: ${{ inputs.test }}
