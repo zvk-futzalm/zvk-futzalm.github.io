@@ -145,7 +145,7 @@ for topic, tag, url, txt in events:
         title, body = txt.get(lg) or txt['nl']
         try:
             webpush(subscription_info=s['sub'], data=json.dumps({'title': title, 'body': body, 'url': url, 'tag': tag, 'lang': lg}),
-                    vapid_private_key=VAPID, vapid_claims={'sub': 'mailto:futzalm@outlook.com'}, ttl=6 * 3600)
+                    vapid_private_key=VAPID, vapid_claims={'sub': 'mailto:yoan.futzalm@outlook.com'}, ttl=6 * 3600)
             sent += 1
         except WebPushException as e:
             code = getattr(e.response, 'status_code', None)
