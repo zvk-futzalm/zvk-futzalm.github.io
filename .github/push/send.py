@@ -8,6 +8,8 @@ from pywebpush import webpush, WebPushException
 
 TZ = ZoneInfo('Europe/Brussels')
 API, KEY, VAPID = os.environ.get('PUSH_API', ''), os.environ.get('PUSH_KEY', ''), os.environ.get('VAPID_PRIVATE_KEY', '')
+KEY, VAPID = KEY.strip().strip('"\''), VAPID.strip().strip('"\'')  # tolerate spaces/quotes pasted into the GitHub secrets
+print('VAPID-sleutel:', len(VAPID), 'tekens,', 'PEM' if 'BEGIN' in VAPID else 'raw', '(verwacht: 43 tekens raw)')
 TEST = os.environ.get('PUSH_TEST', '') == 'true'
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 if not (API and KEY and VAPID):
