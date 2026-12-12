@@ -58,7 +58,8 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && ov && !ov.hidden) close(); });
     document.body.appendChild(ov);
   }
-  function close() { ov.hidden = true; }
+  const later = () => { try { localStorage.setItem('fz-push-later', String(Date.now())) } catch (e) {} };
+  function close() { if (ov && !ov.hidden && !store.get()) later(); ov.hidden = true; }
   async function open() {
     if (!ov) build();
     const mu = document.getElementById('menu'); if (mu && mu.classList.contains('open')) { const mb = document.getElementById('menuBtn'); mb && mb.click(); }
@@ -93,6 +94,7 @@
         st.textContent = T('Meldingen staan uit.', 'Notifications désactivées.', 'Notifications are off.'); setTimeout(close, 1200);
       } catch (e) { st.textContent = T('Dat lukte niet, probeer later opnieuw.', 'Ça n’a pas marché, réessaie plus tard.', 'That did not work, please try again later.'); }
     });
+    if (!sub) mk(T('Niet nu', 'Pas maintenant', 'Not now'), '', () => close());
     mk(sub ? T('Opslaan', 'Enregistrer', 'Save') : T('Alle meldingen aanzetten', 'Activer toutes les notifications', 'Turn on all notifications'), 'y', async () => {
       const topics = [...tp.querySelectorAll('input:checked')].map(i => i.value);
       if (!topics.length) { st.textContent = T('Vink minstens 1 ding aan.', 'Coche au moins 1 option.', 'Tick at least 1 option.'); return; }
@@ -111,4 +113,15 @@
   }
   document.addEventListener('click', e => { const a = e.target.closest('[data-push]'); if (!a) return; e.preventDefault(); open(); });
   if (location.hash === '#meldingen') setTimeout(open, 400);
+  // automatic pop-up: once, ~6 s after the page loads, only if notifications can be turned on here and nobody chose yet
+  (async () => {
+    if (!ok || location.hash === '#meldingen' || Notification.permission !== 'default' || store.get()) return;
+    try { const l = +localStorage.getItem('fz-push-later') || 0; if (Date.now() - l < 14 * 864e5) return; } catch (e) { return; }
+    try { const r = await navigator.serviceWorker.getRegistration('/'); if (r && await r.pushManager.getSubscription()) return; } catch (e) {}
+    await new Promise(r => setTimeout(r, 6000));
+    const free = () => { const cb = document.getElementById('cookieBar'), pp = document.querySelector('.pp:not([hidden]),#legal:not([hidden])'), m = document.getElementById('menu');
+      return (!cb || cb.hidden) && !pp && !(m && m.classList.contains('open')) && (!ov || ov.hidden); };
+    for (let i = 0; i < 90 && !free(); i++) await new Promise(r => setTimeout(r, 2000));
+    if (free()) { open(); track('push_popup', {}); }
+  })();
 })();
