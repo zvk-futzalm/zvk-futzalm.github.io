@@ -41,13 +41,13 @@ played = [m for m in ours if m['played']]
 upcoming = [m for m in ours if not m['played']]
 table = data['table']
 
-if not state:  # first run: remember the current situation, send nothing
-    state = {'table': table, 'results': [mkey(m) for m in played], 'morgen': [], 'aftrap': [], 'news': [n['id'] for n in news]}
+if not state:  # first run: remember the current situation; only the newest club news item is sent (Yoan 2026-12-13)
+    newest = sorted(news, key=lambda n: n.get('date', ''))[-1:] if news else []
+    state = {'table': table, 'results': [mkey(m) for m in played], 'morgen': [], 'aftrap': [],
+             'news': [n['id'] for n in news if n not in newest]}
     save(state, [])
-    print('Eerste keer: huidige stand bewaard, geen meldingen over matchen verstuurd.')
-    if not TEST:
-        sys.exit(0)
-    data['matches'], news, table = [], [], state['table']
+    print('Eerste keer: huidige stand bewaard, alleen het nieuwste clubnieuws wordt verstuurd.')
+    data['matches'], news, table = [], newest, state['table']
     ours = played = upcoming = []
 
 
