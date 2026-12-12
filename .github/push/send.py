@@ -9,6 +9,7 @@ from pywebpush import webpush, WebPushException
 TZ = ZoneInfo('Europe/Brussels')
 API, KEY, VAPID = os.environ.get('PUSH_API', ''), os.environ.get('PUSH_KEY', ''), os.environ.get('VAPID_PRIVATE_KEY', '')
 KEY, VAPID = KEY.strip().strip('"\''), VAPID.strip().strip('"\'')  # tolerate spaces/quotes pasted into the GitHub secrets
+VAPID = ''.join(VAPID.split()).rstrip('=')
 print('VAPID-sleutel:', len(VAPID), 'tekens,', 'PEM' if 'BEGIN' in VAPID else 'raw', '(verwacht: 43 tekens raw)')
 TEST = os.environ.get('PUSH_TEST', '') == 'true'
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -30,6 +31,11 @@ if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dryr
           '|', len(subs), 'abonnee(s) | talen:', ','.join(sorted({x.get('lang', '?') for x in subs})),
           '| onderwerpen:', ','.join(sorted({t for x in subs for t in x.get('topics', [])})),
           '| geheugen:', 'ja' if state else 'nog leeg')
+    try:
+        from py_vapid import Vapid01
+        Vapid01.from_string(VAPID); print('Controle sleutel: OK')
+    except Exception as e:
+        print('Controle sleutel: FOUT', str(e)[:80])
     sys.exit(0)
 
 
