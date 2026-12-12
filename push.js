@@ -41,6 +41,7 @@
     + '.fzp label{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;text-align:left;gap:10px;align-items:center;padding:9px 4px;border-top:1px solid rgba(255,255,255,.1);font-size:.98rem;cursor:pointer;text-transform:none;letter-spacing:normal;font-weight:500;font-family:inherit;color:#fff;margin:0}.fzp label input{width:20px!important;height:20px;min-height:0;margin:0!important;padding:0;accent-color:#f4675f;flex:none}'
     + '.fzp .fzp-b{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}.fzp button.b{font:inherit;font-weight:700;border-radius:999px;padding:10px 18px;cursor:pointer;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff}'
     + '.fzp button.b.y{background:#f4675f;border-color:#f4675f;color:#1b2550}.fzp .x{position:absolute;top:10px;right:12px;background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer;padding:6px}'
+    + '.fzp .tpd summary{cursor:pointer;font-size:.9rem;opacity:.8;text-decoration:underline;margin:4px 0 8px;list-style:none}.fzp .tpd summary::-webkit-details-marker{display:none}.fzp .fzp-b .b.y{flex:1 1 auto}'
     + '.fzp .st{min-height:1.2em;font-weight:600;color:#f9b3ab;margin:10px 0 0}';
   document.head.appendChild(css);
 
@@ -50,7 +51,7 @@
 
   function build() {
     ov = document.createElement('div'); ov.className = 'fzp-ov'; ov.hidden = true;
-    ov.innerHTML = '<div class="fzp" role="dialog" aria-modal="true" aria-labelledby="fzpT" data-noi18n><button class="x" type="button"></button><h2 id="fzpT"></h2><p class="lead"></p><div class="tp"></div><p class="st" role="status"></p><div class="fzp-b"></div></div>';
+    ov.innerHTML = '<div class="fzp" role="dialog" aria-modal="true" aria-labelledby="fzpT" data-noi18n><button class="x" type="button"></button><h2 id="fzpT"></h2><p class="lead"></p><details class="tpd"><summary></summary><div class="tp"></div></details><p class="st" role="status"></p><div class="fzp-b"></div></div>';
     ov.querySelector('.x').setAttribute('aria-label', T('Sluiten', 'Fermer', 'Close')); ov.querySelector('.x').textContent = '✕';
     ov.querySelector('h2').textContent = label;
     ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('.x')) close(); });
@@ -81,8 +82,9 @@
     let reg = null, sub = null;
     try { reg = await navigator.serviceWorker.register('/sw.js'); sub = await reg.pushManager.getSubscription(); } catch (e) {}
     const saved = sub ? (store.get() || TOPICS.map(t => t[0])) : TOPICS.map(t => t[0]);
-    lead.textContent = sub ? T('Je krijgt meldingen. Pas hieronder aan waarvoor.', 'Tu reçois des notifications. Choisis ci-dessous pour quoi.', 'You get notifications. Choose below what for.')
-                           : T('Krijg een melding op je gsm of computer. Kies waarvoor:', 'Reçois une notification sur ton téléphone ou ordinateur. Choisis pour quoi :', 'Get a notification on your phone or computer. Choose what for:');
+    lead.textContent = sub ? T('Je krijgt meldingen van Futzalm. Je kan hieronder aanpassen waarvoor.', 'Tu reçois les notifications de Futzalm. Tu peux choisir ci-dessous pour quoi.', 'You get Futzalm notifications. You can change below what for.')
+                           : T('Krijg een melding bij een nieuw klassement, onze uitslag, de dag voor een match, vlak voor de aftrap en bij clubnieuws. Eén tik en je bent mee.', 'Reçois une notification pour le nouveau classement, notre résultat, la veille d\u2019un match, juste avant le coup d\u2019envoi et les nouvelles du club. Un seul clic suffit.', 'Get a notification for new standings, our result, the day before a match, just before kick-off and club news. One tap and you are in.');
+    const det = ov.querySelector('.tpd'); det.open = !!sub; det.querySelector('summary').textContent = T('Liever zelf kiezen welke?', 'Tu préfères choisir ?', 'Rather choose which ones?');
     for (const [k, txt] of TOPICS) { const l = document.createElement('label'); l.innerHTML = '<input type="checkbox"><span></span>'; l.querySelector('input').value = k; l.querySelector('input').checked = saved.includes(k); l.querySelector('span').textContent = txt; tp.appendChild(l); }
     const mk = (txt, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'b ' + cls; b.textContent = txt; b.addEventListener('click', fn); bb.appendChild(b); return b; };
     if (sub) mk(T('Uitzetten', 'Désactiver', 'Turn off'), '', async () => {
@@ -91,7 +93,7 @@
         st.textContent = T('Meldingen staan uit.', 'Notifications désactivées.', 'Notifications are off.'); setTimeout(close, 1200);
       } catch (e) { st.textContent = T('Dat lukte niet, probeer later opnieuw.', 'Ça n’a pas marché, réessaie plus tard.', 'That did not work, please try again later.'); }
     });
-    mk(sub ? T('Opslaan', 'Enregistrer', 'Save') : T('Aanzetten', 'Activer', 'Turn on'), 'y', async () => {
+    mk(sub ? T('Opslaan', 'Enregistrer', 'Save') : T('Alle meldingen aanzetten', 'Activer toutes les notifications', 'Turn on all notifications'), 'y', async () => {
       const topics = [...tp.querySelectorAll('input:checked')].map(i => i.value);
       if (!topics.length) { st.textContent = T('Vink minstens 1 ding aan.', 'Coche au moins 1 option.', 'Tick at least 1 option.'); return; }
       st.textContent = '…';
