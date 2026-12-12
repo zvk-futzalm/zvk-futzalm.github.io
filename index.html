@@ -89,7 +89,6 @@ html.xmas .xmas-hide{display:none!important}
 
 
 
-
 <script>(function(){var t=null;try{t=localStorage.getItem('fz-theme')}catch(e){}document.documentElement.dataset.theme=t||'dark'})()</script>
 <!-- app on the home screen (works once the site has its own address) -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -100,8 +99,6 @@ html.xmas .xmas-hide{display:none!important}
 <meta name="theme-color" content="#1b2550">
 <style>
 /* fonts are served from this site itself (no Google Fonts request, so no visitor IP goes to Google) */
-@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-stretch:75% 100%;font-display:swap;src:url(fonts/bricolage-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-stretch:75% 100%;font-display:swap;src:url(fonts/bricolage-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face {
   font-family: 'Barlow';
   font-style: normal;
@@ -259,9 +256,9 @@ html.xmas .xmas-hide{display:none!important}
   /* Light: shallow water. Dark: deep sea. */
   --hero-fg:#1b2550; --hero-tag:#1f4fd6; --nav:#1b2550;
   --ok:#1f9d55; --bad:#d63a3a; --draw:#8a8fa8;
-  --f-display:"Bricolage Grotesque", Impact, "Arial Narrow", sans-serif;
-  --f-body:"Bricolage Grotesque", system-ui, -apple-system, Segoe UI, sans-serif;
-  --f-label:"Bricolage Grotesque", system-ui, -apple-system, Segoe UI, sans-serif;
+  --f-display:"Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
+  --f-body:"Barlow", system-ui, -apple-system, Segoe UI, sans-serif;
+  --f-label:"Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#0a0c18; --surface:#141729; --fg:#eef0fa; --muted:#a0a5c2; --line:#272b45; --hero-fg:#ffffff; --hero-tag:#cfe3ff; --nav:#1b2550; color-scheme:dark } }
@@ -340,7 +337,6 @@ html.i18n-wait body{visibility:hidden}
 @media (min-width:1181px){.nav .wrap{position:relative}}
 @media (max-width:1180px){.nav ul#menu{padding:8px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}}
 
-@media (max-width:480px){.menu-btn{font-size:0!important;gap:0;padding:10px 6px!important}.menu-btn::before{width:22px;height:16px}}
 /* Hero */
 .hero{color:var(--hero-fg);isolation:isolate;position:relative;overflow:hidden;padding-block:clamp(40px,7vw,80px) 0}
 .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center}
@@ -1457,7 +1453,7 @@ const KGOAL=(x,y,w,h,t)=>`<g stroke-linejoin="round"><path d="M${x} ${y+h} V${y}
 <g stroke="rgba(255,255,255,.4)" stroke-width=".8">${[...Array(7)].map((_,i)=>`<path d="M${x+w*(i+1)/8} ${y}V${y+h}"/>`).join('')}${[...Array(5)].map((_,i)=>`<path d="M${x} ${y+h*(i+1)/6}H${x+w}"/>`).join('')}
 <animateTransform attributeName="transform" type="translate" values="0 0;0 0;5 0;-3 0;2 0;0 0;0 0" keyTimes="0;${t};${t+.03};${t+.06};${t+.09};${t+.12};1" dur="4s" repeatCount="indefinite"/></g>
 <animateTransform attributeName="transform" type="translate" values="0 0;0 0;2 0;-2 0;0 0;0 0" keyTimes="0;${t};${t+.02};${t+.04};${t+.06};1" dur="4s" repeatCount="indefinite"/></g>`;
-const KPOP=(word,x,y,t)=>`<g transform="translate(${x} ${y})"><g opacity="0"><text text-anchor="middle" fill="#f2665f" stroke="#fff" stroke-width="1.2" paint-order="stroke" font-family="Bricolage Grotesque,Impact,sans-serif" font-weight="900" font-size="36" letter-spacing="1">${word}</text>
+const KPOP=(word,x,y,t)=>`<g transform="translate(${x} ${y})"><g opacity="0"><text text-anchor="middle" fill="#f2665f" stroke="#fff" stroke-width="1.2" paint-order="stroke" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="900" font-size="36" letter-spacing="1">${word}</text>
 <animateTransform attributeName="transform" type="scale" values=".3;.3;1.25;1;1;1" keyTimes="0;${t};${t+.05};${t+.1};.9;1" dur="4s" repeatCount="indefinite"/>
 <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;${t};${t+.02};.86;.92;1" dur="4s" repeatCount="indefinite"/></g></g>`;
 const KBURST=(x,y,t)=>`<g transform="translate(${x} ${y})" stroke="#ffd76a" stroke-width="2.5" stroke-linecap="round" opacity="0">${[0,45,90,135,180,225,270,315].map(a=>`<path d="M0 -16 V-24" transform="rotate(${a})"/>`).join('')}
