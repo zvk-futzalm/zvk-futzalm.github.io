@@ -67,6 +67,20 @@ if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dryr
           '|', len(subs), 'abonnee(s) | talen:', ','.join(sorted({x.get('lang', '?') for x in subs})),
           '| onderwerpen:', ','.join(sorted({t for x in subs for t in x.get('topics', [])})),
           '| geheugen:', 'ja' if state else 'nog leeg')
+    try:  # print the PUBLIC key that belongs to the secret (safe to show), so the site can use the same pair
+        import base64
+        from py_vapid import Vapid01
+        from cryptography.hazmat.primitives import serialization
+        t = VAPID.replace('+', '-').replace('/', '_')
+        byt = base64.urlsafe_b64decode(t + '=' * (-len(t) % 4))
+        for nm, bb in (('laatste32', byt[-32:]), ('eerste32', byt[:32])):
+            try:
+                v = Vapid01.from_string(base64.urlsafe_b64encode(bb).rstrip(b'=').decode())
+                print('PUBLIEK', nm, base64.urlsafe_b64encode(v.public_key.public_bytes(serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)).rstrip(b'=').decode())
+            except Exception as e:
+                print('PUBLIEK', nm, 'ongeldig', str(e)[:60])
+    except Exception as e:
+        print('publiek afleiden mislukt', str(e)[:80])
     try:
         from py_vapid import Vapid01
         Vapid01.from_string(VAPID); print('Controle sleutel: OK')
