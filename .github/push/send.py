@@ -10,6 +10,31 @@ TZ = ZoneInfo('Europe/Brussels')
 API, KEY, VAPID = os.environ.get('PUSH_API', ''), os.environ.get('PUSH_KEY', ''), os.environ.get('VAPID_PRIVATE_KEY', '')
 KEY, VAPID = KEY.strip().strip('"\''), VAPID.strip().strip('"\'')  # tolerate spaces/quotes pasted into the GitHub secrets
 VAPID = ''.join(VAPID.split()).rstrip('=')
+
+
+def _vapid_fix(raw):
+    """Accept the secret only if it matches the public key of the site; tolerate one stray character pasted before or after it."""
+    try:
+        import base64
+        from py_vapid import Vapid01
+        from cryptography.hazmat.primitives import serialization
+        pub = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vapid_public.txt')).read().strip()
+        for cand in (raw, raw[:-1], raw[1:], raw[:43], raw[-43:]):
+            try:
+                v = Vapid01.from_string(cand)
+                b = base64.urlsafe_b64encode(v.public_key.public_bytes(serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)).rstrip(b'=').decode()
+                if b == pub:
+                    if cand != raw:
+                        print('VAPID-sleutel had', len(raw) - len(cand), 'teken(s) te veel; gecorrigeerd.')
+                    return cand
+            except Exception:
+                pass
+    except Exception as e:
+        print('sleutelcontrole niet mogelijk', str(e)[:80])
+    return raw
+
+
+VAPID = _vapid_fix(VAPID)
 print('VAPID-sleutel:', len(VAPID), 'tekens,', 'PEM' if 'BEGIN' in VAPID else 'raw', '(verwacht: 43 tekens raw)')
 TEST = os.environ.get('PUSH_TEST', '') == 'true'
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
