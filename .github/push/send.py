@@ -19,7 +19,18 @@ def _vapid_fix(raw):
         from py_vapid import Vapid01
         from cryptography.hazmat.primitives import serialization
         pub = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vapid_public.txt')).read().strip()
-        for cand in (raw, raw[:-1], raw[1:], raw[:43], raw[-43:]):
+        cands = [raw, raw[:-1], raw[1:], raw[:43], raw[-43:]]
+        try:  # same key written differently: standard base64, hex, or 33 bytes with a leading zero
+            t = raw.replace('+', '-').replace('/', '_')
+            byt = bytes.fromhex(raw) if all(c in '0123456789abcdefABCDEF' for c in raw) else base64.urlsafe_b64decode(t + '=' * (-len(t) % 4))
+            print('VAPID-sleutel decodeert naar', len(byt), 'bytes')
+            for bb in (byt, byt[-32:], byt[:32]):
+                cands.append(base64.urlsafe_b64encode(bb).rstrip(b'=').decode())
+        except Exception as e:
+            print('VAPID-sleutel is geen base64/hex:', str(e)[:60])
+        bad = sum(1 for c in raw if not (c.isalnum() or c in '-_'))
+        print('VAPID-sleutel tekens buiten base64url:', bad)
+        for cand in cands:
             try:
                 v = Vapid01.from_string(cand)
                 b = base64.urlsafe_b64encode(v.public_key.public_bytes(serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)).rstrip(b'=').decode()
