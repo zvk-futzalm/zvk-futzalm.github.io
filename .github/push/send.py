@@ -44,8 +44,11 @@ table = data['table']
 if not state:  # first run: remember the current situation, send nothing
     state = {'table': table, 'results': [mkey(m) for m in played], 'morgen': [], 'aftrap': [], 'news': [n['id'] for n in news]}
     save(state, [])
-    print('Eerste keer: huidige stand bewaard, geen meldingen verstuurd.')
-    sys.exit(0)
+    print('Eerste keer: huidige stand bewaard, geen meldingen over matchen verstuurd.')
+    if not TEST:
+        sys.exit(0)
+    data['matches'], news, table = [], [], state['table']
+    ours = played = upcoming = []
 
 
 def ordn(n, lang):
