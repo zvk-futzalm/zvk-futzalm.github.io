@@ -47,7 +47,7 @@ def _vapid_fix(raw):
 
 VAPID = _vapid_fix(VAPID)
 print('VAPID-sleutel:', len(VAPID), 'tekens,', 'PEM' if 'BEGIN' in VAPID else 'raw', '(verwacht: 43 tekens raw)')
-TEST = os.environ.get('PUSH_TEST', '') == 'true'
+TEST = os.environ.get('PUSH_TEST', '') == 'true' or os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'testmelding'))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 if not (API and KEY and VAPID):
     print('Geheimen PUSH_KEY / VAPID_PRIVATE_KEY nog niet ingesteld: niets te doen.')
