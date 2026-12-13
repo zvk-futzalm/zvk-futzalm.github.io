@@ -5,7 +5,7 @@ self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data ? e.data.text() : '' }; }
   e.waitUntil(self.registration.showNotification(d.title || 'Futzalm', {
-    body: d.body || '', icon: '/app/icon-192.png', tag: d.tag || undefined, lang: d.lang || 'nl',
+    body: d.body || '', icon: '/app/icon-192.png', badge: '/app/badge-96.png', vibrate: [80, 40, 80], renotify: !!d.tag, tag: d.tag || undefined, lang: d.lang || 'nl',
     data: { url: d.url || '/' }
   }));
 });
