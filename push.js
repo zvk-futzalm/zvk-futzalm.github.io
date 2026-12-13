@@ -118,6 +118,19 @@
   }
   document.addEventListener('click', e => { const a = e.target.closest('[data-push]'); if (!a) return; e.preventDefault(); open(); });
   if (location.hash === '#meldingen') setTimeout(open, 400);
+  // key change (2026-12-13): a subscription made with an older VAPID key is silently renewed with the current one
+  (async () => {
+    if (!ok || Notification.permission !== 'granted') return;
+    try {
+      const r = await navigator.serviceWorker.getRegistration('/'); const s = r && await r.pushManager.getSubscription(); if (!s) return;
+      const cur = s.options && s.options.applicationServerKey ? btoa(String.fromCharCode(...new Uint8Array(s.options.applicationServerKey))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') : '';
+      if (!cur || cur === VAPID) return;
+      const old = s.endpoint; await s.unsubscribe();
+      const n = await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(VAPID) });
+      const topics = store.get() || TOPICS.map(t => t[0]);
+      store.set(topics); post({ type: 'push-off', endpoint: old }).catch(() => {}); saveBg({ type: 'push', sub: n.toJSON(), topics, lang: LANG });
+    } catch (e) {}
+  })();
   // automatic pop-up: once, ~6 s after the page loads, only if notifications can be turned on here and nobody chose yet
   (async () => {
     if (!ok || location.hash === '#meldingen' || Notification.permission !== 'default' || store.get()) return;
