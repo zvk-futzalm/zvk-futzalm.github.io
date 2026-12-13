@@ -1,6 +1,6 @@
 // ZVK Futzalm push notifications: "🔔 Meldingen" in the menu and footer, a small dialog to pick topics.
 (() => {
-  const VAPID = 'BLt0xQSLwiV4OaRmF5LZhUVfnp1bxydaBFZEhapGF8A7wqN4fOpBn8Lt8nhDT0ysne-T-oSCiWvldsQfuzcKNiU', API = 'https://script.google.com/macros/s/AKfycbz5X3e30OaqIj2KqyjlKPCLLlycAMq_TOuxP-9uCNcaoKa9gOO3VY18VxKay-mPfvlK/exec';
+  const VAPID = 'BLB53oivke-LsGOGOw5afewEHR-BmIcS1zqQvSRHtbc2oKqd7s7tjsd_ITWgob56OU2RywKh5HI3ro29JmQDMKY', API = 'https://script.google.com/macros/s/AKfycbz5X3e30OaqIj2KqyjlKPCLLlycAMq_TOuxP-9uCNcaoKa9gOO3VY18VxKay-mPfvlK/exec';
   const host = location.hostname;
   if (host !== 'zvk-futzalm.github.io' && host !== 'localhost') return;
   const L = (document.documentElement.lang || 'nl').slice(0, 2).toLowerCase();
