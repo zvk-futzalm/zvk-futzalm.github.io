@@ -852,6 +852,7 @@ a.spons:hover::before{transform:scale(1.6)}
 @media (max-width:900px){.sp-strip{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;gap:20px 12px}.sp-strip img{height:88px;max-width:100%}.sp-strip .sp-txt{font-size:1rem}.sp-strip-cta{grid-column:1/-1}}
 .sp-strip .sp-txt{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:1.15rem;color:var(--fg);text-decoration:none}
 .sp-strip-cta{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.9rem;color:var(--club);text-decoration:none}
+[data-theme="dark"] .sp-strip-cta{color:#8aa5ff}
 /* shop: kleine kaart met foto én live shirt-preview (naam/nummer op het shirt) */
 .shop-card{display:grid;grid-template-columns:300px 200px 1fr;gap:24px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
 .shop-card>img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
@@ -1525,7 +1526,6 @@ const sponsors=[
   {name:'ping+',role:'Mouwsponsor',url:'https://www.instagram.com/ping.gezondheid/',ig:1,logo:'/img/t/sp-ping.webp'},
   {name:'Bee Bros',role:'Mouwsponsor',url:'https://www.instagram.com/beeebros/',ig:1,logo:'/img/t/sp-beebros.webp'},
   {name:'Oma & Opa Dilbeek',role:'Familiesponsor',fam:1},
-  {name:'Spized',role:'Kledingpartner',url:'https://www.spized.com',logo:'/img/t/sp-spized.webp'},
 ];
 $('#sponsStrip').innerHTML=sponsors.map(sp=>sp.url
   ?`<a data-spons="${sp.name}" href="${sp.url}" target="_blank" rel="sponsored noopener">${sp.logo?`<img src="${sp.logo}" alt="Logo ${sp.name}" loading="lazy">`:`<span class="sp-txt">${sp.name}</span>`}</a>`

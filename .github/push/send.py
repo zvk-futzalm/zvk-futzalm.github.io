@@ -192,6 +192,8 @@ for n in news:
     if n['id'] in state.get('news', []):
         continue
     state.setdefault('news', []).append(n['id'])
+    if n.get('push') is False:  # site-only news item (Yoan 2026-12-14): show on /nieuws/, no push
+        continue
     events.append(('nieuws', 'nieuws-' + n['id'], n.get('url', '/'), {lg: tuple(n.get(lg) or n['nl']) for lg in ('nl', 'fr', 'en')}))
 
 if TEST:

@@ -1,5 +1,23 @@
 [
  {
+  "id": "meldingen-hoe-2026-12",
+  "date": "2026-12-14",
+  "url": "/nieuws/",
+  "push": false,
+  "nl": [
+   "🔔 Zo mis je geen enkele match meer",
+   "Open het menu, tik op 🔔 Meldingen en kies Alle meldingen aanzetten. Op iPhone zet je de site eerst op je beginscherm (Deel, dan Zet op beginscherm) en open je Futzalm via het icoontje."
+  ],
+  "fr": [
+   "🔔 Ne rate plus aucun match",
+   "Ouvre le menu, touche 🔔 Notifications et choisis Activer toutes les notifications. Sur iPhone, ajoute d’abord le site à ton écran d’accueil (Partager, puis Sur l’écran d’accueil) et ouvre Futzalm via l’icône."
+  ],
+  "en": [
+   "🔔 Never miss a match again",
+   "Open the menu, tap 🔔 Notifications and choose Turn on all notifications. On iPhone, first add the site to your home screen (Share, then Add to Home Screen) and open Futzalm from the icon."
+  ]
+ },
+ {
   "id": "meldingen-2026-12f",
   "date": "2026-12-13",
   "url": "/nieuws/",
