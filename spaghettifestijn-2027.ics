@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ZVK Futzalm//Spaghettifestijn//NL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:spaghettifestijn-2027-05-15@zvk-futzalm.github.io
+DTSTAMP:20261215T020420Z
+DTSTART:20270515T100000Z
+DTEND:20270515T143000Z
+SUMMARY:Spaghettifestijn ZVK Futzalm (zaterdag)
+LOCATION:Pajottegem
+DESCRIPTION:Tickets en info: https://zvk-futzalm.github.io/spaghettifestijn/
+URL:https://zvk-futzalm.github.io/spaghettifestijn/
+END:VEVENT
+BEGIN:VEVENT
+UID:spaghettifestijn-2027-05-16@zvk-futzalm.github.io
+DTSTAMP:20261215T020420Z
+DTSTART:20270516T100000Z
+DTEND:20270516T143000Z
+SUMMARY:Spaghettifestijn ZVK Futzalm (zondag)
+LOCATION:Pajottegem
+DESCRIPTION:Tickets en info: https://zvk-futzalm.github.io/spaghettifestijn/
+URL:https://zvk-futzalm.github.io/spaghettifestijn/
+END:VEVENT
+END:VCALENDAR
