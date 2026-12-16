@@ -112,6 +112,8 @@ html.xmas .xmas-hide{display:none!important}
 <meta name="theme-color" content="#1b2550">
 <link rel="preload" href="/fonts/big-shoulders-display-900-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/video/hero-poster-m.jpg" as="image" media="(max-width:760px)" fetchpriority="high">
 <link rel="preload" href="/video/hero-poster.jpg" as="image" media="(min-width:761px)" fetchpriority="high">
 <style>
@@ -620,7 +622,7 @@ td:last-child{font-weight:700}
 .sup-body li{display:flex;gap:10px;align-items:flex-start;font-weight:500}.sup-body li b{flex:none;width:1.4em;text-align:center}
 @media (max-width:760px){.sup-block{grid-template-columns:1fr}.sup-img{min-height:0;aspect-ratio:16/10}}
 .watch{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap;background:linear-gradient(120deg,rgba(242,102,95,.16),rgba(31,79,214,.16));border:1px solid var(--line);border-radius:18px;padding:18px 22px}
-.watch h3{font-family:var(--f-display);text-transform:uppercase;font-size:clamp(1.8rem,4vw,2.4rem);line-height:1;margin:4px 0 6px}
+.watch h2,.watch h3{font-family:var(--f-display);text-transform:uppercase;font-size:clamp(1.8rem,4vw,2.4rem);line-height:1;margin:4px 0 6px}
 .watch p{margin:0;max-width:52ch}
 .watch-btns{display:flex;gap:10px;flex-wrap:wrap}
 .slots{display:flex;flex-direction:column;gap:10px;margin:22px 0}
@@ -1005,7 +1007,7 @@ function setLang(l){ try{ localStorage.setItem('fz-lang',l); }catch(e){}
         <div class="team"><div class="badge away" id="awayBadge">F</div><b id="awayName">Futzalm</b><span class="label">Extérieur</span></div>
       </div>
       <div class="watch">
-        <div><div class="label">Supporters bienvenus</div><h3>Viens nous voir !</h3><p id="watchTxt">Tout le monde est bienvenu en tribune pour encourager les saumons. Un match dure 2 x 25 minutes.</p></div>
+        <div><div class="label">Supporters bienvenus</div><h2>Viens nous voir !</h2><p id="watchTxt">Tout le monde est bienvenu en tribune pour encourager les saumons. Un match dure 2 x 25 minutes.</p></div>
         <div class="watch-btns"><a class="btn primary" id="routeBtn" target="_blank" rel="noopener">Itinéraire vers la salle</a><a class="btn ghost" id="supBtn" href="#matches" data-open-tab="tabFix">Tous les matchs</a></div>
       </div>
 
@@ -1537,7 +1539,7 @@ monthsEl.innerHTML=span.map(([y,mo])=>{
     const cls=['day',mm?(mm.m.home?'home':'away'):'',tr?'train':'',fe&&!mm?'fest':'',e.length?'has':'',k===todayKey?'today':''].join(' ');
     const tag=mm?(mm.m.played?`${mm.m.hs}-${mm.m.as}`:hhmm(mm.m.d)):(tr?hhmm(e.find(x=>x.t==='train').d):(fe?hhmm(fe.d):''));
     const extra=mm?`<span class="op">${mm.m.home?'vs ':'@ '}${mm.m.opp}</span><span class="vn">${mm.m.v.split(' ')[0]}</span>`:(tr?`<span class="op">Training</span><span class="vn">${e.find(x=>x.t==='train').loc.split(' ')[0]}</span>`:(fe?`<span class="op">🍝 Spaghettifestijn</span><span class="vn">${fe.loc}</span>`:''));
-    cells+=e.length?`<button class="${cls}" data-k="${k}" aria-pressed="false" aria-label="${d} ${mNames[mo]}: ${mm?mm.m.h+' tegen '+mm.m.a+', '+hhmm(mm.m.d)+', '+mm.m.v:tr?'training, '+hhmm(e.find(x=>x.t==='train').d)+', '+e.find(x=>x.t==='train').loc:'Spaghettifestijn, '+hhmm(fe.d)+', '+fe.loc}"><span class="n">${d}</span><span class="tg">${tag}</span>${extra}</button>`:`<div class="${cls}"><span class="n">${d}</span></div>`}
+    cells+=e.length?`<button class="${cls}" data-k="${k}" aria-pressed="false" aria-label="${d} ${mNames[mo]}: ${mm?mm.m.h+' tegen '+mm.m.a+', '+hhmm(mm.m.d)+', '+mm.m.v:tr?'training, '+hhmm(e.find(x=>x.t==='train').d)+', '+e.find(x=>x.t==='train').loc:'Spaghettifestijn, '+hhmm(fe.d)+', '+fe.loc}"><span class="n">${d}</span><span class="tg" aria-hidden="true">${tag}</span>${extra}</button>`:`<div class="${cls}"><span class="n">${d}</span></div>`}
   const ym=`${y}-${String(mo+1).padStart(2,'0')}`;
   const inMonth=[...M.filter(m=>m.d.startsWith(ym)).map(m=>({...m,tr:false})),...TRAININGS.filter(([d])=>d.startsWith(ym)).map(([d,v])=>({d,v,tr:true})),...FEST.filter(([d])=>d.startsWith(ym)).map(([d,v])=>({d,v,fe:true}))].sort((a,b)=>a.d<b.d?-1:1);
   const list=inMonth.length?inMonth.map(m=>m.fe?`<li data-k="${key(m.d)}"><span class="dd">${+m.d.slice(8,10)}<small>${fmt(m.d,{weekday:'short'})}</small></span><span><span class="who"><a href="/fr/spaghettifestijn/">🍝 Spaghettifestijn</a></span><br><span class="where">${hhmm(m.d)} · ${m.v}</span></span><span class="chip2 fest">Festijn</span></li>`:m.tr?`<li data-k="${key(m.d)}"><span class="dd">${+m.d.slice(8,10)}<small>${fmt(m.d,{weekday:'short'})}</small></span><span><span class="who">Training</span><br><span class="where">${hhmm(m.d)} · ${m.v}</span></span><span class="chip2 train">Training</span></li>`:`<li data-k="${key(m.d)}"><span class="dd">${+m.d.slice(8,10)}<small>${fmt(m.d,{weekday:'short'})}</small></span><span><span class="who">${m.home?'Futzalm vs '+m.opp:m.opp+' vs Futzalm'}${m.played?` · <strong>${m.hs}–${m.as}</strong>`:''}</span><br><span class="where">${hhmm(m.d)} · ${m.v}</span></span><span class="chip2 ${m.home?'home':'away'}">${m.home?'Thuis':'Uit'}</span></li>`).join(''):'<li class="none">Geen wedstrijden of trainingen deze maand.</li>';

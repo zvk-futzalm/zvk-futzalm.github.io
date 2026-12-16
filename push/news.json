@@ -1,5 +1,23 @@
 [
  {
+  "id": "spaghetti-2027-datum",
+  "date": "2026-12-16",
+  "url": "/spaghettifestijn/",
+  "push": false,
+  "nl": [
+   "🍝 Spaghettifestijn: 15 en 16 mei 2027",
+   "Noteer het al: de tweede editie van ons Spaghetti Eetfestijn is op zaterdag 15 en zondag 16 mei 2027 in Pajottegem, telkens van 12u00 tot ongeveer 16u30. Tickets komen binnenkort op de site."
+  ],
+  "fr": [
+   "🍝 Spaghetti party : 15 et 16 mai 2027",
+   "Note-le déjà : la deuxième édition de notre Spaghetti party a lieu le samedi 15 et le dimanche 16 mai 2027 à Pajottegem, de 12h00 à environ 16h30. Les tickets arrivent bientôt sur le site."
+  ],
+  "en": [
+   "🍝 Spaghetti festival: 15 and 16 May 2027",
+   "Save the date: the second edition of our Spaghetti festival is on Saturday 15 and Sunday 16 May 2027 in Pajottegem, from 12:00 to about 16:30. Tickets coming soon on the site."
+  ]
+ },
+ {
   "id": "meldingen-hoe-2026-12",
   "date": "2026-12-14",
   "url": "/nieuws/",
