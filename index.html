@@ -102,6 +102,7 @@ html.xmas .xmas-hide{display:none!important}
 
 
 
+
 <script>(function(){var t=null;try{t=localStorage.getItem('fz-theme')}catch(e){}document.documentElement.dataset.theme=t||'dark'})()</script>
 <!-- app on the home screen (works once the site has its own address) -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -1387,7 +1388,7 @@ function liveNow(){ const now=Date.now(), on={}, pairs=[];
   [...FIX,...M.map(m=>[m.d,m.h,m.a])].forEach(([d,h,a])=>{ const t=dt(d).getTime(); if(now>=t&&now<t+75*60e3&&!on[h]){ on[h]=a; on[a]=h; pairs.push(h+' - '+a); } });
   return {on,pairs}; }
 function renderTable(){ const {on,pairs}=liveNow();
-  $('#tbl').innerHTML=table.map((r,i)=>`<tr class="${[r[0]==='Futzalm'?'us':'',i<3?'promo':'',i>=table.length-3?'releg':'',on[r[0]]?'is-live':''].join(' ')}"><td>${i+1}</td><td><span class="tn">${oppBadge(r[0])}<span>${r[0]}</span>${on[r[0]]?'<span class="live-pill"><i aria-hidden="true"></i>LIVE</span>':''}</span></td>${r.slice(1).map((v,j)=>`<td>${j===4&&v>0?'+'+v:v}</td>`).join('')}</tr>`).join('');
+  $('#tbl').innerHTML=table.map((r,i)=>`<tr class="${[r[0]==='Futzalm'?'us':'',i<3?'promo':'',i>=table.length-4?'releg':'',on[r[0]]?'is-live':''].join(' ')}"><td>${i+1}</td><td><span class="tn">${oppBadge(r[0])}<span>${r[0]}</span>${on[r[0]]?'<span class="live-pill"><i aria-hidden="true"></i>LIVE</span>':''}</span></td>${r.slice(1).map((v,j)=>`<td>${j===4&&v>0?'+'+v:v}</td>`).join('')}</tr>`).join('');
   const n=$('#liveNote'); n.hidden=!pairs.length; n.innerHTML=pairs.length?'<b>Nu live</b> <span>'+pairs.join(' · ')+'</span>':'';
 }
 renderTable(); setInterval(renderTable,30e3);
