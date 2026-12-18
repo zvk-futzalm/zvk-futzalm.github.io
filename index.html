@@ -106,6 +106,7 @@ html.xmas .xmas-hide{display:none!important}
 
 
 
+
 <script>(function(){var t=null;try{t=localStorage.getItem('fz-theme')}catch(e){}document.documentElement.dataset.theme=t||'dark'})()</script>
 <!-- app on the home screen (works once the site has its own address) -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -414,6 +415,10 @@ td .ob img{height:28px!important;width:auto}
 .h2h .r.W{background:#1f9d55}.h2h .r.V{background:#d63a3a}.h2h .r.D{background:#8a90a8}
 .cal-add{margin-top:12px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
 .cal-add .label{width:100%;text-align:center}
+.nroute-wrap{display:flex;justify-content:center;margin-top:10px}
+.nroute{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-label);font-weight:800;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;background:var(--pop);color:#0d1b3d!important;border-radius:999px;padding:8px 18px}
+.nroute::before{content:'';width:12px;height:12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center/contain no-repeat}
+.nroute:hover{filter:brightness(1.08)}
 .cal-add a{font-family:var(--f-label);font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--club);border:1.5px solid var(--club);border-radius:999px;padding:6px 14px;cursor:pointer}
 .cal-add a:hover{background:var(--club);color:#fff}
 @media (max-width:640px){ .next{grid-template-columns:1fr 1fr} .vs{grid-column:1/-1;order:3} }
@@ -1006,6 +1011,7 @@ function setLang(l){ try{ localStorage.setItem('fz-lang',l); }catch(e){}
             <div><b data-u="s">0</b><small>sec</small></div>
           </div>
           <div class="meta" id="nextMeta">vrijdag 18 december 2026 · 21u00 · VUB Groene Zaal L456 Oudergem</div>
+          <div class="nroute-wrap"><a class="nroute" id="nextRoute" target="_blank" rel="noopener">Route naar de sporthal</a></div>
           <div class="h2h" id="h2h"></div>
           <div class="cal-add"><span class="label">Zet in je agenda</span><a id="gcal" target="_blank" rel="noopener">Google Agenda</a><a id="icsDl">iPhone / Outlook</a><a href="/supporters/#kalender">Alle matchen</a></div>
         </div>
@@ -1407,6 +1413,7 @@ function showNext(next){
   $('#homeBadge').innerHTML=next.home?logo:oppBadge(next.h); $('#awayBadge').innerHTML=next.home?oppBadge(next.a):logo;
   $('#homeBadge').className='badge '+(next.home?'logo':'opp'); $('#awayBadge').className='badge '+(next.home?'opp':'logo');
   $('#routeBtn').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(next.v+', België');
+  if($('#nextRoute')) $('#nextRoute').href=$('#routeBtn').href;
   if(PAGES_LIVE) document.querySelectorAll('#menu a[data-page]').forEach(a=>a.href=a.dataset.page);
   if(PAGES_LIVE){ const sb=$('#supBlock'); sb.href='/supporters/'; sb.removeAttribute('target'); $('#supBtn').href='/supporters/'; $('#supBtn').textContent='Supporterspagina: alle info'; $('#watchTxt').textContent='Iedereen is welkom in de tribune om de zalmen aan te moedigen. Een match duurt 2 x 25 minuten. Op onze supporterspagina vind je alle info: de agenda, alle sporthallen, de route en waar je kunt parkeren.'; }
   $('#nextMeta').textContent=`${fmt(next.d,{weekday:'long',day:'numeric',month:'long'})} · ${hhmm(next.d)} · ${next.v}`;
@@ -1686,6 +1693,7 @@ document.addEventListener('click',e=>{ const a=e.target.closest('a[href]'); if(!
   { const m=(a.href||'').match(/^https:\/\/zvk-futzalm\.github\.io(\/(?:fr\/|en\/)?(?:wedstrijden|spelers|tegenstanders|supporters|club|meespelen|futsal-dilbeek|futsalregels|wat-is-futsal|futsal-zaalvoetbal-minivoetbal|lzv-cup|spaghettifestijn|shop)\/[^#?]*)/)||(a.dataset.page&&[0,a.dataset.page]);
     if(m) return fzTrack('cluster_klik',{naar:m[1],plek}); }
   if(a.classList.contains('rte')) return fzTrack('route_klik',{plek,sporthal:decodeURIComponent(a.href.split('destination=')[1]||'').replace(', België','')});
+  if(a.id==='nextRoute') return fzTrack('route_klik',{plek:'volgende_match'});
   if(a.id==='routeBtn') return fzTrack('route_klik',{sporthal:a.href.split('destination=')[1]?decodeURIComponent(a.href.split('destination=')[1]).replace(', België',''):''});
   if(a.id==='gcal') return fzTrack('agenda_toevoegen',{soort:'google'});
   if(a.id==='icsDl') return fzTrack('agenda_toevoegen',{soort:'iphone_outlook'});
