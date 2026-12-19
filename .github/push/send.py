@@ -197,8 +197,9 @@ for n in news:
     events.append(('nieuws', 'nieuws-' + n['id'], n.get('url', '/'), {lg: tuple(n.get(lg) or n['nl']) for lg in ('nl', 'fr', 'en')}))
 
 if TEST:
-    events.append(('*', 'test', '/', {'nl': ('🔔 Testmelding', 'Meldingen van ZVK Futzalm werken!'), 'fr': ('🔔 Notification test', 'Les notifications de ZVK Futzalm fonctionnent !'),
-                                      'en': ('🔔 Test notification', 'ZVK Futzalm notifications work!')}))
+    _t = datetime.datetime.now(ZoneInfo('Europe/Brussels')).strftime('%H:%M')
+    events.append(('*', 'test-' + _t, '/', {'nl': ('🔔 Testmelding', f'Meldingen van ZVK Futzalm werken! Verstuurd om {_t}.'), 'fr': ('🔔 Notification test', f'Les notifications de ZVK Futzalm fonctionnent ! Envoyée à {_t}.'),
+                                      'en': ('🔔 Test notification', f'ZVK Futzalm notifications work! Sent at {_t}.')}))
 
 for lst in ('results', 'morgen', 'aftrap', 'news'):
     state[lst] = state.get(lst, [])[-80:]
