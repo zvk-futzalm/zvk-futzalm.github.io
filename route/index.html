@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Route naar de volgende match | ZVK Futzalm</title>
+<meta name="description" content="Eén tik en je hebt de route naar de sporthal van de volgende match van ZVK Futzalm.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b2550">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ZVK Futzalm"><meta property="og:url" content="https://zvk-futzalm.github.io/route/">
+<meta property="og:title" content="Route naar de match"><meta property="og:description" content="Tik en Google Maps opent met de weg naar de sporthal.">
+<meta property="og:image" content="https://zvk-futzalm.github.io/og-image-3.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"Big Shoulders Display";font-weight:900;src:url(/fonts/big-shoulders-display-900-latin.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:400;src:url(/fonts/barlow-400-latin.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(/fonts/barlow-condensed-700-latin.woff2) format("woff2")}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;background:#1b2550;color:#fff;font:17px/1.45 Barlow,system-ui,sans-serif;text-align:center}
+main{width:100%;max-width:440px}img{width:54px;height:auto}h1{font:900 clamp(2.1rem,10vw,3rem)/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;margin:14px 0 10px;overflow-wrap:anywhere}
+p{margin:0 0 6px}.st{min-height:1.5em;color:#f9b3ab;margin:18px 0 10px}
+.go{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:999px;background:#f4675f;color:#0d1b3d;font-weight:800;font-size:1.2rem;text-decoration:none}
+.alt{display:flex;gap:10px;margin-top:12px}.alt a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;color:#fff;text-decoration:none;font-weight:700}
+.home{display:inline-block;margin-top:22px;padding:10px;color:#fff}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<img src="/img/t/logo-s.webp" alt="ZVK Futzalm" width="54" height="91">
+<h1 id="wie">Route naar de match</h1>
+<p id="wanneer"></p><p id="waar"></p>
+<p class="st" id="st" role="status"></p>
+<a class="go" id="go" href="/supporters/">Open de route</a>
+<div class="alt" id="alt"><a id="waze" href="#">Waze</a><a id="apple" href="#" hidden>Apple Kaarten</a></div>
+<a class="home" id="home" href="/">Naar de site van Futzalm</a>
+</main>
+<script>
+(() => {
+  const TEST = false;
+  const M = [[1788368400000, "Les Diables D'Alcool", "Futzalm", "Odisee Campus Parnas Dilbeek"], [1789502400000, "Black Eagles", "Futzalm", "B.Sports St-Agatha-Berchem"], [1790182800000, "Futzalm", "FC Via Via", "Odisee Campus Parnas Dilbeek"], [1791392400000, "Futzalm", "The Blue Balls", "Odisee Campus Parnas Dilbeek"], [1792252800000, "Masters United", "Futzalm", "Campus Spoor West Anderlecht"], [1793210400000, "FC Pilar", "Futzalm", "Maalbeek Etterbeek"], [1793905200000, "The Big Legoalski", "Futzalm", "Muhammad Ali St-Jans-Molenbeek"], [1795024800000, "Futzalm", "The Big Legoalski", "Odisee Campus Parnas Dilbeek"], [1796234400000, "Futzalm", "Les Pêcheurs", "Odisee Campus Parnas Dilbeek"], [1797624000000, "Sergio Quisflater", "Futzalm", "VUB Groene Zaal L456 Oudergem"], [1799265600000, "Les Pêcheurs", "Futzalm", "Forêts de Soignes H1 Oudergem"], [1800212400000, "FC Via Via", "Futzalm", "Campus Spoor West Anderlecht"], [1801773000000, "The Blue Balls", "Futzalm", "St-Michel Sint-Jans-Molenbeek"], [1802282400000, "Futzalm", "Masters United", "Odisee Campus Parnas Dilbeek"], [1802980800000, "Sporting Gorix", "Futzalm", "B.Sports St-Agatha-Berchem"], [1803492000000, "Futzalm", "Les Diables D'Alcool", "Odisee Campus Parnas Dilbeek"], [1804190400000, "Futzalm", "Sergio Quisflater", "Odisee Campus Parnas Dilbeek"], [1804701600000, "Futzalm", "FC Pilar", "Odisee Campus Parnas Dilbeek"], [1805911200000, "Futzalm", "Black Eagles", "Odisee Campus Parnas Dilbeek"], [1807642800000, "FC Sancho Panna", "Futzalm", "Campus Kompas Schaarbeek"], [1808326800000, "Futzalm", "Sporting Gorix", "Odisee Campus Parnas Dilbeek"], [1809536400000, "Futzalm", "FC Sancho Panna", "Odisee Campus Parnas Dilbeek"]]; // [start in ms, thuis, uit, zaal], filled in at build time and sorted by date
+  const $ = id => document.getElementById(id);
+  let lg = ''; try { lg = localStorage.getItem('fz-lang') || ''; } catch (e) {}
+  if (!/^(nl|fr|en)$/.test(lg)) lg = (navigator.language || 'nl').slice(0, 2); if (!/^(nl|fr|en)$/.test(lg)) lg = 'nl';
+  const T = (nl, fr, en) => ({ nl, fr, en })[lg];
+  document.documentElement.lang = T('nl-BE', 'fr-BE', 'en-GB');
+  $('home').textContent = T('Naar de site van Futzalm', 'Vers le site de Futzalm', 'To the Futzalm website'); $('home').href = lg === 'nl' ? '/' : '/' + lg + '/';
+  // the match being played now, otherwise the next one
+  const m = M.find(x => x[0] + 75 * 6e4 > Date.now());
+  if (!m) {
+    $('wie').textContent = T('Nog geen match gepland', 'Pas encore de match prévu', 'No match planned yet');
+    $('st').textContent = T('Zodra de kalender er is, werkt deze link weer vanzelf.', 'Dès que le calendrier est là, ce lien remarchera tout seul.', 'As soon as the fixtures are out, this link works again.');
+    $('go').textContent = T('Bekijk de kalender', 'Voir le calendrier', 'View the calendar'); $('go').href = (lg === 'nl' ? '' : '/' + lg) + '/supporters/'; $('alt').hidden = true; return;
+  }
+  const q = encodeURIComponent(m[3] + ', België'), maps = 'https://www.google.com/maps/dir/?api=1&destination=' + q;
+  const d = new Date(m[0]), o = { timeZone: 'Europe/Brussels' };
+  const hm = d.toLocaleTimeString('en-GB', { ...o, hour: '2-digit', minute: '2-digit' }).replace(':', T('u', 'h', ':'));
+  $('wie').textContent = m[1] + ' - ' + m[2];
+  $('wanneer').textContent = d.toLocaleDateString(T('nl-BE', 'fr-BE', 'en-GB'), { ...o, weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' + hm;
+  $('waar').textContent = m[3];
+  $('go').textContent = T('Open de route', 'Ouvrir l’itinéraire', 'Open directions'); $('go').href = maps;
+  $('waze').href = 'https://waze.com/ul?navigate=yes&q=' + q;
+  if (/iphone|ipad|mac/i.test(navigator.userAgent)) { $('apple').hidden = false; $('apple').textContent = T('Apple Kaarten', 'Apple Plans', 'Apple Maps'); $('apple').href = 'https://maps.apple.com/?daddr=' + q; }
+  // open Maps at once, but not when the visitor comes back with the back button
+  const nav = performance.getEntriesByType('navigation')[0];
+  if (TEST || (nav && nav.type === 'back_forward')) return;
+  $('st').textContent = T('Google Maps gaat open…', 'Google Maps s’ouvre…', 'Opening Google Maps…');
+  addEventListener('pageshow', e => { if (e.persisted) $('st').textContent = ''; });
+  let gone = false; const go = () => { if (!gone) { gone = true; location.href = maps; } };
+  let yes = false; try { yes = localStorage.getItem('fz-consent') === 'yes'; } catch (e) {}
+  if (yes && location.hostname === 'zvk-futzalm.github.io') { // same consent rule as the rest of the site
+    window.dataLayer = []; window.gtag = function () { dataLayer.push(arguments); }; gtag('js', new Date());
+    gtag('config', 'G-SQFTQ23226', { allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: 36720000 });
+    gtag('event', 'route_klik', { plek: 'routelink', sporthal: m[3], transport_type: 'beacon', event_callback: go });
+    const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-SQFTQ23226'; document.head.appendChild(s);
+    setTimeout(go, 1200);
+  } else setTimeout(go, 400);
+})();
+</script>
+</body>
+</html>

@@ -138,7 +138,7 @@
     try { const r = await navigator.serviceWorker.getRegistration('/'); if (r && await r.pushManager.getSubscription()) return; } catch (e) {}
     await new Promise(r => setTimeout(r, 6000));
     const free = () => { const cb = document.getElementById('cookieBar'), pp = document.querySelector('.pp:not([hidden]),#legal:not([hidden])'), m = document.getElementById('menu');
-      return (!cb || cb.hidden) && !pp && !(m && m.classList.contains('open')) && (!ov || ov.hidden); };
+      return !window.fzAppFirst && (!cb || cb.hidden) && !pp && !(m && m.classList.contains('open')) && (!ov || ov.hidden); };
     for (let i = 0; i < 90 && !free(); i++) await new Promise(r => setTimeout(r, 2000));
     if (free()) { open(); track('push_popup', {}); }
   })();
