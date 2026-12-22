@@ -14,10 +14,14 @@
   };
   const standalone = () => !TEST && (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true);
 
+  // remember that this phone has the app, so the card stays away in the normal browser too
+  const installed = v => { try { v ? localStorage.setItem('fz-app-ok', '1') : localStorage.removeItem('fz-app-ok'); } catch (e) {} };
+  if (standalone()) installed(true);
+
   // Android hands us the install question once the visitor tapped once and looked at the site for about 30 seconds
   let ask = null, onReady = null, waited = false;
-  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; show(); onReady ? onReady() : card(); });
-  addEventListener('appinstalled', () => { track('app_geinstalleerd', {}); ask = null; show(); if (ov && !ov.hidden) done(); });
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; installed(false); show(); if (onReady) onReady(); });
+  addEventListener('appinstalled', () => { track('app_geinstalleerd', {}); installed(true); ask = null; show(); if (ov && !ov.hidden) done(); });
 
   const css = document.createElement('style');
   css.textContent = `
@@ -96,9 +100,9 @@
     track('app_antwoord', { antwoord: r.outcome || 'onbekend' });
     if (r.outcome !== 'accepted') close(); else done();
   }
-  // Android is not ready yet: count along, then offer the one button; after 35 s fall back to the menu steps
+  // Android is not ready yet: count along (time already spent on the page counts), then offer the one button; after 35 s fall back to the menu steps
   function wait() {
-    const total = TEST ? 5000 : 35000, t0 = Date.now();
+    const total = TEST ? 5000 : 35000, t0 = Date.now() - (TEST ? 0 : Math.min(performance.now(), 25000));
     const o = box2(title + `<p>${T('Nog heel even. Android wil dat je eerst een halve minuut op de site bent. Daarna verschijnt hier de knop.', 'Encore un instant. Android veut que tu restes d’abord une demi-minute sur le site. Le bouton apparaîtra ensuite ici.', 'Just a moment. Android wants you to spend half a minute on the site first. Then the button appears here.')}</p><div class="bar"><i></i></div>`);
     onReady = ready;
     timer = setInterval(() => { const f = (Date.now() - t0) / total; o.querySelector('.bar i').style.width = Math.min(100, f * 100) + '%';
@@ -125,25 +129,27 @@
   }
   function phoneOnly() { box2(title + `<p>${T('Open zvk-futzalm.github.io op je gsm en tik daar op "Zet op je gsm".', 'Ouvre zvk-futzalm.github.io sur ton gsm et touche « Mettre sur mon gsm ».', 'Open zvk-futzalm.github.io on your phone and tap "Put on my phone" there.')}</p>`); }
 
-  // ---- where it shows (phones only): menu item and one card at the bottom
+  // ---- where it shows menu item (every device, on a computer it says to open the site on the phone) and, on phones only, one card at the bottom
   const label = T('Zet op je gsm', 'Mettre sur mon gsm', 'Put on my phone');
   const menu = document.getElementById('menu'); let li, crd;
-  if (menu) { li = document.createElement('li'); li.innerHTML = '<a href="#installeer" data-app data-noi18n></a>'; li.firstChild.textContent = '📲 ' + label; menu.appendChild(li); }
-  function show() { const k = kind(), on = !standalone() && (k !== 'pc' || !!ask); if (li) li.hidden = !on; }
+  if (menu) { li = document.createElement('li'); li.innerHTML = '<a href="#installeer" data-app data-noi18n></a>'; li.firstChild.textContent = '📲 ' + label; menu.appendChild(li);
+    // right below "Meldingen", which push.js adds after this script
+    const below = () => { const m = menu.querySelector('.push-li'); if (m) m.after(li); }; below(); document.addEventListener('DOMContentLoaded', below); }
+  function show() { if (li) li.hidden = standalone(); }
   show();
   document.addEventListener('click', e => { const a = e.target.closest('[data-app]'); if (!a) return; e.preventDefault(); hideCard();
     const b = document.getElementById('menuBtn'); if (menu && menu.classList.contains('open') && b) b.click(); open(); });
 
-  // The card comes once and stays away for 14 days after "Niet nu". On Android it waits for the browser's go-ahead, so its button installs at once.
+  // The card comes once and stays away for 14 days after "Niet nu". It shows 10 s after the visit starts (Yoan, 2026-12-22); if Android is not ready to install yet, its button opens wait().
   // window.fzAppFirst keeps the notifications pop-up (push.js) quiet meanwhile: never two pop-ups in one visit.
   const KEY = 'fz-app-later';
-  const mayCard = () => { if (TEST) return true; if (standalone() || kind() === 'pc' || location.hash === '#installeer') return false; try { return Date.now() - (+localStorage.getItem(KEY) || 0) > 14 * 864e5; } catch (e) { return false; } };
+  const mayCard = () => { if (TEST) return true; if (standalone() || kind() === 'pc' || location.hash === '#installeer') return false; try { return !localStorage.getItem('fz-app-ok') && Date.now() - (+localStorage.getItem(KEY) || 0) > 14 * 864e5; } catch (e) { return false; } };
   const later = () => { try { TEST || localStorage.setItem(KEY, String(Date.now())); } catch (e) {} };
   function hideCard() { if (crd) { crd.remove(); crd = null; later(); } }
   let waiting = false;
   async function card() {
     if (crd || waiting || !mayCard()) return; waiting = true;
-    const busy = () => { const c = document.getElementById('cookieBar'); return (c && !c.hidden) || (menu && menu.classList.contains('open')) || (ov && !ov.hidden) || document.querySelector('.fzp-ov:not([hidden]),.pp:not([hidden]),.legal:not([hidden]),.lightbox:not([hidden])'); };
+    const busy = () => { const c = document.getElementById('cookieBar'); return (c && !c.hidden) || (menu && menu.classList.contains('open')) || (ov && !ov.hidden) || document.querySelector('.fzp-ov:not([hidden]),.pp:not([hidden]),#legal:not([hidden]),.lightbox:not([hidden])'); };
     while (busy()) await new Promise(r => setTimeout(r, 1000));
     waiting = false; if (crd || !mayCard()) return;
     crd = document.createElement('div'); crd.className = 'fza-card'; crd.setAttribute('role', 'region'); crd.setAttribute('aria-label', label); crd.setAttribute('data-noi18n', '');
@@ -154,7 +160,9 @@
   }
   if (mayCard() && !TEST) {
     window.fzAppFirst = true;
-    if (kind() === 'android') setTimeout(() => { if (!ask && !crd) window.fzAppFirst = false; }, 45000); else setTimeout(card, 5000);
+    // count from the first page of the visit, so clicking on to another page does not start the 10 s again
+    let t0 = Date.now(); try { t0 = +sessionStorage.getItem('fz-app-t0') || t0; sessionStorage.setItem('fz-app-t0', String(t0)); } catch (e) {}
+    setTimeout(card, Math.max(1500, 10000 - (Date.now() - t0)));
   }
   if (TEST) { TEST.refresh = () => { waited = false; show(); if (ov) close(); hideCard(); setTimeout(card, 1200); }; TEST.note = h => box2(h); if (!TEST.quiet) setTimeout(card, 2500); }
   if (location.hash === '#installeer' && !standalone()) setTimeout(open, 400);
