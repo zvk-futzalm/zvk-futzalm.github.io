@@ -1574,8 +1574,8 @@ const TRAININGS=[['2026-10-21T19:00','Odisee Campus Parnas Dilbeek'],['2026-11-0
 const ev={}; const key=d=>d.slice(0,10);
 M.forEach(m=>(ev[key(m.d)]=ev[key(m.d)]||[]).push({t:'match',m}));
 TRAININGS.forEach(([d,loc])=>(ev[key(d)]=ev[key(d)]||[]).push({t:'train',d,loc}));
-/* club events (Yoan 2026-12-14: Spaghettifestijn za 15 + zo 16 mei 2027, 12u00, Pajottegem) */
-const FEST=[['2027-05-15T12:00','Pajottegem'],['2027-05-16T12:00','Pajottegem']];
+/* club events (Yoan 2026-12-22: Spaghettifestijn za 29 mei 2027, 12u00, Pajottegem) */
+const FEST=[['2027-05-29T12:00','Pajottegem']];
 FEST.forEach(([d,loc])=>(ev[key(d)]=ev[key(d)]||[]).push({t:'fest',d,loc}));
 const monthsEl=$('#months'); const mNames={nl:['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'],fr:['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],en:['January','February','March','April','May','June','July','August','September','October','November','December']}[LANG];
 const span=[]; for(let y=2026,mo=8;y<2027||mo<=5;){span.push([y,mo]); mo++; if(mo>11){mo=0;y++}}

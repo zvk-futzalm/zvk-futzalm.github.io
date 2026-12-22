@@ -18,7 +18,7 @@
 - [Futsalregels](https://zvk-futzalm.github.io/futsalregels/): de belangrijkste regels van futsal
 - [Futsal, zaalvoetbal of minivoetbal?](https://zvk-futzalm.github.io/futsal-zaalvoetbal-minivoetbal/): het verschil uitgelegd
 - [De LZV Cup uitgelegd](https://zvk-futzalm.github.io/lzv-cup/): de competitie van ZVK Futzalm
-- [Spaghetti Eetfestijn](https://zvk-futzalm.github.io/spaghettifestijn/): ons clubfeest, 2e editie op zaterdag 15 en zondag 16 mei 2027 in Pajottegem, 12u00 tot ±16u30; tickets binnenkort op de site
+- [Spaghetti Eetfestijn](https://zvk-futzalm.github.io/spaghettifestijn/): ons clubfeest, 2e editie op zaterdag 29 mei 2027 in Pajottegem, 12u00 tot ±16u30; tickets binnenkort op de site
 - [Nieuws](https://zvk-futzalm.github.io/nieuws/): clubnieuws en de laatste matchverslagen
 - Matchverslagen: elke gespeelde match heeft een pagina op https://zvk-futzalm.github.io/wedstrijden/JJJJ-MM-DD-tegenstander/ met uitslag, doelpuntenmakers en opstelling
 - [Shop](https://zvk-futzalm.github.io/shop/): clubshirt met eigen naam
