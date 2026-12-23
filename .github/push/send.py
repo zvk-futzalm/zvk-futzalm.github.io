@@ -136,7 +136,10 @@ if table != state.get('table'):
     pos = lambda tb: next((i + 1 for i, r in enumerate(tb) if r[0] == 'Futzalm'), None)
     old, new = pos(state.get('table') or []), pos(table)
     row = next((r for r in table if r[0] == 'Futzalm'), None)
-    if row and new:
+    orow = next((r for r in (state.get('table') or []) if r[0] == 'Futzalm'), None)
+    # only notify when OUR place, points or matches played change (Yoan 2026-12-23: no repeats for other teams' results)
+    ours_changed = not orow or (old, orow[1], orow[6]) != (new, row[1] if row else None, row[6] if row else None)
+    if row and new and ours_changed:
         txt = {}
         for lg in ('nl', 'fr', 'en'):
             o = ordn(new, lg)
