@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Training op woensdag 4 november | ZVK Futzalm</title>
+<meta name="description" content="Van 19u00 tot 20u00 in Odisee Campus Parnas in Dilbeek. Tik voor de route, de parking en je agenda.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b2550">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ZVK Futzalm"><meta property="og:url" content="https://zvk-futzalm.github.io/training/04-11/">
+<meta property="og:title" content="Training op woensdag 4 november"><meta property="og:description" content="Van 19u00 tot 20u00 in Odisee Campus Parnas in Dilbeek. Tik voor de route, de parking en je agenda.">
+<meta property="og:image" content="https://zvk-futzalm.github.io/og-image-3.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"Big Shoulders Display";font-weight:900;src:url(/fonts/big-shoulders-display-900-latin.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:400;src:url(/fonts/barlow-400-latin.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(/fonts/barlow-condensed-700-latin.woff2) format("woff2")}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;background:#1b2550;color:#fff;font:17px/1.45 Barlow,system-ui,sans-serif;text-align:center}
+main{width:100%;max-width:440px}img{width:54px;height:auto}h1{font:900 clamp(2.1rem,10vw,3rem)/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;margin:14px 0 10px;overflow-wrap:anywhere}
+p{margin:0 0 6px}.st{min-height:1.5em;color:#f9b3ab;margin:18px 0 10px}
+.go{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:999px;background:#f4675f;color:#0d1b3d;font-weight:800;font-size:1.2rem;text-decoration:none}
+.alt{display:flex;gap:10px;margin-top:12px}.alt a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;color:#fff;text-decoration:none;font-weight:700}
+.home{display:inline-block;margin-top:22px;padding:10px;color:#fff}[hidden]{display:none!important}
+
+.k{font:700 1rem "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f9b3ab;margin:14px 0 0}h1{margin:12px 0 14px;font-size:clamp(3rem,15vw,4.4rem)}
+.w{white-space:pre-line;line-height:1.3;font-size:1.3rem;font-weight:700}.go{margin-top:22px}.i{margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.2)}.i p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<main>
+<img src="/img/t/logo-s.webp" alt="ZVK Futzalm" width="54" height="91">
+<p class="k" id="k">Je bent uitgenodigd</p>
+<h1 id="h">Training</h1>
+<p class="w" id="d"></p>
+<p id="p">Odisee Campus Parnas<br>Stationsstraat 301, 1700 Dilbeek</p>
+<div id="nu">
+<a class="go" id="go" target="_blank" rel="noopener">Open de route</a>
+<div class="alt"><a id="waze" target="_blank" rel="noopener">Waze</a><a id="apple" hidden>Apple Kaarten</a></div>
+<div class="i"><p id="pk"></p><p id="ag"></p>
+<div class="alt"><a id="g" target="_blank" rel="noopener">Google Agenda</a><a id="ics">iPhone / Outlook</a></div></div>
+</div>
+<a class="go" id="vol" href="/training/" hidden></a>
+<a class="home" id="home" href="/">Naar de site van Futzalm</a>
+</main>
+<script>
+(() => {
+  // [start in ms, map van de training]; EEN = alleen die training tonen, anders de eerstvolgende. Ingevuld door build-online.py
+  const L = [[1792602000000, "21-10"], [1793815200000, "04-11"], [1797444000000, "16-12"], [1798653600000, "30-12"], [1799863200000, "13-01"], [1800468000000, "20-01"], [1810746000000, "19-05"], [1811955600000, "02-06"]], EEN = "04-11", $ = i => document.getElementById(i), DUUR = 36e5, A = 'Odisee Campus Parnas, Stationsstraat 301, 1700 Dilbeek';
+  let lg = ''; try { lg = localStorage.getItem('fz-lang') || ''; } catch (e) {}
+  if (!/^(nl|fr|en)$/.test(lg)) lg = (navigator.language || 'nl').slice(0, 2); if (!/^(nl|fr|en)$/.test(lg)) lg = 'nl';
+  const T = (nl, fr, en) => ({ nl, fr, en })[lg];
+  document.documentElement.lang = T('nl-BE', 'fr-BE', 'en-GB');
+  $('home').textContent = T('Naar de site van Futzalm', 'Vers le site de Futzalm', 'To the Futzalm website'); $('home').href = lg === 'nl' ? '/' : '/' + lg + '/';
+  $('h').textContent = T('Training', 'Entraînement', 'Training'); if (lg === 'fr') $('h').style.fontSize = 'clamp(2.4rem,11.5vw,3.6rem)';
+  const t = EEN ? L.find(x => x[1] === EEN) : L.find(x => x[0] + DUUR > Date.now()), voorbij = !t || t[0] + DUUR < Date.now();
+  const o = { timeZone: 'Europe/Brussels' }, dag = m => new Date(m).toLocaleDateString(T('nl-BE', 'fr-BE', 'en-GB'), { ...o, weekday: 'long', day: 'numeric', month: 'long' });
+  const uur = m => new Date(m).toLocaleTimeString('en-GB', { ...o, hour: '2-digit', minute: '2-digit' }).replace(':', T('u', 'h', ':'));
+  if (voorbij) {
+    $('nu').hidden = true; $('p').hidden = true; $('k').textContent = t ? T('Deze training is voorbij', 'Cet entraînement est passé', 'This training is over') : 'ZVK Futzalm';
+    $('d').textContent = t ? dag(t[0]) : T('Er staat nog geen training gepland', 'Pas encore d’entraînement prévu', 'No training planned yet');
+    if (t && L.some(x => x[0] > Date.now())) { $('vol').hidden = false; $('vol').textContent = T('Naar de volgende training', 'Prochain entraînement', 'Next training'); }
+    return;
+  }
+  const q = encodeURIComponent(A), z = m => new Date(m).toISOString().replace(/[-:]|\.000/g, '');
+  $('k').textContent = T('Je bent uitgenodigd', 'Invitation', 'You’re invited');
+  $('d').textContent = dag(t[0]) + '\n' + uur(t[0]) + ' – ' + uur(t[0] + DUUR);
+  $('go').textContent = T('Open de route', 'Ouvrir l’itinéraire', 'Open directions'); $('go').href = 'https://www.google.com/maps/dir/?api=1&destination=' + q;
+  $('waze').href = 'https://waze.com/ul?navigate=yes&q=' + q;
+  if (/iphone|ipad|mac/i.test(navigator.userAgent)) { $('apple').hidden = false; $('apple').textContent = T('Apple Kaarten', 'Apple Plans', 'Apple Maps'); $('apple').href = 'https://maps.apple.com/?daddr=' + q; }
+  $('pk').textContent = T('Parkeren is gratis, vooraan als je de campus oprijdt.', 'Parking gratuit, à l’avant en entrant sur le campus.', 'Free parking, at the front as you enter the campus.');
+  $('ag').textContent = T('Zet het in je agenda:', 'Ajoute à ton agenda :', 'Add it to your calendar:');
+  $('g').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(T('Training Futzalm', 'Entraînement Futzalm', 'Futzalm training')) + '&dates=' + z(t[0]) + '/' + z(t[0] + DUUR) + '&location=' + q;
+  $('ics').href = '/training/' + t[1] + '/training.ics';
+})();
+</script>
+</body>
+</html>
