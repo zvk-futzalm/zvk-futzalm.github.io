@@ -1,6 +1,6 @@
 # ZVK Futzalm
 
-> ZVK Futzalm is een amateur-futsalclub (zaalvoetbal) uit Dilbeek, België, opgericht in 2024. De ploeg speelt in de LZV Cup, 2e klasse Brussel, in een zalmroze shirt. Stand op 2026-12-23: 9e van 12 ploegen met 10 punten na 9 matchen.
+> ZVK Futzalm is een amateur-futsalclub (zaalvoetbal) uit Dilbeek, België, opgericht in 2024. De ploeg speelt in de LZV Cup, 2e klasse Brussel, in een zalmroze shirt. Stand op 2026-12-26: 9e van 12 ploegen met 10 punten na 9 matchen.
 
 - Thuisbasis: sporthal Odisee Campus Parnas, Dilbeek. Training op woensdag 19u00-20u00.
 - Contact: yoan.futzalm@outlook.com · Instagram @zvk_futzalm · YouTube https://www.youtube.com/@FUTZALM
@@ -30,11 +30,11 @@
 - [Futsal à Dilbeek (FAQ)](https://zvk-futzalm.github.io/fr/futsal-dilbeek/) · [Matchs et classement](https://zvk-futzalm.github.io/fr/wedstrijden/) · [Supporters](https://zvk-futzalm.github.io/fr/supporters/)
 
 ## Volgende matchen
-- vrijdag 18 december 2026 21u00: Sergio Quisflater - Futzalm, VUB Groene Zaal L456 Oudergem
 - woensdag 6 januari 2027 21u00: Les Pêcheurs - Futzalm, Forêts de Soignes H1 Oudergem
 - zondag 17 januari 2027 20u00: FC Via Via - Futzalm, Campus Spoor West Anderlecht
 - donderdag 4 februari 2027 21u30: The Blue Balls - Futzalm, St-Michel Sint-Jans-Molenbeek
 - woensdag 10 februari 2027 19u00: Futzalm - Masters United, Odisee Campus Parnas Dilbeek
 - donderdag 18 februari 2027 21u00: Sporting Gorix - Futzalm, B.Sports St-Agatha-Berchem
+- woensdag 24 februari 2027 19u00: Futzalm - Les Diables D'Alcool, Odisee Campus Parnas Dilbeek
 
 Volledige versie met alle uitslagen, spelers en FAQ: https://zvk-futzalm.github.io/llms-full.txt

@@ -1,19 +1,37 @@
 [
  {
+  "id": "zotm-maxime-2026-12",
+  "date": "2026-12-20",
+  "url": "/wedstrijden/2026-12-18-sergio-quisflater/",
+  "push": false,
+  "nl": ["Negen goals binnen, toch de beste man", "Futzalm verloor met 9-0 bij Sergio Quisflater, maar de ploeg koos keeper Maxime als Zalm of the Match. Het is zijn tweede gouden zalm in een maand."],
+  "fr": ["Neuf buts encaissés, et pourtant le meilleur", "Futzalm a perdu 9-0 chez Sergio Quisflater, mais l’équipe a choisi le gardien Maxime comme Zalm of the Match. C’est son deuxième saumon doré en un mois."],
+  "en": ["Nine goals in, still the best man", "Futzalm lost 9-0 at Sergio Quisflater, but the team chose goalkeeper Maxime as Zalm of the Match. It is his second golden salmon in a month."]
+ },
+ {
+  "id": "revanche-pecheurs-2027-01",
+  "date": "2026-12-26",
+  "url": "/supporters/",
+  "push": false,
+  "nl": ["Eerste match van 2027: revanche tegen de vissers", "Op woensdag 6 januari om 21 uur spelen we in Oudergem tegen Les Pêcheurs. In december verloren we thuis met 1-7. Kom mee roepen."],
+  "fr": ["Premier match de 2027 : revanche contre les pêcheurs", "Le mercredi 6 janvier à 21 heures, nous jouons à Auderghem contre Les Pêcheurs. En décembre, nous avons perdu 1-7 à domicile. Viens nous encourager."],
+  "en": ["First match of 2027: rematch against the fishermen", "On Wednesday 6 January at 21:00 we play Les Pêcheurs in Auderghem. In December we lost 1-7 at home. Come and cheer us on."]
+ },
+ {
   "id": "spaghetti-2027-datum",
   "date": "2026-12-22",
   "url": "/spaghettifestijn/",
   "push": false,
   "nl": [
-   "🍝 Nieuwe datum: zaterdag 29 mei 2027",
+   "Nieuwe datum: zaterdag 29 mei 2027",
    "Ons Spaghetti Eetfestijn verhuist naar één dag: zaterdag 29 mei 2027 in Pajottegem, van 12u00 tot ongeveer 16u30. Tickets komen binnenkort op de site."
   ],
   "fr": [
-   "🍝 Nouvelle date : samedi 29 mai 2027",
+   "Nouvelle date : samedi 29 mai 2027",
    "Notre Spaghetti party se fera en un seul jour : le samedi 29 mai 2027 à Pajottegem, de 12h00 à environ 16h30. Les tickets arrivent bientôt sur le site."
   ],
   "en": [
-   "🍝 New date: Saturday 29 May 2027",
+   "New date: Saturday 29 May 2027",
    "Our Spaghetti festival moves to one day: Saturday 29 May 2027 in Pajottegem, from 12:00 to about 16:30. Tickets coming soon on the site."
   ]
  },
@@ -23,15 +41,15 @@
   "url": "/nieuws/",
   "push": false,
   "nl": [
-   "🔔 Zo mis je geen enkele match meer",
+   "Zo mis je geen enkele match meer",
    "Open het menu, tik op 🔔 Meldingen en kies Alle meldingen aanzetten. Op iPhone zet je de site eerst op je beginscherm (Deel, dan Zet op beginscherm) en open je Futzalm via het icoontje."
   ],
   "fr": [
-   "🔔 Ne rate plus aucun match",
+   "Ne rate plus aucun match",
    "Ouvre le menu, touche 🔔 Notifications et choisis Activer toutes les notifications. Sur iPhone, ajoute d’abord le site à ton écran d’accueil (Partager, puis Sur l’écran d’accueil) et ouvre Futzalm via l’icône."
   ],
   "en": [
-   "🔔 Never miss a match again",
+   "Never miss a match again",
    "Open the menu, tap 🔔 Notifications and choose Turn on all notifications. On iPhone, first add the site to your home screen (Share, then Add to Home Screen) and open Futzalm from the icon."
   ]
  },
@@ -40,15 +58,15 @@
   "date": "2026-12-13",
   "url": "/nieuws/",
   "nl": [
-   "🔔 Meldingen van ZVK Futzalm staan aan",
+   "Meldingen van ZVK Futzalm staan aan",
    "Je krijgt nu een melding bij een nieuw klassement, onze uitslag, de avond voor een match, vlak voor de aftrap en bij clubnieuws. Zet ze aan via 🔔 Meldingen in het menu."
   ],
   "fr": [
-   "🔔 Les notifications de ZVK Futzalm sont actives",
+   "Les notifications de ZVK Futzalm sont actives",
    "Tu reçois maintenant une notification pour le nouveau classement, notre résultat, la veille d’un match, juste avant le coup d’envoi et pour les nouvelles du club. Active-les via 🔔 Notifications dans le menu."
   ],
   "en": [
-   "🔔 ZVK Futzalm notifications are live",
+   "ZVK Futzalm notifications are live",
    "You now get a notification for new standings, our result, the evening before a match, just before kick-off and for club news. Turn them on via 🔔 Notifications in the menu."
   ]
  },
@@ -70,37 +88,20 @@
   ]
  },
  {
-  "id": "spaghetti-2027",
-  "date": "2026-12-10",
-  "url": "/spaghettifestijn/",
-  "nl": [
-   "Spaghettifestijn: tweede editie in het voorjaar van 2027",
-   "Na de eerste editie komt er in het voorjaar van 2027 een tweede spaghettifestijn van ZVK Futzalm. De datum maken we bekend op de site en op Instagram @zvk_futzalm."
-  ],
-  "fr": [
-   "Festival de spaghetti : deuxième édition au printemps 2027",
-   "Après la première édition, ZVK Futzalm organise un deuxième festival de spaghetti au printemps 2027. Nous annoncerons la date sur le site et sur Instagram @zvk_futzalm."
-  ],
-  "en": [
-   "Spaghetti festival: second edition in spring 2027",
-   "After the first edition, ZVK Futzalm is holding a second spaghetti festival in spring 2027. We will announce the date on the site and on Instagram @zvk_futzalm."
-  ]
- },
- {
   "id": "shop-clubshirt",
   "date": "2026-12-08",
   "url": "/shop/",
   "nl": [
    "Bestel je eigen zalmroze clubshirt",
-   "Het clubshirt met je eigen naam en rugnummer kost 59,90 euro. Zodra er 10 bestellingen zijn, betaalt iedereen 42,90 euro per shirt."
+   "Het clubshirt met je eigen naam en rugnummer kost 42,90 euro. We bestellen per 10 shirts."
   ],
   "fr": [
    "Commande ton maillot rose saumon",
-   "Le maillot du club avec ton nom et ton numéro coûte 59,90 euros. Dès 10 commandes, chacun paie 42,90 euros par maillot."
+   "Le maillot du club avec ton nom et ton numéro coûte 42,90 euros. Nous commandons par 10 maillots."
   ],
   "en": [
    "Order your own salmon-pink club shirt",
-   "The club shirt with your own name and number costs €59.90. Once there are 10 orders, everyone pays €42.90 per shirt."
+   "The club shirt with your own name and number costs €42.90. We order in rounds of 10 shirts."
   ]
  }
 ]

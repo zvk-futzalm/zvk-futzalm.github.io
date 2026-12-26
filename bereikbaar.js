@@ -158,12 +158,12 @@
     crd.querySelector('.y').addEventListener('click', () => { hideCard(); if (TEST) waited = true; open(); });
     document.body.appendChild(crd); track('app_popup', { soort: kind() });
   }
+  // The card only comes after a tap on a route or calendar link: then it is clear what the app is good for.
+  function naTik() { document.addEventListener('click', e => { if (e.target.closest('a[href*="google.com/maps"],a[href*="calendar.google.com"],a[href^="webcal:"],#icsDl')) setTimeout(card, 1200); }, true); }
   if (mayCard() && !TEST) {
     window.fzAppFirst = true;
-    // count from the first page of the visit, so clicking on to another page does not start the 10 s again
-    let t0 = Date.now(); try { t0 = +sessionStorage.getItem('fz-app-t0') || t0; sessionStorage.setItem('fz-app-t0', String(t0)); } catch (e) {}
-    setTimeout(card, Math.max(1500, 10000 - (Date.now() - t0)));
+    if (kind() !== 'pc') naTik();
   }
-  if (TEST) { TEST.refresh = () => { waited = false; show(); if (ov) close(); hideCard(); setTimeout(card, 1200); }; TEST.note = h => box2(h); if (!TEST.quiet) setTimeout(card, 2500); }
+  if (TEST) { TEST.refresh = () => { waited = false; show(); if (ov) close(); hideCard(); setTimeout(card, 1200); }; TEST.note = h => box2(h); naTik(); }
   if (location.hash === '#installeer' && !standalone()) setTimeout(open, 400);
 })();

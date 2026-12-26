@@ -162,6 +162,8 @@ for m in played:
     if k in state.get('results', []):
         continue
     state.setdefault('results', []).append(k)
+    if now - ko(m) > datetime.timedelta(days=3):
+        continue
     us = m['hs'] if m['h'] == 'Futzalm' else m['as']
     them = m['as'] if m['h'] == 'Futzalm' else m['hs']
     res = 'W' if us > them else 'V' if us < them else 'D'
