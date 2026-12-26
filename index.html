@@ -114,6 +114,7 @@ html.xmas .xmas-hide{display:none!important}
 
 
 
+
 <script>(function(){document.documentElement.dataset.theme='dark'})()</script>
 <!-- app on the home screen (works once the site has its own address) -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -426,7 +427,7 @@ td .ob img{height:28px!important;width:auto}
 .nroute{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-label);font-weight:800;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;background:var(--pop);color:#0d1b3d!important;border-radius:999px;padding:8px 18px}
 .nroute::before{content:'';width:12px;height:12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center/contain no-repeat}
 .nroute:hover{filter:brightness(1.08)}
-.prono-wrap{display:grid;justify-items:center;gap:6px;margin:16px auto 4px;padding:14px 18px 16px;border:1.5px solid var(--pop);border-radius:18px;max-width:340px;text-align:center}.prono-wrap[hidden]{display:none}.prono-wrap b{font:900 1.5rem/1 var(--f-display);text-transform:uppercase}.prono-wrap span{font-size:.92rem}.prono-wrap .btn{margin-top:6px}
+.prono-wrap{display:grid;justify-items:center;gap:6px;margin:26px auto 0;text-align:center}.prono-wrap[hidden]{display:none}.prono-wrap b{font:900 1.5rem/1 var(--f-display);text-transform:uppercase}.prono-wrap span{font-size:.92rem}.prono-wrap .btn{margin-top:6px}
 .cal-add a{font-family:var(--f-label);font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--club);border:1.5px solid var(--club);border-radius:999px;padding:6px 14px;cursor:pointer}
 .cal-add a:hover{background:var(--club);color:#fff}
 @media (max-width:640px){ .next{grid-template-columns:1fr 1fr} .vs{grid-column:1/-1;order:3} }
@@ -1076,9 +1077,9 @@ function setLang(l){ try{ localStorage.setItem('fz-lang',l); }catch(e){}
           </div>
           <div class="meta" id="nextMeta">woensdag 6 januari 2027 · 21u00 · Forêts de Soignes H1 Oudergem</div>
           <div class="nroute-wrap"><a class="nroute" id="nextRoute" target="_blank" rel="noopener">Route naar de sporthal</a></div>
-          <div class="prono-wrap" id="pronoBtn" hidden><b>Zalmpronostiek</b><span>Wat wordt het? Juiste score is 3 punten.</span><a class="btn primary" href="https://zvk-futzalm.github.io/supporters/#pronostiek">Voorspel de score</a></div>
           <div class="h2h" id="h2h"></div>
           <div class="cal-add"><span class="label">Zet in je agenda</span><a id="gcal" target="_blank" rel="noopener">Google Agenda</a><a id="icsDl">iPhone / Outlook</a><a href="/supporters/#kalender">Alle matchen</a></div>
+          <div class="prono-wrap" id="pronoBtn" hidden><b>Zalmpronostiek</b><span>Wat wordt het? Juiste score is 3 punten.</span><a class="btn primary" href="https://zvk-futzalm.github.io/supporters/#pronostiek">Voorspel de score</a></div>
         </div>
         <div class="team"><div class="badge away" id="awayBadge">F</div><b id="awayName">Futzalm</b><span class="label">Uit</span></div>
       </div>
