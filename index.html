@@ -814,11 +814,13 @@ main>section{padding-block:clamp(36px,5vw,60px)}
 main>section{padding-block:clamp(22px,3vw,34px);scroll-margin-top:64px}
 main h2,.zotm-band h2{font-size:clamp(2rem,4.4vw,3rem)}
 .sec-head{margin-bottom:12px}
-/* baan van het fun-fact-visje */
+/* baan van het fun-fact-visje: onderaan het scherm, ook tijdens het scrollen (Yoan 2027-01-01) */
 /* knoppen in de video onder elkaar, even breed */
 .hero .cta-row{display:grid;width:max-content;max-width:100%}.hero .cta-row .btn{justify-content:center;text-align:center}
-.baan{position:relative;height:150px;overflow:hidden;pointer-events:none}
-.ffish{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 8px;border:0;background:none;color:inherit;cursor:pointer;pointer-events:auto;will-change:transform;-webkit-tap-highlight-color:transparent}
+.baan{position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:170px;overflow:hidden;pointer-events:none;z-index:40}
+.ffish{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 8px;border:0;background:none;color:inherit;cursor:pointer;pointer-events:auto;transition:opacity .25s;will-change:transform;-webkit-tap-highlight-color:transparent}
+.ffish.weg{opacity:0;visibility:hidden;pointer-events:none;transition:none}
+.ffish .ff-tip{transition:opacity .25s}.ffish.klein{pointer-events:none}.ffish.klein svg{pointer-events:auto}.ffish.klein .ff-tip{opacity:0;transition:none}.ffish.weg svg{pointer-events:none}
 .ffish svg{display:block;flex:none}.ffish path{stroke:rgba(255,255,255,.7);stroke-width:1.4}
 .ffish.b path{fill:#1f4fd6}.ffish.lb path{fill:#4f86ff}.ffish.s path{fill:var(--pop)}
 .ff-tip{font-family:var(--f-label);font-weight:700;font-size:.78rem;letter-spacing:.04em;white-space:nowrap;background:#ffd76a;color:#1b2550;border-radius:999px;padding:3px 10px}
@@ -871,7 +873,7 @@ main h2,.zotm-band h2{font-size:clamp(2rem,4.4vw,3rem)}
   .join-card.shirt-card{gap:16px}
   .next{gap:12px 6px}.next .count{gap:2px}.next .count div{min-width:38px}.next .count small{font-size:.66rem;letter-spacing:.04em}
   .next .badge.opp .ob,.next .badge.opp .ob svg,.next .badge.opp .ob img,.next .badge.logo img{height:52px}
-  .baan{height:130px}
+  .baan{height:150px}
 }
 </style>
 
@@ -1761,7 +1763,7 @@ document.querySelectorAll('.more-btn').forEach(b=>{const t=document.getElementBy
 </script>
 <div class="ffpop" id="ffPop" role="dialog" aria-label="Fun fact" hidden></div>
 <script>
-/* fun-fact fish: now and then a fish swims through its own lane at the bottom of the page with a "Fun fact?" bubble.
+/* fun-fact fish: now and then a fish swims along the bottom of the screen with a "Fun fact?" bubble.
    Tap it for a random fun fact or quiz question from FACTS.
    FACTS: {fact:'text'}  or  {q:'question', options:['a','b','c'], a:<index of the right answer>, extra:'optional explanation'} */
 document.querySelectorAll('.lang-list button').forEach(b=>{ if(b.dataset.lang===LANG) b.setAttribute('aria-current','true'); b.addEventListener('click',()=>{ if(b.dataset.lang!==LANG) setLang(b.dataset.lang); else document.getElementById('langDd').open=false; }); });
@@ -1797,30 +1799,42 @@ const FACTS=[
   }
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') pop.hidden=true });
   const vis=(k,w)=>`<button class="ffish ${k}" aria-label="Fun fact over Futzalm: tik op het visje"><svg viewBox="0 0 60 24" width="${w}" height="${w*.4}"><path d="M2 12 C12 0 34 0 46 10 L58 2 L54 12 L58 22 L46 14 C34 24 12 24 2 12Z"/><circle cx="12" cy="10" r="2" fill="#fff"/><circle cx="12" cy="10" r="1" fill="#1b2550"/></svg><span class="ff-tip">Fun fact? Tik me!</span></button>`;
-  /* er zijn geen knoppen in de baan, dus het visje kan nergens voor hangen */
-  const baan={el:document.getElementById('baanOnder'),na:0,bezig:false};
-  const inBeeld=b=>{ const r=b.el.getBoundingClientRect(); return r.bottom>60&&r.top<innerHeight; };
+  /* het visje zwemt onderaan het scherm en wijkt uit voor alles waar je op kan tikken; is er weinig plaats, dan valt het tekstje weg, en is er geen plaats, dan verdwijnt het even */
+  const baan={el:document.getElementById('baanOnder'),na:performance.now()+4000,bezig:false}, RAND=10;
+  const TIK='a[href],button,summary,input,select,textarea,label,[role=button],[tabindex="0"],.lb';
+  let tik=[];
+  const zoekTik=()=>{ tik=[...document.querySelectorAll(TIK)].filter(n=>!baan.el.contains(n)) };
+  /* wat er nu op de hoogte van de baan staat, in maten van de baan zelf; over grote foto's mag het visje wel zwemmen */
+  const hindernis=()=>{ const top=baan.el.getBoundingClientRect().top; return tik.map(n=>n.getBoundingClientRect()).filter(r=>r.width&&(r.height<140||r.width<90)&&r.bottom>top-RAND&&r.top<innerHeight+RAND).map(r=>[r.left-RAND,r.top-top-RAND,r.right+RAND,r.bottom-top+RAND]); };
+  const vrij=(h,x,y,w,g)=>!h.some(r=>x<r[2]&&x+w>r[0]&&y<r[3]&&y+g>r[1]);
+  const druk=()=>!pop.hidden||document.querySelector('#menu.open,dialog[open]');
   function zwem(b){
-    b.bezig=true; const W=b.el.clientWidth, phone=W<=760, ltr=Math.random()<.5;
+    b.bezig=true; zoekTik(); const W=b.el.clientWidth, phone=W<=760, ltr=Math.random()<.5;
     b.el.innerHTML=vis(kinds[Math.floor(Math.random()*kinds.length)],phone?34:40);
-    const el=b.el.firstElementChild, svg=el.querySelector('svg'), B=el.offsetWidth, ruim=Math.max(0,b.el.clientHeight-el.offsetHeight), dur=(phone?11000:16000)+Math.random()*3000;
-    svg.style.transform=`scaleX(${ltr?-1:1})`; el.style.flexDirection=ltr?'row-reverse':'row';
+    const el=b.el.firstElementChild, svg=el.querySelector('svg'), B=el.offsetWidth, G=el.offsetHeight, V=(phone?34:40)+16, ruim=Math.max(0,b.el.clientHeight-G), dur=(phone?11000:16000)+Math.random()*3000;
+    el.style.flexDirection=ltr?'row-reverse':'row';
     el.addEventListener('click',openFact);
     /* op en neer: twee golven door elkaar, telkens anders; het visje kantelt mee */
     const f=Math.random()*6.28, n=phone?2.2:3.4, hoog=u=>.5+.36*Math.sin(u*6.28*n+f)+.14*Math.sin(u*6.28*n*2.3+f*2);
-    let t0=null, stil=0, vast=null;
-    el.addEventListener('pointerenter',()=>{ vast=performance.now() }); el.addEventListener('pointerleave',()=>{ if(vast){ stil+=performance.now()-vast; vast=null } });
+    let u=0, vorig=null, vast=false, y=null, k=0, beeld=0;
+    el.addEventListener('pointerenter',e=>{ vast=e.pointerType==='mouse' }); el.addEventListener('pointerleave',()=>{ vast=false });
     (function stap(t){
-      if(t0===null) t0=t;
-      if(!vast){ const u=(t-t0-stil)/dur;
-        if(u>=1){ b.el.innerHTML=''; b.bezig=false; b.na=t+12000+Math.random()*10000; return; }
-        const k=Math.atan2((hoog(u+.004)-hoog(u))*ruim,(W+B)*.004)*57.3;
-        el.style.transform=`translate(${ltr?-B+(W+B)*u:W-(W+B)*u}px,${ruim*hoog(u)}px)`; svg.style.transform=`rotate(${ltr?k:-k}deg) scaleX(${ltr?-1:1})`; }
+      const dt=vorig===null?0:Math.min(50,t-vorig); vorig=t; if(!vast) u+=dt/dur;
+      if(u>=1){ b.el.innerHTML=''; b.bezig=false; b.na=t+12000+Math.random()*10000; return; }
+      if(++beeld%120===0) zoekTik();
+      const h=hindernis(), x=ltr?-B+(W+B)*u:W-(W+B)*u, wens=ruim*hoog(u), vx=ltr?x+B-V:x; /* vx,V = alleen het visje, zonder tekstje */
+      const zoek=(x0,w)=>{ const a=ltr?x0:x0-50; for(let d=0;d<=ruim;d+=6){ if(wens-d>=0&&vrij(h,a,wens-d,w+50,G)) return wens-d; if(wens+d<=ruim&&vrij(h,a,wens+d,w+50,G)) return wens+d } return null; }; /* kijkt 50px vooruit */
+      const doel=zoek(x,B)??zoek(vx,V)??wens;
+      const oud=y===null?doel:y; if(!vast) y=oud+(doel-oud)*Math.min(1,dt/160);
+      if(dt&&!vast) k+=(Math.atan2(y-oud,(W+B)*dt/dur)*57.3*.8-k)*.15;
+      const heel=vrij(h,x,y,B,G); el.classList.toggle('klein',!heel); el.classList.toggle('weg',!heel&&!vrij(h,vx,y,V,G)||!!druk());
+      el.style.transform=`translate(${x}px,${y}px)`; svg.style.transform=`rotate(${ltr?k:-k}deg) scaleX(${ltr?-1:1})`;
       requestAnimationFrame(stap);
     })(performance.now());
   }
-  if(reduce) { baan.el.innerHTML=vis('s',40); const el=baan.el.firstElementChild; el.style.left='16px'; el.addEventListener('click',openFact); }
-  else setInterval(()=>{ if(!baan.bezig&&!document.hidden&&performance.now()>baan.na&&inBeeld(baan)) zwem(baan); },1000);
+  if(reduce) { baan.el.innerHTML=vis('s',40); const el=baan.el.firstElementChild, G=el.offsetHeight, B=el.offsetWidth, y=baan.el.clientHeight-G-12; el.style.transform=`translate(16px,${y}px)`; el.addEventListener('click',openFact);
+    const kijk=()=>{ zoekTik(); el.classList.toggle('weg',!vrij(hindernis(),16,y,B,G)||!!druk()) }; kijk(); addEventListener('scroll',()=>requestAnimationFrame(kijk),{passive:true}); setInterval(kijk,700); }
+  else setInterval(()=>{ if(!baan.bezig&&!document.hidden&&performance.now()>baan.na&&!druk()) zwem(baan); },1000);
 })();
 </script>
 
